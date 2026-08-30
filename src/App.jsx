@@ -22,7 +22,7 @@ import ScrollRevealSystem from './components/ScrollRevealSystem';
 import SmoothScrollSystem from './components/SmoothScrollSystem';
 import AuthCallbackPage from './pages/AuthCallbackPage';
 import LPPortalPage from './pages/LPPortalPage';
-import PasswordResetPage from './pages/PasswordResetPage';
+import ResetPassword from './components/ResetPassword';
 import { supabase } from './utils/supabaseClient';
 import { CinematicInteractionSystems, FilmGrainOverlay } from './components/CinematicSystems';
 import AUMVisualizer from './components/AUMVisualizer';
@@ -99,6 +99,10 @@ function AuthSessionRedirect() {
 
   useEffect(() => {
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        navigate('/reset-password', { replace: true });
+        return;
+      }
       if (event === 'SIGNED_IN' && session) {
         const currentPath = window.location.pathname;
         if (currentPath === '/' || currentPath === '/auth/callback') navigate('/portal');
@@ -108,11 +112,20 @@ function AuthSessionRedirect() {
   }, [navigate]);
 
   useEffect(() => {
+    if (window.location.hash.includes('type=recovery')) {
+      navigate('/reset-password', { replace: true });
+      return;
+    }
     if (location.pathname !== '/auth/callback') return;
     supabase.auth.getSession().then(({ data: { session } }) => navigate(session ? '/portal' : '/', { replace: true }));
   }, [location.pathname, navigate]);
 
   return null;
+}
+
+function PasswordResetRoute() {
+  const navigate = useNavigate();
+  return <ResetPassword onComplete={() => { window.history.replaceState({}, document.title, `${window.location.origin}/portal`); navigate('/portal', { replace: true }); }} />;
 }
 
 function EmailAccessModal() {
@@ -146,7 +159,8 @@ function AppContent() {
           <Route path="/dashboard" element={<PortalPage />} />
           <Route path="/portal" element={<PortalPage />} />
           <Route path="/auth/callback" element={<AuthCallbackPage />} />
-          <Route path="/auth/reset" element={<PasswordResetPage />} />
+          <Route path="/auth/reset" element={<PasswordResetRoute />} />
+          <Route path="/reset-password" element={<PasswordResetRoute />} />
           <Route path="/lp-portal" element={<LPPortalPage />} />
           <Route path="/house-view" element={<HouseViewPage />} />
           <Route path="/admin" element={<AdminPage />} />

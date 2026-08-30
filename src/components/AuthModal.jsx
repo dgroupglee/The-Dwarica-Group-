@@ -28,7 +28,7 @@ export default function AuthModal({ onClose, gated = false }) {
         if (authError) throw authError;
         setSent(true); setMessage('Secure magic link sent. Check your inbox to continue.');
       } else if (mode === 'reset') {
-        const { error: authError } = await supabase.auth.resetPasswordForEmail(values.email, { redirectTo: `${window.location.origin}/auth/reset` });
+        const { error: authError } = await supabase.auth.resetPasswordForEmail(values.email, { redirectTo: `${window.location.origin}/reset-password` });
         if (authError) throw authError;
         setSent(true); setMessage('Password recovery link sent. Check your inbox to reset access securely.');
       } else {
