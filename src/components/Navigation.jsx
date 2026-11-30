@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/useAuth';
@@ -13,17 +13,19 @@ const navItems = [
 ];
 
 export default function Navigation() {
+  const location = useLocation();
   const { savedItems, user } = useAuth();
   const { items: cartItems, setOpen: setCartOpen } = useCart();
   const authenticated = Boolean(user && !user.is_anonymous);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isFrontPage = location.pathname === '/';
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') { setMobileOpen(false); return; }
       if (event.key !== 'Tab') return;
-      const menu = document.getElementById('mobile-navigation');
+      const menu = document.getElementById('front-mobile-navigation') || document.getElementById('mobile-navigation');
       const focusable = menu ? [...menu.querySelectorAll('a, button')].filter((item) => !item.disabled) : [];
       if (!focusable.length) return;
       const first = focusable[0];
@@ -34,6 +36,57 @@ export default function Navigation() {
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
+
+  if (isFrontPage) {
+    return (
+      <header className="front-nav">
+        <div className="front-nav__inner">
+          <Link to="/" className="front-nav__brand" aria-label="The Dwarica Group home">
+            <img src="/dgroup-mark.svg" alt="" />
+            <span className="front-nav__wordmark">The Dwarica Group</span>
+            <span className="front-nav__short-name">DGROUP</span>
+          </Link>
+          <nav className="front-nav__links" aria-label="Main navigation">
+            <a href="#strategies">Strategies</a>
+            <a href="#who-we-are">Vision</a>
+            <Link className="front-nav__market" to="/market">Marketplace</Link>
+            <Link to="/lp-portal">LP Portal</Link>
+            <Link to="/auth/login">Login</Link>
+          </nav>
+          <button
+            type="button"
+            className="front-nav__toggle"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="front-mobile-navigation"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+        <AnimatePresence initial={false}>
+          {mobileOpen ? (
+            <motion.nav
+              id="front-mobile-navigation"
+              className="front-nav__mobile"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22 }}
+            >
+              <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
+              <a href="#who-we-are" onClick={() => setMobileOpen(false)}>Vision</a>
+              <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link>
+              <Link to="/lp-portal" onClick={() => setMobileOpen(false)}>LP Portal</Link>
+              <Link to="/auth/login" onClick={() => setMobileOpen(false)}>Login</Link>
+            </motion.nav>
+          ) : null}
+        </AnimatePresence>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--canvas)]/80 backdrop-blur-xl">
