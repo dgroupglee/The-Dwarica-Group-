@@ -1,17 +1,21 @@
 import { Link, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import './publicHome.css';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
-import ManifestoSection from './components/ManifestoSection';
 import FirmIdentitySection from './components/FirmIdentitySection';
-import CompoundingEngineFlow from './components/CompoundingEngineFlow';
+import SectorTargetsSection from './components/SectorTargetsSection';
+import HowWeAcquireSection from './components/HowWeAcquireSection';
+import GenerateDeployCompoundSection from './components/GenerateDeployCompoundSection';
 import SevenStrategiesAccordion from './components/SevenStrategiesAccordion';
-import InvestorPitchSection from './components/InvestorPitchSection';
+import RealAssetsSection from './components/RealAssetsSection';
 import CapitalMarketsSection from './components/CapitalMarketsSection';
 import PrincipalsSection from './components/PrincipalsSection';
 import JoinFirmSection from './components/JoinFirmSection';
 import CapitalDeskSection from './components/CapitalDeskSection';
+import AcquisitionCriteriaSection from './components/AcquisitionCriteriaSection';
+import FrontPageEffects from './components/FrontPageEffects';
 import MarketGateway from './market/MarketGateway';
 import TimepiecesRealm from './market/TimepiecesRealm';
 import AutomobilesRealm from './market/AutomobilesRealm';
@@ -25,7 +29,6 @@ import LPPortalPage from './pages/LPPortalPage';
 import ResetPassword from './components/ResetPassword';
 import { supabase } from './utils/supabaseClient';
 import { CinematicInteractionSystems, FilmGrainOverlay } from './components/CinematicSystems';
-import AUMVisualizer from './components/AUMVisualizer';
 import HouseViewPage from './pages/HouseViewPage';
 import AdminPage from './pages/AdminPage';
 import MarketplaceCartDrawer from './components/MarketplaceCartDrawer';
@@ -37,31 +40,50 @@ import TypographyPreviewPage from './pages/TypographyPreviewPage';
 
 function HomePage() {
   return (
-    <>
+    <div className="public-home">
+      <FrontPageEffects />
       <HeroSection />
       <FirmIdentitySection />
-      <CompoundingEngineFlow />
+      <SectorTargetsSection />
+      <HowWeAcquireSection />
+      <GenerateDeployCompoundSection />
       <SevenStrategiesAccordion />
-      <AUMVisualizer />
-      <ManifestoSection />
-      <InvestorPitchSection />
+      <RealAssetsSection />
       <CapitalMarketsSection />
       <PrincipalsSection />
       <JoinFirmSection />
+      <AcquisitionCriteriaSection />
       <CapitalDeskSection />
-      <footer className="site-footer">
-        <Link to="/" className="site-footer-brand"><img src="/dgroup-mark.svg" alt="DGroup leaf mark" /></Link>
-        <span>© {new Date().getFullYear()} THE DWARICA GROUP</span>
-        <span>Private capital architecture / New York / London / Dubai</span>
+      <section className="front-final-cta" data-section-label="12 / CLOSING" aria-labelledby="front-final-title">
+        <span className="front-kicker" data-front-reveal>12 / The next step</span>
+        <h2 id="front-final-title" data-front-reveal>Start a <em>conversation</em>.</h2>
+        <div data-front-reveal>
+          <a className="front-button front-button--primary" href="#capital-desk">Request investor access</a>
+          <Link className="front-button front-button--quiet" to="/market">Explore the marketplace</Link>
+        </div>
+      </section>
+      <footer className="front-footer" data-section-label="13 / FOOTER">
+        <span className="front-footer__monogram" aria-hidden="true">DG</span>
+        <Link to="/" className="front-footer__brand" aria-label="The Dwarica Group home"><img src="/dgroup-mark.svg" alt="" /></Link>
+        <nav className="front-footer__links" aria-label="Footer navigation">
+          <a href="#strategies">Strategies</a>
+          <a href="#who-we-are">Vision</a>
+          <Link to="/market">Marketplace</Link>
+          <Link to="/lp-portal">LP Portal</Link>
+          <Link to="/auth/login">Login</Link>
+        </nav>
+        <p>Disclosure language pending counsel review.</p>
+        <span>© {new Date().getFullYear()} The Dwarica Group</span>
       </footer>
-    </>
+      <FloatingAllocationCta />
+    </div>
   );
 }
 
 function FloatingAllocationCta() {
   useEffect(() => {
     const hero = document.querySelector('#hero');
-    const footer = document.querySelector('.site-footer');
+    const footer = document.querySelector('.front-footer');
     const button = document.querySelector('.floating-allocation-cta');
     if (!button) return undefined;
     const heroObserver = hero ? new IntersectionObserver(([entry]) => button.classList.toggle('is-visible', !entry.isIntersecting), { threshold: 0.05 }) : null;
@@ -72,7 +94,7 @@ function FloatingAllocationCta() {
   }, []);
   return (
     <a href="#capital-desk" data-ripple className="floating-allocation-cta">
-      <span>Request Allocation</span>
+      <span>Request investor access</span>
       <strong>→</strong>
     </a>
   );
@@ -158,7 +180,9 @@ function EmailAccessModal() {
 }
 
 function AppContent() {
+  const location = useLocation();
   const { items, open, setOpen, removeItem, clear } = useCart();
+  const isPublicHome = location.pathname === '/';
   return (
     <div className="min-h-screen bg-[var(--canvas)] text-[#F5F5F7]">
       <Navigation />
@@ -196,14 +220,13 @@ function AppContent() {
           <Route path="/house-view" element={<HouseViewPage />} />
         </Routes>
       </main>
-      <FloatingAllocationCta />
       <EmailAccessModal />
       <MarketplaceCartDrawer items={items} open={open} onClose={() => setOpen(false)} onRemove={removeItem} onSubmitted={clear} />
       <CardTiltSystem />
       <ScrollRevealSystem />
-      <SmoothScrollSystem />
-      <CinematicInteractionSystems />
-      <FilmGrainOverlay />
+      {!isPublicHome ? <SmoothScrollSystem /> : null}
+      {!isPublicHome ? <CinematicInteractionSystems /> : null}
+      {!isPublicHome ? <FilmGrainOverlay /> : null}
     </div>
   );
 }
