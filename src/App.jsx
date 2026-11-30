@@ -83,14 +83,17 @@ function HomePage() {
 function FloatingAllocationCta() {
   useEffect(() => {
     const hero = document.querySelector('#hero');
+    const contact = document.querySelector('#capital-desk');
     const footer = document.querySelector('.front-footer');
     const button = document.querySelector('.floating-allocation-cta');
     if (!button) return undefined;
     const heroObserver = hero ? new IntersectionObserver(([entry]) => button.classList.toggle('is-visible', !entry.isIntersecting), { threshold: 0.05 }) : null;
+    const contactObserver = contact ? new IntersectionObserver(([entry]) => button.classList.toggle('contact-nearby', entry.isIntersecting), { threshold: 0.1 }) : null;
     const footerObserver = footer ? new IntersectionObserver(([entry]) => button.classList.toggle('footer-nearby', entry.isIntersecting), { threshold: 0.1 }) : null;
     if (heroObserver && hero) heroObserver.observe(hero);
+    if (contactObserver && contact) contactObserver.observe(contact);
     if (footerObserver && footer) footerObserver.observe(footer);
-    return () => { heroObserver?.disconnect(); footerObserver?.disconnect(); };
+    return () => { heroObserver?.disconnect(); contactObserver?.disconnect(); footerObserver?.disconnect(); };
   }, []);
   return (
     <a href="#capital-desk" data-ripple className="floating-allocation-cta">

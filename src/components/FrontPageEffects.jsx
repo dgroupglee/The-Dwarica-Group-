@@ -9,10 +9,12 @@ export default function FrontPageEffects() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rootScrollBehavior = document.documentElement.style.scrollBehavior;
     const bodyPerspective = document.body.style.perspective;
+    const bodyMinWidth = document.body.style.minWidth;
     const overflowRoots = [document.documentElement, document.body, document.getElementById('root')].filter(Boolean);
     const rootOverflow = overflowRoots.map((element) => element.style.overflowX);
     if (reducedMotion) document.documentElement.style.scrollBehavior = 'auto';
     document.body.style.perspective = 'none';
+    document.body.style.minWidth = '0';
     overflowRoots.forEach((element) => { element.style.overflowX = 'visible'; });
 
     let revealObserver;
@@ -50,6 +52,7 @@ export default function FrontPageEffects() {
       labelObserver?.disconnect();
       if (reducedMotion) document.documentElement.style.scrollBehavior = rootScrollBehavior;
       document.body.style.perspective = bodyPerspective;
+      document.body.style.minWidth = bodyMinWidth;
       overflowRoots.forEach((element, index) => { element.style.overflowX = rootOverflow[index]; });
     };
   }, []);

@@ -1636,6 +1636,12 @@
   bottom: 72px;
 }
 
+.public-home .floating-allocation-cta.contact-nearby {
+  transform: translateY(12px);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .public-home .floating-allocation-cta:hover {
   background: #172b45;
 }
@@ -2037,8 +2043,9 @@
   }
 
   .front-real-assets__types li {
-    padding: 20px 6px;
-    font-size: clamp(20px, 6vw, 28px);
+    padding: 20px 2px;
+    font-size: clamp(13px, 4vw, 16px);
+    white-space: nowrap;
   }
 
   .front-real-assets__notes {
