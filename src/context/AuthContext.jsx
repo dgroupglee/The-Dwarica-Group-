@@ -4,6 +4,7 @@ import { useDualBrain } from '../portal/useDualBrain';
 import { AuthContext } from './contextStore';
 
 export function AuthProvider({ children }) {
+  const [session, setSession] = useState(null);
   const [user, setUser] = useState(null);
   const [savedItems, setSavedItems] = useState([]);
   const [unlockedDossiers, setUnlockedDossiers] = useState([]);
@@ -17,23 +18,56 @@ export function AuthProvider({ children }) {
   const dualBrain = useDualBrain(user);
 
   useEffect(() => {
-    const readyFallback = window.setTimeout(() => setAuthReady(true), 2500);
-    const sessionRequest = supabase.auth.getSession();
-    const sessionTimeout = new Promise((resolve) => window.setTimeout(() => resolve({ data: { session: null } }), 2500));
-    Promise.race([sessionRequest, sessionTimeout]).then(({ data }) => {
-      setUser(data?.session?.user ?? null);
+    try {
+      const raw = window.localStorage.getItem('dgroup-auth');
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      const isUsable = parsed && typeof parsed === 'object' && (
+        parsed.currentSession ||
+        parsed.expires_at ||
+        parsed.provider_refresh_token ||
+        parsed.provider_token
+      );
+      if (!isUsable) {
+        window.localStorage.removeItem('dgroup-auth');
+      }
+    } catch {
+      window.localStorage.removeItem('dgroup-auth');
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const applySession = (nextSession) => {
+      if (!active) return;
+      setSession(nextSession ?? null);
+      setUser(nextSession?.user ?? null);
+      setAuthReady(true);
+    };
+
+    supabase.auth.getSession().then(({ data }) => {
+      applySession(data?.session ?? null);
     }).catch(() => {
-      setUser(null);
-    }).finally(() => {
-      window.clearTimeout(readyFallback);
-      setAuthReady(true);
+      applySession(null);
     });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      setAuthReady(true);
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === 'SIGNED_OUT') {
+        setSession(null);
+        setUser(null);
+        setAuthReady(true);
+        return;
+      }
+      if (event === 'TOKEN_REFRESHED' || event === 'SIGNED_IN' || event === 'USER_UPDATED' || event === 'INITIAL_SESSION') {
+        setSession(nextSession ?? null);
+        setUser(nextSession?.user ?? null);
+        setAuthReady(true);
+      }
     });
+
     return () => {
-      window.clearTimeout(readyFallback);
+      active = false;
       listener.subscription.unsubscribe();
     };
   }, []);
@@ -207,12 +241,16 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({
+      session,
       user,
       savedItems,
       unlockedDossiers,
       toastMessage,
       lastAction,
-      isAuthenticated: Boolean(user),
+      loading: !authReady,
+      authReady,
+      isAuthenticated: Boolean(session && user && !user.is_anonymous),
+      isMember: Boolean(session && user && !user.is_anonymous),
       notice: toastMessage,
       setNotice: setToastMessage,
       setToastMessage,
@@ -220,15 +258,18 @@ export function AuthProvider({ children }) {
       favoritePulseId,
       setEmailPrompt,
       submitEmailAccess,
-      authReady,
       updateFavoriteNote,
-      signOut: () => supabase.auth.signOut(),
+      signOut: async () => {
+        setSession(null);
+        setUser(null);
+        return supabase.auth.signOut();
+      },
       requestAccess,
       unlockDossier,
       toggleFavorite,
       favoriteItem: toggleFavorite,
     }),
-    [user, savedItems, unlockedDossiers, toastMessage, lastAction, favoritePulseId, emailPrompt, authReady, dualBrain]
+    [session, user, savedItems, unlockedDossiers, toastMessage, lastAction, favoritePulseId, emailPrompt, authReady, dualBrain]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

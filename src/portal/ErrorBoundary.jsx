@@ -9,6 +9,10 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     console.error('DGroup runtime recovery', error, info);
+    const endpoint = import.meta.env.VITE_ERROR_MONITOR_URL;
+    if (endpoint && typeof navigator !== 'undefined') {
+      navigator.sendBeacon?.(endpoint, JSON.stringify({ message: error.message, stack: error.stack, componentStack: info.componentStack, path: window.location.pathname }));
+    }
   }
 
   render() {

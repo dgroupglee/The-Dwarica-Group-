@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navigation from './components/Navigation';
@@ -28,6 +28,12 @@ import { CinematicInteractionSystems, FilmGrainOverlay } from './components/Cine
 import AUMVisualizer from './components/AUMVisualizer';
 import HouseViewPage from './pages/HouseViewPage';
 import AdminPage from './pages/AdminPage';
+import MarketplaceCartDrawer from './components/MarketplaceCartDrawer';
+import { useCart } from './context/useCart';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import DashboardSettings from './components/DashboardSettings';
+import AuthEntryPage from './pages/AuthEntryPage';
+import TypographyPreviewPage from './pages/TypographyPreviewPage';
 
 function HomePage() {
   return (
@@ -44,7 +50,8 @@ function HomePage() {
       <JoinFirmSection />
       <CapitalDeskSection />
       <footer className="site-footer">
-        <span>THE DWARICA GROUP</span>
+        <Link to="/" className="site-footer-brand"><img src="/dgroup-mark.svg" alt="DGroup leaf mark" /></Link>
+        <span>© {new Date().getFullYear()} THE DWARICA GROUP</span>
         <span>Private capital architecture / New York / London / Dubai</span>
       </footer>
     </>
@@ -103,9 +110,9 @@ function AuthSessionRedirect() {
         navigate('/reset-password', { replace: true });
         return;
       }
-      if (event === 'SIGNED_IN' && session) {
+      if (event === 'SIGNED_IN' && session && !session.user?.is_anonymous) {
         const currentPath = window.location.pathname;
-        if (currentPath === '/' || currentPath === '/auth/callback') navigate('/portal');
+        if (currentPath === '/auth/callback') navigate('/portal', { replace: true });
       }
     });
     return () => listener.subscription.unsubscribe();
@@ -141,12 +148,19 @@ function EmailAccessModal() {
     else setEmail('');
   };
   const isInquiry = emailPrompt?.type === 'inquiry';
-  return <AnimatePresence>{emailPrompt ? <motion.div className="market-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}><motion.div className="market-modal access-modal" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }} onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="private-access-title"><button type="button" className="modal-close" onClick={close} aria-label="Close access form"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg></button><span className="section-kicker">Private access</span><h2 id="private-access-title">{isInquiry ? 'Continue your private inquiry.' : 'Save your private selections.'}</h2><p>Enter your email to receive a secure magic link and {isInquiry ? 'continue with a principal.' : 'access the full details.'}</p><form onSubmit={submit}><label className="sr-only" htmlFor="access-email">Email address</label><input id="access-email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Direct email" autoFocus /><button type="submit" data-ripple className="primary-button">{isInquiry ? 'Continue securely' : 'Save my picks'}</button>{error ? <span className="success-note" role="alert">{error}</span> : null}</form></motion.div></motion.div> : null}</AnimatePresence>;
+  const isGuestCart = emailPrompt?.type === 'guest_cart';
+  const isGuestNudge = isGuestCart || emailPrompt?.type === 'favorite_added';
+  const title = isInquiry ? 'Continue your private inquiry.' : isGuestNudge ? 'Join The Dwarica Group' : 'Save your private selections.';
+  const subtitle = isGuestNudge
+    ? 'Join The Dwarica Group to save pieces, track allocations, and unlock member-only intel.'
+    : `Enter your email to receive a secure magic link and ${isInquiry ? 'continue with a principal.' : 'access the full details.'}`;
+  return <AnimatePresence>{emailPrompt ? <motion.div className={isGuestNudge ? 'guest-access-nudge-backdrop' : 'market-modal-backdrop'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}><motion.div className={isGuestNudge ? 'guest-access-nudge' : 'market-modal access-modal'} initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }} onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="private-access-title"><button type="button" className="modal-close" onClick={close} aria-label="Close access form"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg></button><span className="section-kicker">Private access</span><h2 id="private-access-title">{title}</h2><p>{subtitle}</p><form onSubmit={submit}><label className="sr-only" htmlFor="access-email">Email address</label><input id="access-email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Direct email" autoFocus /><button type="submit" data-ripple className="primary-button">{isInquiry ? 'Continue securely' : isGuestNudge ? 'Create Private Access' : 'Save my picks'}</button>{error ? <span className="success-note" role="alert">{error}</span> : null}</form></motion.div></motion.div> : null}</AnimatePresence>;
 }
 
 function AppContent() {
+  const { items, open, setOpen, removeItem, clear } = useCart();
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F7]">
+    <div className="min-h-screen bg-[var(--canvas)] text-[#F5F5F7]">
       <Navigation />
       <main>
         <AuthSessionRedirect />
@@ -156,18 +170,35 @@ function AppContent() {
           <Route path="/market/timepieces" element={<TimepiecesRealm />} />
           <Route path="/market/automobiles" element={<AutomobilesRealm />} />
           <Route path="/market/consign" element={<ConsignmentRealm />} />
-          <Route path="/dashboard" element={<PortalPage />} />
-          <Route path="/portal" element={<PortalPage />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<PortalPage />} />
+            <Route path="/dashboard/settings" element={<DashboardSettings />} />
+            <Route path="/dashboard/settings/profile" element={<DashboardSettings />} />
+            <Route path="/dashboard/settings/security" element={<DashboardSettings />} />
+            <Route path="/dashboard/settings/banking" element={<DashboardSettings />} />
+            <Route path="/portal" element={<PortalPage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin/pipeline" element={<AdminPage />} />
+            <Route path="/admin/inventory" element={<AdminPage />} />
+          </Route>
+
+          <Route path="/auth/login" element={<AuthEntryPage mode="login" />} />
+          <Route path="/auth/register" element={<AuthEntryPage mode="register" />} />
           <Route path="/auth/callback" element={<AuthCallbackPage />} />
           <Route path="/auth/reset" element={<PasswordResetRoute />} />
           <Route path="/reset-password" element={<PasswordResetRoute />} />
+          <Route path="/typography-preview" element={<TypographyPreviewPage />} />
           <Route path="/lp-portal" element={<LPPortalPage />} />
           <Route path="/house-view" element={<HouseViewPage />} />
-          <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </main>
       <FloatingAllocationCta />
       <EmailAccessModal />
+      <MarketplaceCartDrawer items={items} open={open} onClose={() => setOpen(false)} onRemove={removeItem} onSubmitted={clear} />
       <CardTiltSystem />
       <ScrollRevealSystem />
       <SmoothScrollSystem />

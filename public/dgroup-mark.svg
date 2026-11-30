@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">DGroup leaf mark</title>
+  <desc id="desc">A silver architectural leaf mark with a DG monogram on a dark blue field.</desc>
+  <rect width="160" height="160" rx="18" fill="#0A1830"/>
+  <path fill="#183B63" stroke="#D8E3EE" stroke-width="3" d="M80 10c35 18 52 45 44 76-6 23-23 43-44 60-21-17-38-37-44-60C28 55 45 28 80 10Z"/>
+  <path fill="none" stroke="#F1F6FB" stroke-width="4" d="M80 28v92M80 64c-13-9-24-20-31-34M80 82c14-10 24-21 31-35"/>
+  <text x="80" y="151" text-anchor="middle" fill="#F1F6FB" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">DG</text>
+</svg>

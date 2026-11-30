@@ -1,21 +1,36 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useDualBrain } from './useDualBrain';
+import { getEngagementState, logEngagement } from '../lib/engagement';
 
-const initialState = { target_budget: 50000, brand_weights: {}, viewed_refs: [], dwellEvents: [] };
+const stored = typeof window !== 'undefined' ? getEngagementState() : {};
+const initialState = {
+  target_budget: stored.inferredBand?.midpoint || null,
+  brand_weights: {},
+  viewed_refs: [],
+  dwellEvents: stored.events || [],
+  inferredBand: stored.inferredBand || null,
+};
 
 function reducer(state, action) {
   if (action.type !== 'DWELL') return state;
   const event = action.payload;
+  const engagement = logEngagement({
+    userId: action.userId,
+    itemId: event.reference,
+    action: 'view',
+    brand: event.brand,
+    price: event.price,
+    category: event.category,
+  });
   const nextEvents = [...state.dwellEvents, event];
   const nextBrands = { ...state.brand_weights, [event.brand]: (state.brand_weights[event.brand] || 0) + 1 };
   const nextRefs = [...new Set([...state.viewed_refs, event.reference])].slice(-80);
-  const shouldRecalculate = nextEvents.length % 5 === 0;
-  const recentPrices = shouldRecalculate ? nextEvents.slice(-5).map((item) => item.price).filter(Number.isFinite) : [];
   return {
-    target_budget: recentPrices.length ? Math.round(recentPrices.reduce((sum, price) => sum + price, 0) / recentPrices.length) : state.target_budget,
+    target_budget: engagement.inferredBand?.midpoint || state.target_budget,
     brand_weights: nextBrands,
     viewed_refs: nextRefs,
     dwellEvents: nextEvents.slice(-40),
+    inferredBand: engagement.inferredBand || state.inferredBand,
   };
 }
 
@@ -51,7 +66,7 @@ export function useAffinity(user) {
           if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
             const timer = window.setTimeout(() => {
               const price = Number(entry.target.dataset.price);
-              dispatch({ type: 'DWELL', payload: { reference, brand: entry.target.dataset.brand || 'Private desk', price } });
+              dispatch({ type: 'DWELL', userId: user?.id || null, payload: { reference, brand: entry.target.dataset.brand || 'Private desk', price, category: entry.target.dataset.category || 'Private asset' } });
               timers.current.delete(reference);
             }, 1500);
             timers.current.set(reference, timer);
@@ -63,7 +78,7 @@ export function useAffinity(user) {
       }, { threshold: [0, 0.75, 1] });
     }
     observer.current.observe(node);
-  }, []);
+  }, [user]);
 
   const topBrand = useMemo(() => Object.entries(state.brand_weights).sort((a, b) => b[1] - a[1])[0]?.[0] || null, [state.brand_weights]);
   return { affinity: state, topBrand, observeCard };

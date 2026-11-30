@@ -23,6 +23,11 @@ const cards = [
 export default function CapitalDesk() {
   const { requestAccess } = useAuth();
   const [submitted, setSubmitted] = useState(false);
+  const paymentProtectionSteps = [
+    { step: '01', title: 'Funds are secured', copy: 'Buyer funds are placed with a licensed third-party custodian and held in a segregated account until the transaction meets the agreed conditions.' },
+    { step: '02', title: 'Verification is completed', copy: 'Ownership, condition, and transfer documents are verified before release is approved, which reduces counterparty risk in a private inventory market.' },
+    { step: '03', title: 'Release is documented', copy: 'Once the asset is delivered and accepted, the release is executed and recorded through the same institutional settlement trail.' }
+  ];
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -46,7 +51,24 @@ export default function CapitalDesk() {
             <div><span>Preferred verticals</span><strong>Real assets / services / specialty operators</strong><p>Fragmented categories where local knowledge and operating control create a durable advantage.</p></div>
             <div><span>Ownership posture</span><strong>Control or aligned governance</strong><p>We seek a defined decision-rights framework and a credible path to long-duration ownership.</p></div>
           </div>
-          <div className="settlement-protocol"><span>Institutional settlement protocol</span><p>When terms are confirmed, settlement is coordinated through documented bank-to-bank wire execution, legal escrow where appropriate, and verified physical asset handover or insured direct shipping.</p></div>
+          <div className="settlement-protocol">
+            <span>Institutional settlement protocol</span>
+            <p>When terms are confirmed, settlement is coordinated through documented bank-to-bank wire execution, legal escrow where appropriate, and verified physical asset handover or insured direct shipping.</p>
+            <div className="payment-protection-grid">
+              <div className="payment-protection-card">
+                <span>How payment protection works</span>
+                <strong>Protected until completion.</strong>
+                <p>Funds are segregated and only released when the transaction condition set is satisfied, creating a clear institutional trust layer for private-market purchase activity.</p>
+              </div>
+              {paymentProtectionSteps.map((item) => (
+                <div key={item.step} className="payment-protection-card">
+                  <span>{item.step}</span>
+                  <strong>{item.title}</strong>
+                  <p>{item.copy}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="capital-intake-wrap">

@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from 'react';
 
 
 const strategies = [
@@ -9,58 +8,31 @@ const strategies = [
   { id: '04', title: 'Capital Markets', description: 'The firm maintains an active multi-instrument capital deployment desk across public equities, options, futures, crypto, and regulated prediction markets. Long-term compounding through tax-advantaged equity allocation runs in parallel with active positioning across macro themes and event-driven markets. Every instrument has a defined position size, documented thesis, and process-driven entry and exit.', bullets: ['Market timing', 'Risk control', 'Liquidity options'], labels: ['Why it matters', 'Guardrail', 'Available choices', 'Portfolio role'], theme: 'Keep capital ready and informed' },
   { id: '05', title: 'Luxury Automotive', description: 'We operate a private brokerage for buyers and sellers of exotic and ultra-luxury vehicles — Mercedes-Maybach, Rolls-Royce, Lamborghini, Bentley, Brabus, McLaren, and comparable. No physical lot. No inventory risk. Every listing represents a vehicle we can deliver. Transactions close privately at pricing that reflects real market intelligence.', bullets: ['Rare inventory', 'Trusted provenance', 'Fast execution'], labels: ['Inventory', 'Confidence', 'Client experience', 'Transaction role'], theme: 'High-value assets with clear demand' },
   { id: '06', title: 'Watches & Fine Jewelry', description: 'Through licensed dealer credentials and private wholesale networks unavailable to retail participants, The Dwarica Group sources luxury watches and fine jewelry for private clients at pricing the public market cannot replicate. Vacheron Constantin, Patek Philippe, Richard Mille, Audemars Piguet, Rolex, Cartier. We source to confirmed buyers. The asset arrives. That is the entire model.', bullets: ['Authenticated pieces', 'Strong resale confidence', 'Collector demand'], labels: ['Verification', 'Market test', 'Audience', 'Value source'], theme: 'Premium assets with trusted value' },
-  { id: '07', title: 'Glee Music Collective', description: 'The firm\'s entertainment vertical is an independent music label executing a founder-led rollout — building proprietary audience infrastructure and catalog before any public launch. Both principals operate this vertical. Streaming royalties, sync licensing, brand integration, and label equity compound into a significant IP asset class. The creative vision and business architecture are built simultaneously.', bullets: ['Royalties', 'Creative rights', 'Long-term income'], labels: ['Revenue stream', 'What is owned', 'Time horizon', 'Strategic role'], theme: 'Turn creative assets into recurring income' },
 ];
 
 export default function SevenStrategiesAccordion() {
-  const ref = useRef(null);
-  const activeIndexRef = useRef(0);
-  const wheelCooldownRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const activeStrategy = strategies[activeIndex];
 
-  const selectStrategy = (index) => {
-    activeIndexRef.current = index;
-    setActiveIndex(index);
-  };
-
-  useEffect(() => {
-    const section = ref.current;
-    if (!section) return undefined;
-    const onWheel = (event) => {
-      if (window.innerWidth < 769 || Math.abs(event.deltaY) < 8) return;
-      const direction = event.deltaY > 0 ? 1 : -1;
-      const current = activeIndexRef.current;
-      const next = Math.max(0, Math.min(strategies.length - 1, current + direction));
-      if (next === current) return;
-      event.preventDefault();
-      if (wheelCooldownRef.current) return;
-      wheelCooldownRef.current = true;
-      selectStrategy(next);
-      window.setTimeout(() => { wheelCooldownRef.current = false; }, 620);
-    };
-    section.addEventListener('wheel', onWheel, { passive: false });
-    return () => section.removeEventListener('wheel', onWheel);
-  }, []);
+  const selectStrategy = (index) => setActiveIndex(index);
 
   return (
-    <section ref={ref} id="strategies" className="strategies-section">
+    <section id="strategies" className="strategies-section">
       <div className="section-frame">
-        <div className="section-kicker">Seven strategies</div>
-        <h2 className="section-title">A unified operating system built around seven execution lanes.</h2>
-        <p className="strategy-intro">The firm’s seven strategies are not separate silos. They are coordinated tools within one operating system: some create liquidity, some acquire durable assets, some scale ownership, and others strengthen market intelligence, financing flexibility, and income generation. Together they give the platform more optionality than any single strategy could provide on its own.</p>
+        <div className="section-kicker">Six strategies</div>
+        <h2 className="section-title font-serif font-medium tracking-tight text-zinc-100">A unified operating system built around six execution lanes.</h2>
+        <p className="strategy-intro">The firm’s six active strategies are not separate silos. They are coordinated tools within one operating system: some create liquidity, some acquire durable assets, some scale ownership, and others strengthen market intelligence, financing flexibility, and income generation. Together they give the platform more optionality than any single strategy could provide on its own.</p>
 
         <div className="strategy-viewport-shell">
         <div className="strategy-viewport">
           <div className="strategy-index-list" aria-label="Select a compounding strategy">
-            <div className="strategy-console-label"><span>Operating lanes</span><strong>{String(activeIndex + 1).padStart(2, '0')} / 07</strong></div>
+            <div className="strategy-console-label"><span>Operating lanes</span><strong>{String(activeIndex + 1).padStart(2, '0')} / 06</strong></div>
             {strategies.map((strategy, index) => <button type="button" key={strategy.id} className={`strategy-number ${index === activeIndex ? 'active' : ''}`} onClick={() => selectStrategy(index)} aria-pressed={index === activeIndex}><span>{strategy.id}</span><span>{strategy.title}</span></button>)}
             <div className="strategy-progress" aria-hidden="true"><span style={{ width: `${((activeIndex + 1) / strategies.length) * 100}%` }} /></div>
             <p className="strategy-console-hint">Select a lane or continue scrolling to move through the operating system.</p>
           </div>
           <div className="strategy-stack">
-            <AnimatePresence mode="wait">
-              <motion.article className="strategy-panel-item strategy-panel-item--active" key={activeStrategy.id} initial={{ opacity: 0, x: 28, filter: 'blur(8px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, x: -18, filter: 'blur(6px)' }} transition={{ duration: .45, ease: [0.22, 1, .36, 1] }}>
+            <article className="strategy-panel-item strategy-panel-item--active" key={activeStrategy.id}>
                 <div className="strategy-panel-head">
                   <span className="strategy-no">Strategy {activeStrategy.id}</span>
                   <span className="strategy-panel-status"><i /> Active thesis</span>
@@ -71,29 +43,28 @@ export default function SevenStrategiesAccordion() {
                   <div className="strategy-meta-card"><span>{activeStrategy.labels[0]}</span><strong>{activeStrategy.theme}</strong></div>
                   {activeStrategy.bullets.map((bullet, index) => <div key={bullet} className="strategy-meta-card"><span>{activeStrategy.labels[index + 1]}</span><strong>{bullet}</strong></div>)}
                 </div>
-              </motion.article>
-            </AnimatePresence>
+              </article>
           </div>
         </div>
         </div>
-        <motion.div className="strategy-architecture-band" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65 }}>
-          <div className="strategy-architecture-lead"><span className="section-kicker">The operating system / capital flow</span><h3>Seven lanes. Three roles. One durable holding structure.</h3><p>The strategies are designed to work in sequence. Transactional desks create useful proximity to demand, ownership strategies convert that intelligence into durable assets, and the wider platform recycles yield into the next high-conviction opportunity.</p></div>
+        <div className="strategy-architecture-band">
+          <div className="strategy-architecture-lead"><span className="section-kicker">The operating system / capital flow</span><h3>Six lanes. Three roles. One durable holding structure.</h3><p>The strategies are designed to work in sequence. Transactional desks create useful proximity to demand, ownership strategies convert that intelligence into durable assets, and the wider platform recycles yield into the next high-conviction opportunity.</p></div>
           <div className="strategy-architecture-steps">
             <article><span>01 / Generate</span><strong>Liquidity and intelligence</strong><p>Live transaction flow keeps the firm close to pricing, demand, and motivated counterparties.</p></article>
             <article><span>02 / Deploy</span><strong>Control and ownership</strong><p>Capital moves into real assets and operating companies with defined downside guardrails.</p></article>
             <article><span>03 / Compound</span><strong>Permanent optionality</strong><p>Cash flow, equity value, and market intelligence strengthen every future deployment decision.</p></article>
           </div>
-        </motion.div>
-        <motion.div className="strategy-command-box" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .65, delay: .08 }}>
+        </div>
+        <div className="strategy-command-box">
           <div className="strategy-command-mark"><strong>DG</strong><span>Private<br />allocation<br />map</span></div>
           <div className="strategy-cycle-header"><span className="section-kicker">The command layer / live allocation logic</span><h3>Where market signal becomes durable position.</h3><p>The seven lanes are the visible surface of a deeper operating loop. Information enters through live demand, gets tested against basis and downside, then returns as a stronger decision for the next deployment.</p><div className="strategy-command-spec"><span>System output</span><strong>Institutional optionality</strong><small>Every lane should improve the quality, timing, or durability of the next allocation.</small></div></div>
           <div className="strategy-cycle-track" aria-label="Private allocation sequence">
             <div><span>01 / Signal</span><strong>Read demand</strong><small>Proximity to live markets</small></div><i aria-hidden="true">→</i><div><span>02 / Basis</span><strong>Price risk</strong><small>Discipline before velocity</small></div><i aria-hidden="true">→</i><div><span>03 / Position</span><strong>Take control</strong><small>Ownership with a point of view</small></div><i aria-hidden="true">→</i><div><span>04 / Continuity</span><strong>Extend duration</strong><small>Make the next decision better</small></div>
           </div>
-          <div className="strategy-register-heading"><span>System register</span><small>Seven execution lanes / one operating standard</small></div>
+          <div className="strategy-register-heading"><span>System register</span><small>Six execution lanes / one operating standard</small></div>
           <div className="strategy-lane-register">{strategies.map((strategy) => <div key={`register-${strategy.id}`}><span>{strategy.id}</span><strong>{strategy.title}</strong><small>{strategy.theme}</small></div>)}</div>
-          <div className="strategy-closing-panel"><div><span className="section-kicker">System conclusion / principal view</span><h4>The strategy is not the lane. It is the relationship between them.</h4></div><p>When one market slows, another creates signal. When one asset requires patience, another creates liquidity. That is the advantage of building a holding structure designed to keep learning, deploying, and compounding.</p><strong className="strategy-closing-mark">DG / 07 → 01</strong></div>
-        </motion.div>
+          <div className="strategy-closing-panel"><div><span className="section-kicker">System conclusion / principal view</span><h4>The strategy is not the lane. It is the relationship between them.</h4></div><p>When one market slows, another creates signal. When one asset requires patience, another creates liquidity. That is the advantage of building a holding structure designed to keep learning, deploying, and compounding.</p><strong className="strategy-closing-mark">DG / 06 → 01</strong></div>
+        </div>
       </div>
     </section>
   );

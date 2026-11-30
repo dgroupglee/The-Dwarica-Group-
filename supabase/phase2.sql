@@ -8,12 +8,6 @@ create table if not exists account_activity (id uuid default gen_random_uuid() p
 create table if not exists closed_deals (id uuid default gen_random_uuid() primary key, account_id uuid references accounts(id), item_name text, item_category text, sale_price numeric, closed_at timestamptz default now());
 create table if not exists firm_pulse (id uuid default gen_random_uuid() primary key, content text not null, created_at timestamptz default now(), published boolean default false);
 
-insert into firm_pulse (content, published) values
-('Capital markets desk maintained active positioning across equities and prediction markets through the current cycle. Multi-instrument approach continues to generate consistent returns on deployed capital.', true),
-('Real estate pipeline active across Nassau and Suffolk County. Two pre-foreclosure targets under review. Commercial pipeline expanding into Florida and Georgia corridors.', true),
-('Private equity acquisition pipeline: three targets currently under diligence in the $300K–$800K SDE range. Seller financing structures being evaluated on all three.', true)
-on conflict do nothing;
-
 alter table accounts enable row level security;
 alter table inquiries enable row level security;
 alter table favorites enable row level security;
