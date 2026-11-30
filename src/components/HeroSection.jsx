@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { frontRevealDelay } from '../motion/frontMotion';
 
 export default function HeroSection() {
   const heroRef = useRef(null);
@@ -8,6 +9,7 @@ export default function HeroSection() {
     if (!hero || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return undefined;
     const layers = [
       [hero.querySelector('.front-hero__video-slot'), 8, 6],
+      [hero.querySelector('.front-hero__water'), 14, 8],
       [hero.querySelector('.front-hero__crystal'), -22, -12],
     ];
     const onPointerMove = (event) => {
@@ -46,6 +48,7 @@ export default function HeroSection() {
         </defs>
       </svg>
       <div className="front-hero__sweep" aria-hidden="true" />
+      <span className="front-kicker front-hero__label">Private equity platform</span>
       <svg className="front-hero__crystal" viewBox="0 0 640 640" fill="none" aria-hidden="true">
         <path d="M320 24 516 180 572 362 320 616 68 362 124 180 320 24Z" fill="url(#crystal-fill)" fillOpacity=".38" stroke="url(#crystal-stroke)" strokeWidth="1.5" />
         <path d="m124 180 196 34 196-34M68 362l252-148 252 148M320 24v190m0 402V214M68 362h504M124 180l196 182 196-182M68 362l252 254 252-254m-252-402L124 180m196 34L516 180m-196 34 252 148m-252-148L68 362m252-148 196 328m-196-328L68 362m252-148v402m0-402L68 362m252-148 252 148M124 180l196 436m196-436L320 616" stroke="url(#crystal-stroke)" strokeOpacity=".66" strokeWidth="1" />
@@ -63,10 +66,9 @@ export default function HeroSection() {
         </defs>
       </svg>
       <div className="front-hero__inner">
-        <span className="front-kicker" data-front-reveal>Private equity platform</span>
-        <h1 id="front-hero-title" data-front-reveal style={{ '--front-reveal-delay': '60ms' }}>The Dwarica <em>Group</em>.</h1>
-        <p data-front-reveal style={{ '--front-reveal-delay': '120ms' }}>We acquire, operate, and scale businesses and real assets.</p>
-        <div className="front-hero__actions" data-front-reveal style={{ '--front-reveal-delay': '180ms' }}>
+        <h1 id="front-hero-title" data-front-reveal style={{ '--front-reveal-delay': frontRevealDelay(1) }}>The Dwarica <em>Group</em>.</h1>
+        <p data-front-reveal style={{ '--front-reveal-delay': frontRevealDelay(2) }}>We acquire, operate, and scale businesses and real assets.</p>
+        <div className="front-hero__actions" data-front-reveal style={{ '--front-reveal-delay': frontRevealDelay(3) }}>
           <a className="front-button front-button--primary" href="#sectors">Explore our sectors</a>
           <a className="front-button front-button--quiet" href="#capital-desk">Request investor access</a>
         </div>

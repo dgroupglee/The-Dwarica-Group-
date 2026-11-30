@@ -26,7 +26,7 @@ export default function CapitalDesk() {
   };
 
   return (
-    <section className="front-section front-contact" id="capital-desk" data-section-label="11 / CAPITAL DESK" aria-labelledby="front-contact-title">
+    <section className="front-section front-contact" id="capital-desk" data-section-label="14 / CAPITAL DESK" aria-labelledby="front-contact-title">
       <div className="front-contact__card" data-front-reveal>
         <span className="front-kicker">Capital Desk</span>
         <h2 id="front-contact-title">One direct <em>conversation</em>.</h2>

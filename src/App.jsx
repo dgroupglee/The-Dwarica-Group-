@@ -1,5 +1,5 @@
 import { Link, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import './publicHome.css';
 import Navigation from './components/Navigation';
@@ -7,7 +7,6 @@ import HeroSection from './components/HeroSection';
 import FirmIdentitySection from './components/FirmIdentitySection';
 import SectorTargetsSection from './components/SectorTargetsSection';
 import HowWeAcquireSection from './components/HowWeAcquireSection';
-import GenerateDeployCompoundSection from './components/GenerateDeployCompoundSection';
 import SevenStrategiesAccordion from './components/SevenStrategiesAccordion';
 import RealAssetsSection from './components/RealAssetsSection';
 import CapitalMarketsSection from './components/CapitalMarketsSection';
@@ -15,11 +14,12 @@ import PrincipalsSection from './components/PrincipalsSection';
 import JoinFirmSection from './components/JoinFirmSection';
 import CapitalDeskSection from './components/CapitalDeskSection';
 import AcquisitionCriteriaSection from './components/AcquisitionCriteriaSection';
+import CapitalDeploymentSection from './components/CapitalDeploymentSection';
+import InvestorAccessSection from './components/InvestorAccessSection';
+import PipelineSection from './components/PipelineSection';
+import CredibilityStrip from './components/CredibilityStrip';
+import RisksDisclosureSection from './components/RisksDisclosureSection';
 import FrontPageEffects from './components/FrontPageEffects';
-import MarketGateway from './market/MarketGateway';
-import TimepiecesRealm from './market/TimepiecesRealm';
-import AutomobilesRealm from './market/AutomobilesRealm';
-import ConsignmentRealm from './market/ConsignmentRealm';
 import { useAuth } from './context/useAuth';
 import PortalPage from './portal/PortalPage';
 import ScrollRevealSystem from './components/ScrollRevealSystem';
@@ -37,6 +37,13 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import DashboardSettings from './components/DashboardSettings';
 import AuthEntryPage from './pages/AuthEntryPage';
 import TypographyPreviewPage from './pages/TypographyPreviewPage';
+import LegalInformationPage from './pages/LegalInformationPage';
+import { FRONT_MOTION } from './motion/frontMotion';
+
+const MarketGateway = lazy(() => import('./market/MarketGateway'));
+const TimepiecesRealm = lazy(() => import('./market/TimepiecesRealm'));
+const AutomobilesRealm = lazy(() => import('./market/AutomobilesRealm'));
+const ConsignmentRealm = lazy(() => import('./market/ConsignmentRealm'));
 
 function HomePage() {
   return (
@@ -46,23 +53,19 @@ function HomePage() {
       <FirmIdentitySection />
       <SectorTargetsSection />
       <HowWeAcquireSection />
-      <GenerateDeployCompoundSection />
       <SevenStrategiesAccordion />
       <RealAssetsSection />
       <CapitalMarketsSection />
       <PrincipalsSection />
       <JoinFirmSection />
       <AcquisitionCriteriaSection />
+      <CapitalDeploymentSection />
+      <InvestorAccessSection />
+      <PipelineSection />
+      <CredibilityStrip />
       <CapitalDeskSection />
-      <section className="front-final-cta" data-section-label="12 / CLOSING" aria-labelledby="front-final-title">
-        <span className="front-kicker" data-front-reveal>12 / The next step</span>
-        <h2 id="front-final-title" data-front-reveal>Start a <em>conversation</em>.</h2>
-        <div data-front-reveal>
-          <a className="front-button front-button--primary" href="#capital-desk">Request investor access</a>
-          <Link className="front-button front-button--quiet" to="/market">Explore the marketplace</Link>
-        </div>
-      </section>
-      <footer className="front-footer" data-section-label="13 / FOOTER">
+      <RisksDisclosureSection />
+      <footer className="front-footer" data-section-label="16 / FOOTER">
         <span className="front-footer__monogram" aria-hidden="true">DG</span>
         <Link to="/" className="front-footer__brand" aria-label="The Dwarica Group home"><img src="/dgroup-mark.svg" alt="" /></Link>
         <nav className="front-footer__links" aria-label="Footer navigation">
@@ -71,12 +74,30 @@ function HomePage() {
           <Link to="/market">Marketplace</Link>
           <Link to="/lp-portal">LP Portal</Link>
           <Link to="/auth/login">Login</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/disclosures">Disclosures</Link>
         </nav>
         <p>Disclosure language pending counsel review.</p>
         <span>© {new Date().getFullYear()} The Dwarica Group</span>
       </footer>
       <FloatingAllocationCta />
     </div>
+  );
+}
+
+function PublicRouteTransition({ children }) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const duration = reducedMotion ? 0 : FRONT_MOTION.routeDuration / 1000;
+  return (
+    <motion.div
+      initial={reducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration, ease: FRONT_MOTION.easing }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -186,42 +207,66 @@ function AppContent() {
   const location = useLocation();
   const { items, open, setOpen, removeItem, clear } = useCart();
   const isPublicHome = location.pathname === '/';
+  const animatedPublicRoutes = new Set([
+    '/',
+    '/market',
+    '/market/timepieces',
+    '/market/automobiles',
+    '/market/consign',
+    '/privacy',
+    '/terms',
+    '/disclosures',
+    '/house-view',
+    '/typography-preview',
+  ]).has(location.pathname);
+  const routes = (
+    <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
+      <Routes location={location}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/market" element={<MarketGateway />} />
+        <Route path="/market/timepieces" element={<TimepiecesRealm />} />
+        <Route path="/market/automobiles" element={<AutomobilesRealm />} />
+        <Route path="/market/consign" element={<ConsignmentRealm />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<PortalPage />} />
+          <Route path="/dashboard/settings" element={<DashboardSettings />} />
+          <Route path="/dashboard/settings/profile" element={<DashboardSettings />} />
+          <Route path="/dashboard/settings/security" element={<DashboardSettings />} />
+          <Route path="/dashboard/settings/banking" element={<DashboardSettings />} />
+          <Route path="/portal" element={<PortalPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/pipeline" element={<AdminPage />} />
+          <Route path="/admin/inventory" element={<AdminPage />} />
+        </Route>
+
+        <Route path="/auth/login" element={<AuthEntryPage mode="login" />} />
+        <Route path="/auth/register" element={<AuthEntryPage mode="register" />} />
+        <Route path="/auth/callback" element={<AuthCallbackPage />} />
+        <Route path="/auth/reset" element={<PasswordResetRoute />} />
+        <Route path="/reset-password" element={<PasswordResetRoute />} />
+        <Route path="/typography-preview" element={<TypographyPreviewPage />} />
+        <Route path="/lp-portal" element={<LPPortalPage />} />
+        <Route path="/house-view" element={<HouseViewPage />} />
+        <Route path="/privacy" element={<LegalInformationPage type="privacy" />} />
+        <Route path="/terms" element={<LegalInformationPage type="terms" />} />
+        <Route path="/disclosures" element={<LegalInformationPage type="disclosures" />} />
+      </Routes>
+    </Suspense>
+  );
   return (
     <div className="min-h-screen bg-[var(--canvas)] text-[#F5F5F7]">
       <Navigation />
       <main>
         <AuthSessionRedirect />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/market" element={<MarketGateway />} />
-          <Route path="/market/timepieces" element={<TimepiecesRealm />} />
-          <Route path="/market/automobiles" element={<AutomobilesRealm />} />
-          <Route path="/market/consign" element={<ConsignmentRealm />} />
-
-          <Route element={<ProtectedRoute />}>
-            <Route path="/dashboard" element={<PortalPage />} />
-            <Route path="/dashboard/settings" element={<DashboardSettings />} />
-            <Route path="/dashboard/settings/profile" element={<DashboardSettings />} />
-            <Route path="/dashboard/settings/security" element={<DashboardSettings />} />
-            <Route path="/dashboard/settings/banking" element={<DashboardSettings />} />
-            <Route path="/portal" element={<PortalPage />} />
-          </Route>
-
-          <Route element={<ProtectedRoute />}>
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="/admin/pipeline" element={<AdminPage />} />
-            <Route path="/admin/inventory" element={<AdminPage />} />
-          </Route>
-
-          <Route path="/auth/login" element={<AuthEntryPage mode="login" />} />
-          <Route path="/auth/register" element={<AuthEntryPage mode="register" />} />
-          <Route path="/auth/callback" element={<AuthCallbackPage />} />
-          <Route path="/auth/reset" element={<PasswordResetRoute />} />
-          <Route path="/reset-password" element={<PasswordResetRoute />} />
-          <Route path="/typography-preview" element={<TypographyPreviewPage />} />
-          <Route path="/lp-portal" element={<LPPortalPage />} />
-          <Route path="/house-view" element={<HouseViewPage />} />
-        </Routes>
+        {animatedPublicRoutes ? (
+          <AnimatePresence mode="wait" initial={false}>
+            <PublicRouteTransition key={location.pathname}>{routes}</PublicRouteTransition>
+          </AnimatePresence>
+        ) : routes}
       </main>
       <EmailAccessModal />
       <MarketplaceCartDrawer items={items} open={open} onClose={() => setOpen(false)} onRemove={removeItem} onSubmitted={clear} />

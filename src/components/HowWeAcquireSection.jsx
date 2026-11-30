@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { frontRevealDelay } from '../motion/frontMotion';
 
 const steps = [
   { title: 'Source and screen', detail: 'We look where others don’t, and advance what holds up.' },
@@ -37,7 +38,6 @@ function AcquisitionCrystal({ stage }) {
     </svg>
   );
 }
-
 export default function HowWeAcquireSection() {
   const rollupRef = useRef(null);
 
@@ -62,7 +62,7 @@ export default function HowWeAcquireSection() {
       </div>
       <ol className="front-acquire__steps">
         {steps.map((step, index) => (
-          <li key={step.title} data-front-reveal style={{ '--front-reveal-delay': `${index * 60}ms` }}>
+          <li key={step.title} data-front-reveal style={{ '--front-reveal-delay': frontRevealDelay(index) }}>
             <div className={`front-acquire__crystal front-acquire__crystal--${index + 1}`}>
               <AcquisitionCrystal stage={index} />
             </div>

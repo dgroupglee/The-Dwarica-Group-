@@ -2,9 +2,9 @@ const propertyTypes = ['Commercial', 'Industrial', 'Residential'];
 
 export default function RealAssetsSection() {
   return (
-    <section className="front-section front-real-assets" data-section-label="06 / REAL ASSETS" aria-labelledby="front-real-assets-title">
+    <section className="front-section front-real-assets" data-section-label="05 / REAL ASSETS" aria-labelledby="front-real-assets-title">
       <div className="front-section__heading" data-front-reveal>
-        <span className="front-kicker">06 / Real assets</span>
+        <span className="front-kicker">05 / Real assets</span>
         <h2 id="front-real-assets-title">Property, considered with <em>care</em>.</h2>
       </div>
       <ul className="front-real-assets__types" data-front-reveal>

@@ -10,9 +10,9 @@ export default function CapitalMarketsSection() {
   const [activeStandard, setActiveStandard] = useState(0);
 
   return (
-    <section className="front-section front-standard" data-section-label="07 / OPERATING STANDARD" aria-labelledby="front-standard-title">
+    <section className="front-section front-standard" data-section-label="06 / OPERATING STANDARD" aria-labelledby="front-standard-title">
       <div className="front-section__heading" data-front-reveal>
-        <span className="front-kicker">07 / Operating Standard</span>
+        <span className="front-kicker">06 / Operating Standard</span>
         <h2 id="front-standard-title">Market intelligence is an operating <em>input</em>.</h2>
       </div>
       <div className="front-standard__console" data-front-reveal>

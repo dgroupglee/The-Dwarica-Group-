@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { frontRevealDelay } from '../motion/frontMotion';
 
 const sectors = [
   { title: 'Automotive', detail: 'Car dealerships, auto body shops, retail, and aftermarket services.' },
@@ -30,7 +31,7 @@ export default function SectorTargetsSection() {
             key={title}
             open={openSector === index}
             data-front-reveal
-            style={{ '--front-reveal-delay': `${index % 4 * 60}ms` }}
+            style={{ '--front-reveal-delay': frontRevealDelay(index % 4) }}
             onToggle={(event) => {
               const isOpen = event.currentTarget.open;
               setOpenSector((current) => (isOpen ? index : current === index ? null : current));

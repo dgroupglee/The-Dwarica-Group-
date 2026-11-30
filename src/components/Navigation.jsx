@@ -7,7 +7,7 @@ import { Button } from './ui/button';
 
 const navItems = [
   { label: 'Strategies', href: '/#strategies' },
-  { label: 'Engine', href: '/#compounding-engine' },
+  { label: 'Approach', href: '/#how-we-acquire' },
   { label: 'Vision', href: '/#manifesto' },
   { label: 'Capital Desk', href: '/#capital-desk' },
 ];
@@ -46,6 +46,9 @@ export default function Navigation() {
             <span className="front-nav__wordmark">The Dwarica Group</span>
             <span className="front-nav__short-name">DGROUP</span>
           </Link>
+          <span className="front-nav__section-indicator" data-front-section-indicator aria-hidden="true">
+            00 / INTRODUCTION
+          </span>
           <nav className="front-nav__links" aria-label="Main navigation">
             <a href="#strategies">Strategies</a>
             <a href="#who-we-are">Vision</a>

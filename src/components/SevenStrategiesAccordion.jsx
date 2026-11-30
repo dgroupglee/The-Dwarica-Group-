@@ -1,3 +1,5 @@
+import { frontRevealDelay } from '../motion/frontMotion';
+
 const strategies = [
   {
     title: 'Commercial real estate',
@@ -27,14 +29,14 @@ const strategies = [
 
 export default function SevenStrategiesAccordion() {
   return (
-    <section className="front-section front-strategies" id="strategies" data-section-label="05 / STRATEGIES" aria-labelledby="front-strategies-title">
+    <section className="front-section front-strategies" id="strategies" data-section-label="04 / STRATEGIES" aria-labelledby="front-strategies-title">
       <div className="front-section__heading" data-front-reveal>
-        <span className="front-kicker">05 / How we operate</span>
+        <span className="front-kicker">04 / How we operate</span>
         <h2 id="front-strategies-title">Different paths. <em>One standard</em>.</h2>
       </div>
       <div className="front-strategies__list">
         {strategies.map(({ title, detail }, index) => (
-          <details className="front-strategy" key={title} data-front-reveal style={{ '--front-reveal-delay': `${index * 60}ms` }}>
+          <details className="front-strategy" key={title} data-front-reveal style={{ '--front-reveal-delay': frontRevealDelay(index) }}>
             <summary>
               <span className="front-strategy__number">0{index + 1}</span>
               <span className="front-strategy__title">{title}</span>
