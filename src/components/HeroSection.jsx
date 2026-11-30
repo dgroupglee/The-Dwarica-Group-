@@ -1,91 +1,80 @@
-import { useEffect, useRef, useState } from 'react';
-import { RollingMetric } from './CinematicSystems';
-import { Button } from './ui/button';
-
-
-const words = ['Six', 'Strategies.', 'One', 'Compounding', 'System.'];
-const heroStats = [
-  { value: 6, label: 'operating lanes' },
-  { value: 3, label: 'global capital corridors' },
-  { value: 24, label: 'hour market vigilance' },
-];
+import { useEffect, useRef } from 'react';
 
 export default function HeroSection() {
-  const root = useRef(null);
-  const videoRef = useRef(null);
-  const [videoReady, setVideoReady] = useState(false);
+  const heroRef = useRef(null);
+
   useEffect(() => {
-    const video = videoRef.current;
-    const hero = root.current;
-    if (!video || !hero) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVideoReady(true);
-        video.play().catch(() => undefined);
-      }
-      else video.pause();
-    }, { threshold: 0.05 });
-    observer.observe(hero);
-    return () => observer.disconnect();
+    const hero = heroRef.current;
+    if (!hero || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return undefined;
+    const layers = [
+      [hero.querySelector('.front-hero__video-slot'), 8, 6],
+      [hero.querySelector('.front-hero__crystal'), -22, -12],
+    ];
+    const onPointerMove = (event) => {
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      layers.forEach(([layer, xDepth, yDepth]) => {
+        if (!layer) return;
+        const xOffset = x * xDepth;
+        const yOffset = y * yDepth;
+        layer.style.transform = layer.classList.contains('front-hero__crystal')
+          ? `translate3d(${xOffset}px, calc(-50% + ${yOffset}px), 0)`
+          : `translate3d(${xOffset}px, ${yOffset}px, 0)`;
+      });
+    };
+    const resetLayers = () => layers.forEach(([layer]) => { if (layer) layer.style.transform = ''; });
+    hero.addEventListener('pointermove', onPointerMove);
+    hero.addEventListener('pointerleave', resetLayers);
+    return () => {
+      hero.removeEventListener('pointermove', onPointerMove);
+      hero.removeEventListener('pointerleave', resetLayers);
+    };
   }, []);
 
   return (
-    <section ref={root} id="hero" className="hero-section site-shell">
-      <div className="hero-mobile-background" aria-hidden="true" />
-      <div className="hero-video-layer" aria-hidden="true" data-video-slot="hero-background">
-        <video ref={videoRef} autoPlay muted loop playsInline preload="none" poster="/hero-poster.jpg" aria-hidden="true">
-          {videoReady ? <><source src="/hero-video.webm" type="video/webm" /><source src="/hero-video.mp4" type="video/mp4" /></> : null}
-        </video>
-      </div>
-      <div className="hero-video-overlay" aria-hidden="true" />
-      <div className="hero-watermark" aria-hidden="true">DG</div>
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <div className="hero-monogram" aria-label="The Dwarica Group mark">D<span>G</span></div>
-          <div className="hero-kicker">Private capital architecture</div>
-          <h1 className="hero-heading font-serif font-medium tracking-tight text-zinc-100" aria-label="Six Strategies. One Compounding System.">
-            {words.map((word, index) => (
-              <span key={word + index} className="hero-word">{word}&nbsp;</span>
-            ))}
-          </h1>
-          <p className="hero-sub">
-            The Dwarica Group is a multi-strategy private investment platform focused on disciplined ownership, direct capital deployment, and long-duration compounding across real assets, operating businesses, liquid markets, luxury inventory, and creative infrastructure.
-          </p>
-          <div className="hero-actions">
-            <Button
-              render={<a href="#capital-desk" data-ripple />}
-              nativeButton={false}
-              variant="default"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              Request Allocation
-            </Button>
-            <Button
-              render={<a href="#strategies" data-ripple />}
-              nativeButton={false}
-              variant="secondary"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              Explore Strategies
-            </Button>
-          </div>
-          <div className="hero-stats" aria-label="Firm metrics">
-            {heroStats.map((item) => (
-              <div key={item.label} className="hero-stat">
-                <span><RollingMetric value={item.value} /></span>
-                <small>{item.label}</small>
-              </div>
-            ))}
-          </div>
-          <div className="architecture-brief">
-            <div><span>01 / Generate</span><strong>Transactional liquidity</strong><p>High-conviction asset desks create working capital and live market intelligence.</p></div>
-            <div><span>02 / Deploy</span><strong>Durable ownership</strong><p>Capital is directed into real estate, operating businesses, liquid markets, and intellectual property.</p></div>
-            <div><span>03 / Compound</span><strong>Institutional continuity</strong><p>Recycled yield expands the platform while preserving optionality across cycles.</p></div>
-          </div>
+    <section ref={heroRef} className="front-hero" id="hero" data-section-label="00 / INTRODUCTION" aria-labelledby="front-hero-title">
+      <div className="front-hero__video-slot" data-video-slot="new-hero-video" aria-hidden="true" />
+      <svg className="front-hero__water" viewBox="0 0 1600 440" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 180c180-66 290 68 470 22s250-68 405-7 285 64 420 4 200-47 305-17M0 265c214-42 295 57 480 24s250-62 405-12 282 55 425 7 205-42 290-18M0 355c186-30 318 37 497 14s255-50 401-8 286 39 424 5 192-32 278-13" stroke="url(#water-lines)" strokeWidth="1" />
+        <defs>
+          <linearGradient id="water-lines" x1="0" x2="1600" y1="100" y2="360" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#0b1220" stopOpacity=".1" />
+            <stop offset=".48" stopColor="#a9c9ea" stopOpacity=".65" />
+            <stop offset="1" stopColor="#5588c2" stopOpacity=".05" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="front-hero__sweep" aria-hidden="true" />
+      <svg className="front-hero__crystal" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+        <path d="M320 24 516 180 572 362 320 616 68 362 124 180 320 24Z" fill="url(#crystal-fill)" fillOpacity=".38" stroke="url(#crystal-stroke)" strokeWidth="1.5" />
+        <path d="m124 180 196 34 196-34M68 362l252-148 252 148M320 24v190m0 402V214M68 362h504M124 180l196 182 196-182M68 362l252 254 252-254m-252-402L124 180m196 34L516 180m-196 34 252 148m-252-148L68 362m252-148 196 328m-196-328L68 362m252-148v402m0-402L68 362m252-148 252 148M124 180l196 436m196-436L320 616" stroke="url(#crystal-stroke)" strokeOpacity=".66" strokeWidth="1" />
+        <defs>
+          <linearGradient id="crystal-fill" x1="124" x2="516" y1="70" y2="500" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#d8e3ee" stopOpacity=".32" />
+            <stop offset=".48" stopColor="#5588c2" stopOpacity=".22" />
+            <stop offset="1" stopColor="#d8e3ee" stopOpacity=".18" />
+          </linearGradient>
+          <linearGradient id="crystal-stroke" x1="68" x2="572" y1="24" y2="616" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#f4f7fb" />
+            <stop offset=".5" stopColor="#85add8" />
+            <stop offset="1" stopColor="#d8e3ee" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="front-hero__inner">
+        <span className="front-kicker" data-front-reveal>Private equity platform</span>
+        <h1 id="front-hero-title" data-front-reveal style={{ '--front-reveal-delay': '60ms' }}>The Dwarica <em>Group</em>.</h1>
+        <p data-front-reveal style={{ '--front-reveal-delay': '120ms' }}>We acquire, operate, and scale businesses and real assets.</p>
+        <div className="front-hero__actions" data-front-reveal style={{ '--front-reveal-delay': '180ms' }}>
+          <a className="front-button front-button--primary" href="#sectors">Explore our sectors</a>
+          <a className="front-button front-button--quiet" href="#capital-desk">Request investor access</a>
         </div>
       </div>
+      <a className="front-hero__scroll" href="#who-we-are" aria-label="Scroll to who we are">
+        <span aria-hidden="true" />
+        Scroll to discover
+      </a>
     </section>
   );
 }
