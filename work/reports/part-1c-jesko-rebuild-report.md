@@ -76,4 +76,5 @@ No repeated three-card grid, rounded icon badges, decorative gradient orbs, stoc
 - Screenshots: `outputs/part1c-jesko-rebuild/` (local evidence; excluded from the commit).
 - Only Part 1C source, assets, media deletions, and this report should be committed to `part-1c-jesko-rebuild`.
 - Pre-existing changes in tracked `node_modules`, `dist`, `.DS_Store`, and other unrelated workspace files are to remain untouched and unstaged.
-- Push only `part-1c-jesko-rebuild`. A Vercel preview may appear through the repository integration; production deployment and merging are out of scope.
+- The branch was pushed and its Vercel Preview deployment completed. The preview URL redirects unauthenticated visitors to Vercel login, so its public page content could not be verified without William's account.
+- Push only `part-1c-jesko-rebuild`. Production deployment and merging are out of scope.
