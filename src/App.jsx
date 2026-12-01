@@ -14,12 +14,9 @@ import PrincipalsSection from './components/PrincipalsSection';
 import JoinFirmSection from './components/JoinFirmSection';
 import CapitalDeskSection from './components/CapitalDeskSection';
 import AcquisitionCriteriaSection from './components/AcquisitionCriteriaSection';
-import CapitalDeploymentSection from './components/CapitalDeploymentSection';
-import InvestorAccessSection from './components/InvestorAccessSection';
-import PipelineSection from './components/PipelineSection';
-import CredibilityStrip from './components/CredibilityStrip';
-import RisksDisclosureSection from './components/RisksDisclosureSection';
 import FrontPageEffects from './components/FrontPageEffects';
+import OpeningStatementSection from './components/OpeningStatementSection';
+import OperatingPhilosophySection from './components/OperatingPhilosophySection';
 import { useAuth } from './context/useAuth';
 import PortalPage from './portal/PortalPage';
 import ScrollRevealSystem from './components/ScrollRevealSystem';
@@ -50,25 +47,29 @@ function HomePage() {
     <div className="public-home">
       <FrontPageEffects />
       <HeroSection />
+      <OpeningStatementSection />
       <FirmIdentitySection />
       <SectorTargetsSection />
+      <OperatingPhilosophySection />
       <HowWeAcquireSection />
-      <SevenStrategiesAccordion />
       <RealAssetsSection />
+      <SevenStrategiesAccordion />
       <CapitalMarketsSection />
       <PrincipalsSection />
       <JoinFirmSection />
       <AcquisitionCriteriaSection />
-      <CapitalDeploymentSection />
-      <InvestorAccessSection />
-      <PipelineSection />
-      <CredibilityStrip />
       <CapitalDeskSection />
-      <RisksDisclosureSection />
-      <footer className="front-footer" data-section-label="16 / FOOTER">
-        <span className="front-footer__monogram" aria-hidden="true">DG</span>
-        <Link to="/" className="front-footer__brand" aria-label="The Dwarica Group home"><img src="/dgroup-mark.svg" alt="" /></Link>
-        <nav className="front-footer__links" aria-label="Footer navigation">
+      <footer className="jc-footer" data-section-label="14 / FOOTER">
+        <span className="jc-footer__mark" aria-hidden="true">DG</span>
+        <div className="jc-footer__cta">
+          <span className="jc-kicker">The Dwarica Group</span>
+          <h2>Considered in every <em>detail.</em></h2>
+          <div className="jc-footer__actions">
+            <a className="jc-button jc-button--light" href="#capital-desk">Request investor access</a>
+            <Link className="jc-button jc-button--quiet" to="/market">Explore the marketplace</Link>
+          </div>
+        </div>
+        <nav className="jc-footer__links" aria-label="Footer navigation">
           <a href="#strategies">Strategies</a>
           <a href="#who-we-are">Vision</a>
           <Link to="/market">Marketplace</Link>
@@ -78,10 +79,8 @@ function HomePage() {
           <Link to="/terms">Terms</Link>
           <Link to="/disclosures">Disclosures</Link>
         </nav>
-        <p>Disclosure language pending counsel review.</p>
-        <span>© {new Date().getFullYear()} The Dwarica Group</span>
+        <span className="jc-footer__copyright">© {new Date().getFullYear()} The Dwarica Group</span>
       </footer>
-      <FloatingAllocationCta />
     </div>
   );
 }
@@ -98,29 +97,6 @@ function PublicRouteTransition({ children }) {
     >
       {children}
     </motion.div>
-  );
-}
-
-function FloatingAllocationCta() {
-  useEffect(() => {
-    const hero = document.querySelector('#hero');
-    const contact = document.querySelector('#capital-desk');
-    const footer = document.querySelector('.front-footer');
-    const button = document.querySelector('.floating-allocation-cta');
-    if (!button) return undefined;
-    const heroObserver = hero ? new IntersectionObserver(([entry]) => button.classList.toggle('is-visible', !entry.isIntersecting), { threshold: 0.05 }) : null;
-    const contactObserver = contact ? new IntersectionObserver(([entry]) => button.classList.toggle('contact-nearby', entry.isIntersecting), { threshold: 0.1 }) : null;
-    const footerObserver = footer ? new IntersectionObserver(([entry]) => button.classList.toggle('footer-nearby', entry.isIntersecting), { threshold: 0.1 }) : null;
-    if (heroObserver && hero) heroObserver.observe(hero);
-    if (contactObserver && contact) contactObserver.observe(contact);
-    if (footerObserver && footer) footerObserver.observe(footer);
-    return () => { heroObserver?.disconnect(); contactObserver?.disconnect(); footerObserver?.disconnect(); };
-  }, []);
-  return (
-    <a href="#capital-desk" data-ripple className="floating-allocation-cta">
-      <span>Request investor access</span>
-      <strong>→</strong>
-    </a>
   );
 }
 

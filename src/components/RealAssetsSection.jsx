@@ -1,20 +1,35 @@
-const propertyTypes = ['Commercial', 'Industrial', 'Residential'];
+import { frontRevealDelay } from '../motion/frontMotion';
+import { propertyTypes } from '../data/realAssetTargets';
 
 export default function RealAssetsSection() {
   return (
-    <section className="front-section front-real-assets" data-section-label="05 / REAL ASSETS" aria-labelledby="front-real-assets-title">
-      <div className="front-section__heading" data-front-reveal>
-        <span className="front-kicker">05 / Real assets</span>
-        <h2 id="front-real-assets-title">Property, considered with <em>care</em>.</h2>
+    <section
+      className="jc-assets"
+      id="real-assets"
+      data-section-label="06 / REAL ASSETS"
+      aria-labelledby="jc-assets-title"
+    >
+      <header className="jc-assets__heading">
+        <span className="jc-kicker" data-front-reveal>06 / Real assets</span>
+        <h2 className="jc-section-title" id="jc-assets-title" data-front-reveal>
+          Buildings. Land. <em>Homes.</em>
+        </h2>
+        <p data-front-reveal>What we look for.</p>
+      </header>
+      <div className="jc-assets__rows">
+        {propertyTypes.map((property, index) => (
+          <article className="jc-assets__row" key={property.name} data-front-reveal>
+            <span className="jc-assets__number">0{index + 1}</span>
+            <h3>{property.name}</h3>
+            <ul>
+              {property.includes.map((item, itemIndex) => (
+                <li key={item} style={{ '--front-reveal-delay': frontRevealDelay(itemIndex) }}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
-      <ul className="front-real-assets__types" data-front-reveal>
-        {propertyTypes.map((type) => <li key={type}>{type}</li>)}
-      </ul>
-      <div className="front-real-assets__notes" data-front-reveal>
-        <p><span>Origination:</span> Finding off-market opportunities.</p>
-        <p><span>Capital partners:</span> Placing and holding deals with partners.</p>
-      </div>
-      <p className="front-pending">Real estate wording pending New York real estate counsel review.</p>
+      <p className="jc-assets__counsel">New York real estate counsel to review before publication.</p>
     </section>
   );
 }

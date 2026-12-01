@@ -1,26 +1,33 @@
 import { useState } from 'react';
 
 const standards = [
-  { title: 'Ownership', detail: 'Principle details pending William’s input.' },
-  { title: 'Market intelligence', detail: 'Principle details pending William’s input.' },
-  { title: 'How we operate', detail: 'Principle details pending William’s input.' },
+  { title: 'Ownership', detail: 'William to supply this principle.' },
+  { title: 'Market intelligence', detail: 'William to supply this principle.' },
+  { title: 'Operating discipline', detail: 'William to supply this principle.' },
 ];
 
 export default function CapitalMarketsSection() {
   const [activeStandard, setActiveStandard] = useState(0);
 
   return (
-    <section className="front-section front-standard" data-section-label="06 / OPERATING STANDARD" aria-labelledby="front-standard-title">
-      <div className="front-section__heading" data-front-reveal>
-        <span className="front-kicker">06 / Operating Standard</span>
-        <h2 id="front-standard-title">Market intelligence is an operating <em>input</em>.</h2>
-      </div>
-      <div className="front-standard__console" data-front-reveal>
-        <div className="front-standard__console-heading">
-          <span className="front-kicker">Core principles</span>
-          <span>Details pending William’s input</span>
+    <section
+      className="jc-standard"
+      id="operating-standard"
+      data-section-label="08 / OPERATING STANDARD"
+      aria-labelledby="jc-standard-title"
+    >
+      <header className="jc-standard__heading">
+        <span className="jc-kicker" data-front-reveal>08 / Operating standard</span>
+        <h2 className="jc-section-title" id="jc-standard-title" data-front-reveal>
+          Principles are <em>practiced.</em>
+        </h2>
+      </header>
+      <div className="jc-standard__console" data-front-reveal>
+        <div className="jc-standard__console-heading">
+          <span className="jc-kicker">Core principles</span>
+          <span>Editable draft</span>
         </div>
-        <div className="front-standard__choices" role="group" aria-label="Operating principles">
+        <div className="jc-standard__choices" role="group" aria-label="Core principles">
           {standards.map((standard, index) => (
             <button
               type="button"
@@ -33,16 +40,16 @@ export default function CapitalMarketsSection() {
             </button>
           ))}
         </div>
-        <div className="front-standard__detail" aria-live="polite">
+        <div className="jc-standard__detail" aria-live="polite">
           <span>{standards[activeStandard].title}</span>
           <p>{standards[activeStandard].detail}</p>
         </div>
       </div>
-      <div className="front-capital-markets" data-front-reveal>
-        <span className="front-kicker">Capital Markets / shared leadership</span>
+      <div className="jc-standard__markets" data-front-reveal>
+        <span className="jc-kicker">Capital Markets / shared leadership</span>
         <details>
           <summary>Capital Markets strategy</summary>
-          <p>Copy pending William’s input on the firm’s actual liquid-market activity and shared leadership.</p>
+          <p>William to define this strategy and its shared leadership.</p>
         </details>
       </div>
     </section>

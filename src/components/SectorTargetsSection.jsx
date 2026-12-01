@@ -1,52 +1,101 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { frontRevealDelay } from '../motion/frontMotion';
 
 const sectors = [
-  { title: 'Automotive', detail: 'Car dealerships, auto body shops, retail, and aftermarket services.' },
+  { title: 'Automotive', detail: 'Dealerships, auto body shops, and automotive retail and aftermarket such as tints, rims, and accessories.' },
   { title: 'Food and hospitality', detail: 'Restaurants, cafes, bars, lounges, and catering.' },
-  { title: 'Healthcare and home care', detail: 'Healthcare and home-care providers, assisted-living settings, and DSP staffing for healthcare and residential care.' },
+  { title: 'Healthcare and home care', detail: 'Home care, medical and dental offices, assisted-living style homes, and care staffing.' },
   { title: 'Financial services', detail: 'CPA and accounting firms, advisory firms, MCA, and lending companies.' },
   { title: 'Home services', detail: 'HVAC and related home services.' },
   { title: 'Commercial cleaning', detail: 'Commercial and facility cleaning contracts.' },
   { title: 'Luxury goods', detail: 'Fine watches, jewelry, and gold.' },
-  { title: 'Real assets', detail: 'Commercial, industrial, and residential real estate.' },
+  { title: 'Real assets', detail: 'Commercial, residential, and industrial real estate.' },
 ];
 
 export default function SectorTargetsSection() {
-  const [openSector, setOpenSector] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const beats = [...document.querySelectorAll('[data-sector-beat]')];
+    if (!beats.length || !('IntersectionObserver' in window)) return undefined;
+
+    const media = window.matchMedia('(min-width: 900px)');
+    let observer;
+    const observe = () => {
+      observer?.disconnect();
+      if (!media.matches) return;
+      observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (!visible.length) return;
+        const center = window.innerHeight / 2;
+        const current = visible.sort((a, b) => (
+          Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - center)
+          - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - center)
+        ))[0];
+        setActiveIndex(Number(current.target.dataset.sectorBeat));
+      }, { threshold: 0, rootMargin: '-44% 0px -44% 0px' });
+      beats.forEach((beat) => observer.observe(beat));
+    };
+
+    observe();
+    media.addEventListener('change', observe);
+    return () => {
+      observer?.disconnect();
+      media.removeEventListener('change', observe);
+    };
+  }, []);
+
+  const active = sectors[activeIndex];
 
   return (
-    <section className="front-section front-sectors" id="sectors" data-section-label="02 / SECTORS" aria-labelledby="front-sectors-title">
-      <div className="front-section__heading front-section__heading--wide" data-front-reveal>
-        <div>
-          <span className="front-kicker">02 / Areas of focus</span>
-          <h2 id="front-sectors-title">Where we <em>look</em>.</h2>
+    <section
+      className="jc-sectors"
+      id="sectors"
+      data-section-label="03 / SECTORS"
+      aria-labelledby="jc-sectors-title"
+    >
+      <header className="jc-sectors__heading">
+        <span className="jc-kicker" data-front-reveal>03 / Sectors we target</span>
+        <h2 className="jc-section-title" id="jc-sectors-title" data-front-reveal>
+          Eight areas. <em>One standard.</em>
+        </h2>
+        <p data-front-reveal>Target sectors only. No current ownership or operating status is represented here.</p>
+      </header>
+
+      <div className="jc-sector-sequence">
+        <div className="jc-sector-stage" aria-live="polite">
+          <ol className="jc-sector-stage__index" aria-label="Sector sequence">
+            {sectors.map((sector, index) => (
+              <li key={sector.title} aria-current={index === activeIndex ? 'step' : undefined}>
+                <span>0{index + 1}</span>
+                <span>{sector.title}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="jc-sector-stage__current" key={activeIndex}>
+            <span className="jc-kicker">0{activeIndex + 1} / Sector</span>
+            <h3>{active.title}</h3>
+            <p>{active.detail}</p>
+          </div>
         </div>
-        <p>Target sectors only. No current ownership or operating status is represented here.</p>
+        <div className="jc-sector-sequence__track" aria-hidden="true">
+          {sectors.map((sector, index) => (
+            <div className="jc-sector-sequence__beat" key={sector.title} data-sector-beat={index} />
+          ))}
+        </div>
       </div>
-      <div className="front-sectors__grid">
-        {sectors.map(({ title, detail }, index) => (
-          <details
-            className="front-sector-card"
-            key={title}
-            open={openSector === index}
-            data-front-reveal
-            style={{ '--front-reveal-delay': frontRevealDelay(index % 4) }}
-            onToggle={(event) => {
-              const isOpen = event.currentTarget.open;
-              setOpenSector((current) => (isOpen ? index : current === index ? null : current));
-            }}
-          >
-            <summary>
-              <span className="front-sector-card__number">0{index + 1}</span>
-              <h3>{title}</h3>
-              <span className="front-sector-card__plus" aria-hidden="true">+</span>
-            </summary>
-            <p>{detail}</p>
-          </details>
+
+      <ol className="jc-sector-mobile" aria-label="Sectors we target">
+        {sectors.map((sector, index) => (
+          <li key={sector.title} data-front-reveal style={{ '--front-reveal-delay': frontRevealDelay(index % 3) }}>
+            <span className="jc-sector-mobile__number">0{index + 1}</span>
+            <div>
+              <h3>{sector.title}</h3>
+              <p>{sector.detail}</p>
+            </div>
+          </li>
         ))}
-      </div>
-      <p className="front-sectors__note" data-front-reveal>Care businesses with durable, recurring demand.</p>
+      </ol>
     </section>
   );
 }

@@ -15,8 +15,8 @@ const legalPages = {
   },
 };
 
-const defaultTitle = 'The Dwarica Group — Private Equity Platform';
-const defaultDescription = 'The Dwarica Group is a private equity platform focused on businesses and real assets.';
+const defaultTitle = 'The Dwarica Group — Private Equity Holding Company';
+const defaultDescription = 'The Dwarica Group is a private equity holding company focused on businesses and real assets.';
 
 export default function LegalInformationPage({ type }) {
   const page = legalPages[type];

@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/useAuth';
 import { useCart } from '../context/useCart';
 import { Button } from './ui/button';
@@ -19,9 +19,13 @@ export default function Navigation() {
   const authenticated = Boolean(user && !user.is_anonymous);
   const [mobileOpen, setMobileOpen] = useState(false);
   const isFrontPage = location.pathname === '/';
+  const isMarketplace = location.pathname.startsWith('/market');
+  const headerRef = useRef(null);
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (event) => {
       if (event.key === 'Escape') { setMobileOpen(false); return; }
       if (event.key !== 'Tab') return;
@@ -34,12 +38,23 @@ export default function Navigation() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!isFrontPage) return undefined;
+    const syncScrollState = () => headerRef.current?.classList.toggle('is-scrolled', window.scrollY > 24);
+    syncScrollState();
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', syncScrollState);
+  }, [isFrontPage]);
 
   if (isFrontPage) {
     return (
-      <header className="front-nav">
+      <header ref={headerRef} className="front-nav">
         <div className="front-nav__inner">
           <Link to="/" className="front-nav__brand" aria-label="The Dwarica Group home">
             <img src="/dgroup-mark.svg" alt="" />
@@ -47,7 +62,7 @@ export default function Navigation() {
             <span className="front-nav__short-name">DGROUP</span>
           </Link>
           <span className="front-nav__section-indicator" data-front-section-indicator aria-hidden="true">
-            00 / INTRODUCTION
+            00 / THE DWARICA GROUP
           </span>
           <nav className="front-nav__links" aria-label="Main navigation">
             <a href="#strategies">Strategies</a>
@@ -74,10 +89,10 @@ export default function Navigation() {
               id="front-mobile-navigation"
               className="front-nav__mobile"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24 }}
             >
               <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
               <a href="#who-we-are" onClick={() => setMobileOpen(false)}>Vision</a>
@@ -131,18 +146,20 @@ export default function Navigation() {
               {!mobileOpen ? <motion.path d="M4 17H20" animate={{ pathLength: 1 }} /> : null}
             </svg>
           </button>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            aria-label={`Open allocation cart, ${cartItems.length} selected items`}
-            title="Open allocation cart"
-            className="private-vault-access relative inline-flex h-10 w-10 items-center justify-center border border-white/10 bg-white/0 text-white transition hover:border-[var(--silver)] hover:text-[var(--silver)] md:h-11 md:w-11"
-          >
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-              <path d="M4 8.5h16v11H4zM6.5 8.5V6.8A2.8 2.8 0 0 1 9.3 4h5.4a2.8 2.8 0 0 1 2.8 2.8v1.7M9 12h6M9 15h6" />
-            </svg>
-            {cartItems.length > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--silver)] px-1 text-[8px] font-semibold text-[var(--canvas)] md:h-5 md:min-w-5 md:text-[9px]">{cartItems.length}</span> : null}
-          </button>
+          {isMarketplace ? (
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open allocation cart, ${cartItems.length} selected items`}
+              title="Open allocation cart"
+              className="private-vault-access relative inline-flex h-10 w-10 items-center justify-center border border-white/10 bg-white/0 text-white transition hover:border-[var(--silver)] hover:text-[var(--silver)] md:h-11 md:w-11"
+            >
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <path d="M4 8.5h16v11H4zM6.5 8.5V6.8A2.8 2.8 0 0 1 9.3 4h5.4a2.8 2.8 0 0 1 2.8 2.8v1.7M9 12h6M9 15h6" />
+              </svg>
+              {cartItems.length > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--silver)] px-1 text-[8px] font-semibold text-[var(--canvas)] md:h-5 md:min-w-5 md:text-[9px]">{cartItems.length}</span> : null}
+            </button>
+          ) : null}
           <Button
             render={
               <Link

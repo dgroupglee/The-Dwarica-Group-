@@ -1,12 +1,15 @@
 export default function JoinFirmSection() {
   return (
-    <section className="front-joint-firm" id="join-firm" data-section-label="08 / THE FIRM" aria-labelledby="front-joint-firm-title">
-      <div className="front-joint-firm__mark" aria-hidden="true">
-        <span>DG</span>
-      </div>
+    <section
+      className="jc-firm"
+      id="join-firm"
+      data-section-label="11 / THE FIRM"
+      aria-labelledby="jc-firm-title"
+    >
+      <img src="/dgroup-mark.svg" alt="" aria-hidden="true" data-front-reveal />
       <div data-front-reveal>
-        <span className="front-kicker">08 / The Dwarica Group</span>
-        <h2 id="front-joint-firm-title">Built together. Focused on what <em>lasts</em>.</h2>
+        <span className="jc-kicker">11 / The Dwarica Group</span>
+        <h2 id="jc-firm-title">Built together. <em>Built to last.</em></h2>
       </div>
     </section>
   );
