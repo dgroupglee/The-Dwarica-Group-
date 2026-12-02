@@ -3,56 +3,63 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { Link } from 'react-router-dom';
 import CapitalDesk from './CapitalDesk';
 import DGMark from './DGMark';
+import ScrollChapters from './ScrollChapters';
+import { ESCROW_COPY_LIVE } from '../config/escrow';
 import '../v3-home.css';
 
 const strategies = [
-  ['Commercial Real Estate', 'Commercial buildings, retail malls, commercial lots, and industrial real assets. Underwrite cash flow, credit quality, capex needs, and basis—not just the last cap rate.'],
-  ['Residential Real Estate', 'Single-family houses, duplexes, and institutional residential properties. Focus on durable locations, operational control, and disciplined entry pricing.'],
-  ['Private Equity and Acquisitions', 'Acquire profitable or fixable small and mid-sized operating businesses, install a General Manager and operating managers, and build sales, marketing, working-capital discipline, and free cash flow conversion. Automotive dealerships require inventory turn and floor-plan discipline. Sales-driven firms require a sales-floor buildout, leadership, marketing, and conversion systems.'],
-  ['Watches and Fine Jewelry', 'NY State-licensed luxury watch and jewelry sourcing, authentication, private sourcing, and full multi-photo presentation.'],
-  ['Capital Markets', 'Secondary and LP portfolio mechanics, NAV and unfunded exposure, liquidity planning, GP consent, ROFRs, qualified matching services, and transaction execution across a typical 10-to-14-week arc.'],
-  ['Luxury Automotive', 'Luxury and exotic vehicles sourced with discretion. Dealer and auction access, floor-plan discipline, and inventory turnover drive the operating playbook.'],
+  ['Commercial Real Estate', 'Commercial buildings, retail malls, commercial lots, and industrial real assets.'],
+  ['Residential Real Estate', 'Single-family houses, duplexes, and residential properties.'],
+  ['Private Equity and Acquisitions', 'We buy small and mid-sized companies, put strong operators in charge, and help them grow.'],
+  ['Watches and Fine Jewelry', 'Timepieces and fine jewelry sourced through a trade network, with NY State licensing and private sourcing.'],
+  ['Capital Markets', 'Secondary interests and LP portfolio mechanics, with clear checks on price, cash flow, ownership, and transfer terms.'],
+  ['Luxury Automotive', 'Luxury and exotic vehicles sourced and brokered with discretion.'],
 ];
 
-const principles = [
-  ['Time is the asset.', 'Every decision is priced in time as well as dollars.'],
-  ['Discipline at entry.', "How we buy decides most of what follows, and we walk away from deals that need a story to work."],
-  ['Operators over spreadsheets.', 'Strong managers with clear incentives carry a business further than a clever model.'],
-  ['Protect the downside first.', 'We ask what can go wrong before we ask what can go right.'],
-  ['Compound patiently.', "Reinvest what works, fix what doesn't, and give good businesses time."],
-  ['Plain terms, direct conversations.', 'No surprises and no theater. Every deal starts with one direct conversation.'],
-  ['Protect the name.', 'Reputation is the longest-lived asset we hold.'],
+const growChapters = [
+  { numeral: '01', headline: 'Buy it right.', body: 'We look for companies that already make money and have a loyal customer base. We would rather buy a solid business at a fair price than a hyped one.' },
+  { numeral: '02', headline: 'Learn it inside out.', body: 'Before we change anything, we study how the business actually runs: the customers, the team, the numbers, and where the money leaks.' },
+  { numeral: '03', headline: 'Put the right people in charge.', body: 'A business grows when the people running it are good at it and care about the result. We find them, or we build them.' },
+  { numeral: '04', headline: 'Grow what works.', body: 'More customers, more locations, new services, better prices where they are earned. We put effort where it pays back.' },
+  { numeral: '05', headline: 'Reinvest.', body: 'The cash a company earns goes back into the next step of growth, and into the next business.' },
+  { numeral: '06', headline: 'Aim big.', body: 'Our goal is to grow each company we own five to ten times its original size over time. That is an ambition and a standard we hold ourselves to. It is not a promise or a forecast.' },
+];
+
+const principleChapters = [
+  { numeral: '01', headline: 'Time is the asset.', body: 'Every decision is priced in time as well as dollars.' },
+  { numeral: '02', headline: 'Discipline at entry.', body: 'How we buy decides most of what follows, and we walk away from deals that need a story to work.' },
+  { numeral: '03', headline: 'Operators over spreadsheets.', body: 'Strong managers with clear incentives carry a business further than a clever model.' },
+  { numeral: '04', headline: 'Protect the downside first.', body: 'We ask what can go wrong before we ask what can go right.' },
+  { numeral: '05', headline: 'Compound patiently.', body: "Reinvest what works, fix what doesn't, and give good businesses time." },
+  { numeral: '06', headline: 'Plain terms, direct conversations.', body: 'No surprises and no theater. Every deal starts with one direct conversation.' },
+  { numeral: '07', headline: 'Protect the name.', body: 'Reputation is the longest-lived asset we hold.' },
 ];
 
 function OpeningSequence() {
   const wrapperRef = useRef(null);
   const reduced = useReducedMotion();
-  const lowPower = typeof navigator !== 'undefined'
-    && navigator.hardwareConcurrency != null
-    && navigator.hardwareConcurrency <= 4
-    && typeof window !== 'undefined'
-    && window.innerWidth >= 768;
-  const { scrollYProgress: progress } = useScroll({ target: wrapperRef, offset: ['start start', 'end end'] });
-  const markScale = useTransform(progress, [0.1, 0.32], [1, 2.4]);
-  const markOpacity = useTransform(progress, [0.1, 0.32], [1, 0.06]);
-  const nameY = useTransform(progress, [0.1, 0.32], ['0vh', '-12vh']);
-  const nameX = useTransform(progress, [0.1, 0.32], ['0vw', '-8vw']);
-  const nameOpacity = useTransform(progress, [0.1, 0.3], [1, 0]);
-  const descriptorY = useTransform(progress, [0.1, 0.32], ['0vh', '8vh']);
-  const descriptorX = useTransform(progress, [0.1, 0.32], ['0vw', '8vw']);
-  const descriptorOpacity = useTransform(progress, [0.1, 0.3], [1, 0]);
-  const farOpacity = useTransform(progress, [0.1, 0.28], [0, 0.45]);
-  const farScale = useTransform(progress, [0.1, 0.32], [0.8, 1.2]);
-  const leftX = useTransform(progress, [0.58, 0.82], ['-34vw', '0vw']);
-  const rightX = useTransform(progress, [0.58, 0.82], ['34vw', '0vw']);
-  const bottomY = useTransform(progress, [0.58, 0.82], ['28vh', '0vh']);
-  const fragmentOpacity = useTransform(progress, [0.58, 0.64, 0.82], [0, 1, 1]);
+  const lowPower = typeof navigator !== 'undefined' && navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 4;
+  const { scrollYProgress: p } = useScroll({ target: wrapperRef, offset: ['start start', 'end end'] });
+  const markScale = useTransform(p, [0.12, 0.40], [1, 1.25]);
+  const markOpacity = useTransform(p, [0.12, 0.40], [1, 0.08]);
+  const nameY = useTransform(p, [0.12, 0.40], ['0vh', '-4vh']);
+  const nameOpacity = useTransform(p, [0.12, 0.38], [1, 0]);
+  const descriptorY = useTransform(p, [0.12, 0.40], ['0vh', '4vh']);
+  const descriptorOpacity = useTransform(p, [0.12, 0.38], [1, 0]);
+  const farOpacity = useTransform(p, [0.12, 0.28], [0, 0.35]);
+  const farScale = useTransform(p, [0.12, 0.40], [0.95, 1.05]);
+  const leftX = useTransform(p, [0.62, 0.90], ['-6vw', '0vw']);
+  const rightX = useTransform(p, [0.62, 0.90], ['6vw', '0vw']);
+  const bottomY = useTransform(p, [0.62, 0.90], ['6vh', '0vh']);
+  const headlineOpacity = useTransform(p, [0.62, 0.68, 0.90], [0, 1, 1]);
+  const passageOpacity = useTransform(p, [0.28, 0.38, 0.62, 0.72], [0, 0.7, 0.7, 0]);
 
-  if (reduced || lowPower) {
+  if (reduced || (lowPower && typeof window !== 'undefined' && window.innerWidth >= 768)) {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
-          <div className="opening-lockup"><DGMark className="opening-mark" color="#5588c2" /><h1>The Dwarica Group</h1><p>Private Equity Holding Company</p></div>
+          <div className="opening-lockup"><DGMark className="opening-mark" color="#5588c2" /><h1>The Dwarica Group</h1><p>PRIVATE EQUITY HOLDING COMPANY</p></div>
+          <h2 className="opening-static-headline">Six strategies. One compounding system.</h2>
         </div>
       </section>
     );
@@ -63,31 +70,45 @@ function OpeningSequence() {
       <div className="opening-stage">
         <svg className="opening-far" viewBox="0 0 1440 900" aria-hidden="true">
           <motion.g style={{ opacity: farOpacity, scale: farScale }} transform="translate(720 450)">
-            {[0,30,60,90,120,150].map((angle) => <line key={angle} x1="0" y1="0" x2="680" y2="0" transform={`rotate(${angle})`} />)}
+            {[0,30,60,90,120,150].map((angle) => <line key={angle} x1="0" y1="0" x2="620" y2="0" transform={`rotate(${angle})`} />)}
           </motion.g>
         </svg>
         <motion.div className="opening-lockup" style={{ scale: markScale, opacity: markOpacity }}>
           <DGMark className="opening-mark" color="#5588c2" />
-          <motion.h1 style={{ x: nameX, y: nameY, opacity: nameOpacity }}>The Dwarica Group</motion.h1>
-          <motion.p style={{ x: descriptorX, y: descriptorY, opacity: descriptorOpacity }}>Private Equity Holding Company</motion.p>
+          <motion.h1 style={{ y: nameY, opacity: nameOpacity }}>The Dwarica Group</motion.h1>
+          <motion.p style={{ y: descriptorY, opacity: descriptorOpacity }}>PRIVATE EQUITY HOLDING COMPANY</motion.p>
         </motion.div>
         <div className="opening-words" aria-hidden="true">
           {['Private equity','Real estate','Capital markets','Watches','Automotive','Jewelry'].map((word, index) => {
-            const start = 0.28 + index * 0.045;
-            const end = Math.min(0.62, start + 0.22);
-            const opacity = useTransform(progress, [start, start + 0.07, end], [0, 0.9, 0]);
-            const scale = useTransform(progress, [start, end], [0.5, 1.8]);
+            const start = 0.30 + index * 0.055;
+            const opacity = useTransform(p, [start, start + 0.08, Math.min(0.70, start + 0.28)], [0, 1, 0]);
+            const scale = useTransform(p, [start, Math.min(0.70, start + 0.28)], [0.85, 1.10]);
             return <motion.span key={word} style={{ opacity, scale }}>{word}</motion.span>;
           })}
         </div>
-        {[['18%','14%','24vw','0.18'],['42%','28%','34vw','0.26'],['68%','58%','29vw','0.22']].map(([top,left,width,opacity], index) => (
-          <motion.i key={left} className="opening-streak" style={{ top, left, width, opacity: useTransform(progress, [0.28 + index * 0.06,0.38 + index * 0.06,0.62], [0,opacity,0]) }} />
+        {[['18%','14%','24vw'],['42%','28%','34vw'],['68%','58%','29vw'],['78%','72%','20vw']].map(([top,left,width], index) => (
+          <motion.i key={left} className="opening-streak" style={{ top, left, width, opacity: useTransform(p, [0.30 + index * 0.05,0.38 + index * 0.05,0.70],[0,0.8,0]) }} />
         ))}
-        <motion.h2 className="opening-headline" style={{ opacity: fragmentOpacity }} aria-label="Six strategies. One compounding system.">
+        <motion.h2 className="opening-headline" style={{ opacity: headlineOpacity }} aria-label="Six strategies. One compounding system.">
           <motion.span style={{ x: leftX }}>Six strategies.</motion.span>
           <motion.span style={{ x: rightX }}>One compounding</motion.span>
           <motion.span style={{ y: bottomY }}>system.</motion.span>
         </motion.h2>
+        <motion.div className="opening-passage-mark" style={{ opacity: 0.7 }} aria-hidden="true">DG / 01</motion.div>
+      </div>
+    </section>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section className="v3-section about" id="about" aria-labelledby="about-title">
+      <div className="v3-wrap about-grid">
+        <header><span className="v3-kicker">About</span><div className="about-watermark" aria-hidden="true">DG</div></header>
+        <div>
+          <h2 id="about-title" className="pull-quote">The Dwarica Group is a family-owned holding company that buys good businesses and real assets, and grows them.</h2>
+          <div className="about-copy"><p>We acquire profitable small and mid-sized companies, put strong operators in charge, and build them into something much bigger. We also own and develop real estate, and we trade in watches, fine jewelry, and luxury vehicles through a network we have built over years.</p><p>Everything we do is built to last. We buy carefully, we stay close to every business we own, and we reinvest what works. We would rather own a few things for a long time than chase a lot of things for a short one.</p></div>
+        </div>
       </div>
     </section>
   );
@@ -98,10 +119,10 @@ function VisionSection() {
     <section className="v3-section vision" id="vision" aria-labelledby="vision-title">
       <div className="v3-watermark" aria-hidden="true">DG</div>
       <div className="v3-wrap">
-        <h2 id="vision-title" className="pull-quote">We're two brothers from New York, and we hold one conviction above the rest: time is money, and money is time.</h2>
+        <h2 id="vision-title" className="pull-quote">Two brothers from New York, building something that outlasts both of us.</h2>
         <div className="vision-copy">
-          <p>Money buys time. Time is the one thing you never get back. That idea runs The Dwarica Group. It decides where we put capital, who we trust to run what we own, and how long we're willing to wait.</p>
-          <p>The Dwarica Group is a New York-rooted private holding company led by twin-brother principals William and Dion Dwarica. We operate across direct private equity, operating business acquisitions, real assets, secondary and LP portfolio mechanics, and luxury assets—with institutional rigor and no performance theater.</p>
+          <p>We came up without a head start. No family fortune, no shortcuts, just a decision to own real things, run them well, and keep growing them. That decision still sets the standard for everything we buy.</p>
+          <p>The Dwarica Group exists to take good businesses and make them far bigger than they were. Every deal is a step toward a firm our families and our name can stand on for generations. Growth is the work, and legacy is the reason we do it.</p>
         </div>
         <p className="vision-signature">William Dwarica and Dion Dwarica, Co-Principals.</p>
       </div>
@@ -114,85 +135,19 @@ function StrategiesSection() {
   return (
     <section className="v3-section strategies" id="strategies" aria-labelledby="strategies-title">
       <div className="v3-wrap strategies-grid">
-        <header className="strategies-heading">
-          <h2 id="strategies-title">Six ways to build.</h2>
-          <p>One operating standard across distinct lanes.</p>
-        </header>
+        <header className="strategies-heading"><h2 id="strategies-title">Six ways to build.</h2><p>One operating standard across distinct lanes.</p></header>
         <div className="strategy-list">
           {strategies.map(([title, detail], index) => {
             const expanded = open === index;
             return (
               <div className={expanded ? 'strategy-row is-open' : 'strategy-row'} key={title}>
                 <button type="button" aria-expanded={expanded} aria-controls={`strategy-detail-${index}`} onClick={() => setOpen(expanded ? -1 : index)}>
-                  <span className="strategy-number">0{index + 1}</span>
-                  <span className="strategy-title">{title}</span>
-                  <span className="strategy-arrow" aria-hidden="true">→</span>
+                  <span className="strategy-number">0{index + 1}</span><span className="strategy-title">{title}</span><span className="strategy-arrow" aria-hidden="true">→</span>
                 </button>
-                <div id={`strategy-detail-${index}`} className="strategy-detail" role="region">
-                  <div><p>{detail}</p></div>
-                </div>
+                <div id={`strategy-detail-${index}`} className="strategy-detail" role="region"><div><p>{detail}</p></div></div>
               </div>
             );
           })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function OperateSection() {
-  const items = [
-    ['General Manager', 'One accountable leader sets the direction and owns the result.'],
-    ['Operating Managers', 'Specialists run the business day to day beneath clear standards.'],
-    ['Performance Pay', 'Commission-driven structures tie better results to higher earnings.'],
-  ];
-  return (
-    <section className="v3-section operate" id="operate" aria-labelledby="operate-title">
-      <div className="v3-wrap">
-        <header><span className="v3-kicker">How we operate</span><h2 id="operate-title">The same standard in every company.</h2></header>
-        <div className="operate-ladder">
-          {items.map(([title, copy], index) => (
-            <article key={title}><i aria-hidden="true">{index + 1}</i><div><h3>{title}</h3><p>{copy}</p></div></article>
-          ))}
-        </div>
-        <p className="operate-copy">Every business we own runs on the same operating model. A strong general manager. Operating managers beneath them. Pay tied to performance, with commission-driven structures where better results mean higher earnings. We set the standards and the direction. Managers run the business day to day, and they're rewarded for what they build. For food, hospitality, home services, and commercial cleaning, we install one operating standard: accountable leadership, repeatable sales, and manager incentives tied to results. The strategic playbook goal is 5x–10x post-acquisition operational expansion where the fundamentals support it.</p>
-      </div>
-    </section>
-  );
-}
-
-function DiligenceSection() {
-  const pillars = [
-    ['Macro + sector', 'Competitive position, supplier and buyer power, barriers to entry, industry trajectory, and real-world downside.'],
-    ['Operations + cash', 'Inventory turns, supplier credit, payment terms, working-capital movement, and cash conversion.'],
-    ['Hidden liabilities', 'Uncataloged inventory, ownership and partnership structure, environmental exposure, contracts, and legal landmines.'],
-    ['Management + execution', 'Leadership depth, transition risk, special counsel, accounting, strategic, and executive diligence.'],
-  ];
-  return (
-    <section className="v3-section diligence" id="diligence" aria-labelledby="diligence-title">
-      <div className="v3-wrap">
-        <header><span className="v3-kicker">Diligence</span><h2 id="diligence-title">Headline EBITDA is a starting point, not the answer.</h2></header>
-        <div className="diligence-grid">
-          {pillars.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SecondarySection() {
-  const mechanics = [
-    ['Price', 'NAV trajectory, DPI and TVPI, reference-date calls and distributions, base versus adjusted price, and discount to total exposure.'],
-    ['Liquidity', 'Denominator effects, distribution pressure, upcoming calls, monitoring overhead, GP carry, and buyer-pool differences.'],
-    ['Execution', 'ROFRs, price allocation, portfolio slicing, GP consent, matching services, transfer windows, and stapled dynamics.'],
-    ['Structure', 'Hold-versus-sell judgment and synthetic or swap alternatives across a typical 10-to-14-week execution arc.'],
-  ];
-  return (
-    <section className="v3-section secondary" id="secondary" aria-labelledby="secondary-title">
-      <div className="v3-wrap">
-        <header><span className="v3-kicker">Secondary and LP mechanics</span><h2 id="secondary-title">Institutional precision from first question to final transfer.</h2></header>
-        <div className="secondary-grid">
-          {mechanics.map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
         </div>
       </div>
     </section>
@@ -205,15 +160,46 @@ function CompoundingSection() {
   const pathLength = useTransform(scrollYProgress, [0.15, 0.7], [0, 1]);
   return (
     <section ref={ref} className="v3-section compounding" id="compounding-engine" aria-labelledby="compounding-title">
-      <div className="v3-wrap">
-        <span className="v3-kicker">How capital compounds</span>
-        <h2 id="compounding-title">How capital compounds.</h2>
-        <svg viewBox="0 0 1000 260" role="img" aria-label="Capital, operators, cash flow, reinvest">
-          <motion.path style={{ pathLength }} d="M40 210 C180 210 240 180 330 150 C440 112 500 128 590 96 C720 48 790 74 960 32" pathLength="1" />
-        </svg>
+      <div className="v3-wrap"><span className="v3-kicker">How capital compounds</span><h2 id="compounding-title">How capital compounds.</h2>
+        <svg viewBox="0 0 1000 260" role="img" aria-label="Capital, operators, cash flow, reinvest"><motion.path style={{ pathLength }} d="M40 210 C180 210 240 180 330 150 C440 112 500 128 590 96 C720 48 790 74 960 32" pathLength="1" /></svg>
         <ol><li>Capital</li><li>Operators</li><li>Cash flow</li><li>Reinvest</li></ol>
-        <p className="compounding-copy">Capital goes in. Operators take over. Cash flow is reinvested. The cycle repeats.</p>
-        <small>Illustrative concept only. Not a projection.</small>
+        <p className="compounding-copy">Capital goes in. Operators take over. Cash flow is reinvested. The cycle repeats.</p><small>Illustrative concept only. Not a projection.</small>
+      </div>
+    </section>
+  );
+}
+
+function DiligenceSection() {
+  const items = [
+    ['01', 'We start with the profit, then dig deeper.', 'Yearly profit is where we begin. Then we check how much real cash the business brings in after bills, taxes, and equipment. Cash tells us what a business is actually worth.'],
+    ['02', 'What is happening in each industry.', 'Before we trust any business, we look at whether its industry is growing, shrinking, or changing, and what that means for the next few years.'],
+    ['03', 'Who owns what.', 'Before a deal closes, we get a clear list of who owns every share and what each owner is entitled to. No surprises after we sign.'],
+    ['04', 'How investors come in and out.', 'Investors who back a deal put money in and leave the running to us. If an investor later wants to sell their stake to someone else, that is called a secondary sale. We explain how that works, step by step, before anyone commits.'],
+    ['05', 'From the first call to the final handover.', 'One clear path: we talk, we check the books, we agree on terms, the lawyers put it on paper, and ownership moves to us. You know what comes next at every step.'],
+  ];
+  return (
+    <section className="v3-section diligence" id="diligence" aria-labelledby="diligence-title">
+      <div className="v3-wrap"><header><span className="v3-kicker">How we pick what to buy</span><h2 id="diligence-title">We check everything before we buy.</h2></header>
+        <div className="diligence-grid">{items.map(([numeral,headline,body]) => <article key={numeral}><span>{numeral}</span><h3>{headline}</h3><p>{body}</p></article>)}</div>
+      </div>
+    </section>
+  );
+}
+
+function EscrowSection() {
+  if (!ESCROW_COPY_LIVE) return null;
+  const steps = [
+    'You choose a piece or ask us to source it.',
+    'Payment is held by a licensed escrow provider.',
+    'We deliver the piece to you.',
+    'You inspect it.',
+    'Funds are released when you approve.',
+  ];
+  return (
+    <section className="v3-section escrow" id="escrow" aria-labelledby="escrow-title">
+      <div className="v3-wrap"><span className="v3-kicker">Escrow and trust</span><h2 id="escrow-title">How a purchase works.</h2>
+        <ol className="escrow-steps">{steps.map((step,index) => <li key={step}><span>0{index + 1}</span><p>{step}</p></li>)}</ol>
+        <p className="escrow-note">If we can't source a piece, escrow returns your funds in full.</p>
       </div>
     </section>
   );
@@ -222,9 +208,8 @@ function CompoundingSection() {
 function PrinciplesSection() {
   return (
     <section className="v3-section principles" id="principles" aria-labelledby="principles-title">
-      <div className="v3-wrap">
-        <header><span className="v3-kicker">Principles in practice</span><h2 id="principles-title">The standard, stated plainly.</h2></header>
-        <div className="principle-list">{principles.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+      <div className="v3-wrap"><header><span className="v3-kicker">Principles in practice</span><h2 id="principles-title">The standard, stated plainly.</h2></header>
+        <ScrollChapters chapters={principleChapters} counterPrefix="01" sectionClassName="principles-chapters" />
       </div>
     </section>
   );
@@ -247,25 +232,10 @@ function MarketplaceSection() {
   );
 }
 
-function EscrowSection() {
-  return (
-    <section className="v3-section escrow" id="escrow" aria-labelledby="escrow-title">
-      <div className="v3-wrap">
-        <span className="v3-kicker">Escrow and trust</span>
-        <h2 id="escrow-title">Purchase process pending provider confirmation.</h2>
-        <p>Escrow copy and the purchase process will go live after the provider account is active and the process is confirmed.</p>
-      </div>
-    </section>
-  );
-}
-
 function InvestorsSection() {
   return (
     <section className="v3-section investors" id="investors" aria-labelledby="investors-title">
-      <div className="v3-wrap investors-grid">
-        <h2 id="investors-title">For accredited investors.</h2>
-        <div><p>{'{{COUNSEL_LEGEND}}'}</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div>
-      </div>
+      <div className="v3-wrap investors-grid"><h2 id="investors-title">For accredited investors.</h2><div><p>{'{{COUNSEL_LEGEND}}'}</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></div>
     </section>
   );
 }
@@ -273,12 +243,9 @@ function InvestorsSection() {
 function TeamSection() {
   return (
     <section className="v3-section team" id="team" aria-labelledby="team-title">
-      <div className="v3-wrap">
-        <h2 id="team-title">Principals.</h2>
-        <div className="team-grid">
-          {['William Dwarica','Dion Dwarica'].map((name) => <article key={name}><div className="portrait-slot" aria-label={`${name} portrait pending`} /><h3>{name}</h3><p>Co-Principal</p><small>Bio pending</small></article>)}
-        </div>
-      </div>
+      <div className="v3-wrap"><h2 id="team-title">Principals.</h2><div className="team-grid">
+        {['William Dwarica','Dion Dwarica'].map((name) => <article key={name}><div className="portrait-slot" aria-label={`${name} portrait pending`} /><h3>{name}</h3><p>Co-Principal</p><small>Bio pending</small></article>)}
+      </div></div>
     </section>
   );
 }
@@ -287,26 +254,26 @@ export default function V3HomePage() {
   return (
     <div className="v3-public-home">
       <OpeningSequence />
+      <AboutSection />
       <VisionSection />
       <StrategiesSection />
-      <OperateSection />
-      <DiligenceSection />
-      <SecondarySection />
+      <span id="operate" className="anchor-alias" aria-hidden="true" />
+      <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
+        <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} counterPrefix="01" sectionClassName="grow-chapters" /></div>
+      </section>
       <CompoundingSection />
+      <DiligenceSection />
       <PrinciplesSection />
       <MarketplaceSection />
       <EscrowSection />
       <InvestorsSection />
       <TeamSection />
       <div id="contact"><CapitalDesk /></div>
-      <footer className="v3-footer">
-        <div className="v3-wrap footer-grid">
-          <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong></div>
-          <nav aria-label="Footer navigation"><a href="#strategies">Strategies</a><a href="#vision">Vision</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
-          <p>Disclaimer placeholder. Counsel to supply.</p>
-          <small>© {new Date().getFullYear()} The Dwarica Group</small>
-        </div>
-      </footer>
+      <footer className="v3-footer"><div className="v3-wrap footer-grid">
+        <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong></div>
+        <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
+        <p>Disclaimer placeholder. Counsel to supply.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>
+      </div></footer>
     </div>
   );
 }

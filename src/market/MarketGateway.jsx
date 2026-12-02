@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { ESCROW_COPY_LIVE } from '../config/escrow';
 
 const doors = [
   {
@@ -34,6 +35,19 @@ export default function MarketGateway() {
         <div className="mb-4 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-[var(--silver)] before:h-px before:w-6 before:bg-[var(--silver)]">
           Three Doors
         </div>
+        {ESCROW_COPY_LIVE ? (
+          <div id="escrow" className="escrow-market-line mx-auto mb-8 max-w-[1520px]">
+            <strong>How a purchase works.</strong>
+            <ol>{[
+              'You choose a piece or ask us to source it.',
+              'Payment is held by a licensed escrow provider.',
+              'We deliver the piece to you.',
+              'You inspect it.',
+              'Funds are released when you approve.',
+            ].map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol>
+            <p>If we can't source a piece, escrow returns your funds in full.</p>
+          </div>
+        ) : null}
         <h1 className="max-w-[1000px] font-serif text-4xl uppercase leading-none tracking-[-0.06em] text-white md:text-7xl">
           Private access to the firm’s curated asset corridors.
         </h1>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../context/useAuth';
 import { supabase } from '../utils/supabaseClient';
+import { ESCROW_COPY_LIVE } from '../config/escrow';
 
 const formatPrice = (value) => value == null ? 'Inquire for pricing' : `$${Number(value).toLocaleString('en-US')}`;
 
@@ -59,7 +60,7 @@ export default function MarketplaceCartDrawer({ items, open, onClose, onRemove, 
         <motion.div className="market-cart-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.aside className="market-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="allocation-cart-title" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 28, stiffness: 260 }} onClick={(event) => event.stopPropagation()}>
             <div className="market-cart-header">
-              <div><span className="section-kicker">Private allocation desk</span><h2 id="allocation-cart-title">Your selections <span>({items.length})</span></h2></div>
+              <div><span className="section-kicker">Private allocation desk</span><h2 id="allocation-cart-title">Your selection <span>({items.length})</span></h2></div>
               <button type="button" className="modal-close" onClick={onClose} aria-label="Close allocation cart">×</button>
             </div>
             {submitted ? (
@@ -67,7 +68,7 @@ export default function MarketplaceCartDrawer({ items, open, onClose, onRemove, 
             ) : reserveMode ? (
               <form className="market-reserve-form" onSubmit={submitReserveRequest}><span className="section-kicker">Reserve asset</span><h3>Route a confidential request.</h3><p className="market-form-note">No payment is taken here. We will confirm availability and secure, insured delivery directly.</p><label>Email<input required type="email" name="email" value={form.email} onChange={updateField} placeholder="direct@email.com" /></label><label>Preferred shipping destination<input required type="text" name="shipping_destination" value={form.shipping_destination} onChange={updateField} placeholder="City, state / country" /></label><label>Direct inquiry notes<textarea name="notes" value={form.notes} onChange={updateField} placeholder="Timing, preferred configuration, or questions" /></label>{error ? <p className="market-form-error" role="alert">{error}</p> : null}<div className="market-form-actions"><button type="button" className="secondary-button" onClick={() => setReserveMode(false)}>Back</button>              <button type="submit" className="primary-button" disabled={submitting}>{submitting ? 'Routing…' : 'Request investor access'}</button></div></form>
             ) : items.length ? (
-              <><div className="market-cart-list">{items.map((item) => <div className="market-cart-item" key={item.id}><div><span>{item.brand}</span><h3>{item.model}</h3><p>{item.category} · {formatPrice(item.price)}</p></div><button type="button" onClick={() => onRemove(item.id)} aria-label={`Remove ${item.model} from selections`}>Remove</button></div>)}</div><div className="market-cart-footer"><p>Selections are held for review only. Final pricing and availability are confirmed by the allocation desk.</p>              <button type="button" className="primary-button" onClick={() => setReserveMode(true)}>Request a private inquiry</button></div></>
+              <><div className="market-cart-list">{items.map((item) => <div className="market-cart-item" key={item.id}><div className="market-cart-item-copy"><span>{item.brand}</span><h3>{item.model}</h3><p>{item.category} · {formatPrice(item.price)}</p></div><button type="button" onClick={() => onRemove(item.id)} aria-label={`Remove ${item.model} from selections`}>Remove</button></div>)}</div><div className="market-cart-footer">{ESCROW_COPY_LIVE ? <><p>Payment is held in escrow until you approve the piece.</p><a href="/market#escrow">How escrow works</a></> : null}<p>Selections are held for review only. Final pricing and availability are confirmed by the allocation desk.</p><button type="button" className="primary-button" onClick={() => setReserveMode(true)}>Request a private inquiry</button></div></>
             ) : <div className="market-cart-empty"><span className="section-kicker">No selections yet</span><h3>Build a private shortlist.</h3><p>Use “Reserve asset” on any available timepiece or jewelry piece to route it to this desk.</p><button type="button" className="secondary-button" onClick={onClose}>Browse inventory</button></div>}
           </motion.aside>
         </motion.div>

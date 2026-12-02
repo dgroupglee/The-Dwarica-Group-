@@ -12,6 +12,11 @@
     "qa:supabase": "node tests/supabase-closure.mjs",
     "qa:portal": "node tests/portal-closure.mjs",
     "copy-guard": "node scripts/copy-guard.mjs",
+    "ui-guard": "node scripts/ui-guard.mjs",
+    "readability": "node scripts/readability.mjs",
+    "qa:v31": "node tests/v31-qa.mjs",
+    "qa:blank": "node --experimental-strip-types tests/blank-scroll.spec.ts",
+    "verify": "node scripts/verify.mjs",
     "qa:v3": "node tests/v3-closure.mjs",
     "qa:lighthouse": "lighthouse ${BASE_URL:-http://127.0.0.1:8123} --output=json --output=html --output-path=outputs/lighthouse --chrome-flags=\"--headless\""
   },

@@ -7,10 +7,8 @@ import { Button } from './ui/button';
 import DGMark from './DGMark';
 
 const navItems = [
+  { label: 'About', href: '/#about' },
   { label: 'Strategies', href: '/#strategies' },
-  { label: 'Approach', href: '/#how-we-acquire' },
-  { label: 'Vision', href: '/#manifesto' },
-  { label: 'Capital Desk', href: '/#capital-desk' },
 ];
 
 export default function Navigation() {
@@ -66,8 +64,8 @@ export default function Navigation() {
             00 / THE DWARICA GROUP
           </span>
           <nav className="front-nav__links" aria-label="Main navigation">
+            <a href="#about">About</a>
             <a href="#strategies">Strategies</a>
-            <a href="#vision">Vision</a>
             <Link className="front-nav__market" to="/market">Marketplace</Link>
             <Link to="/lp-portal">LP Portal</Link>
             <Link to={authenticated ? '/portal' : '/auth/login'}>{authenticated ? 'Dashboard' : 'Login'}</Link>
@@ -95,6 +93,7 @@ export default function Navigation() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.24 }}
             >
+              <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
               <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
               <a href="#vision" onClick={() => setMobileOpen(false)}>Vision</a>
               <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link>
