@@ -57,19 +57,19 @@ export default function Navigation() {
       <header ref={headerRef} className="front-nav">
         <div className="front-nav__inner">
           <Link to="/" className="front-nav__brand" aria-label="The Dwarica Group home">
-            <img src="/dgroup-mark.svg" alt="" />
+            <img src="/brand/dg-primary.png?v=2" alt="" />
             <span className="front-nav__wordmark">The Dwarica Group</span>
-            <span className="front-nav__short-name">DGROUP</span>
+            <span className="front-nav__short-name">DG</span>
           </Link>
           <span className="front-nav__section-indicator" data-front-section-indicator aria-hidden="true">
             00 / THE DWARICA GROUP
           </span>
           <nav className="front-nav__links" aria-label="Main navigation">
             <a href="#strategies">Strategies</a>
-            <a href="#who-we-are">Vision</a>
+            <a href="#vision">Vision</a>
             <Link className="front-nav__market" to="/market">Marketplace</Link>
             <Link to="/lp-portal">LP Portal</Link>
-            <Link to="/auth/login">Login</Link>
+            <Link to={authenticated ? '/portal' : '/auth/login'}>{authenticated ? 'Dashboard' : 'Login'}</Link>
           </nav>
           <button
             type="button"
@@ -95,10 +95,10 @@ export default function Navigation() {
               transition={{ duration: 0.24 }}
             >
               <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
-              <a href="#who-we-are" onClick={() => setMobileOpen(false)}>Vision</a>
+              <a href="#vision" onClick={() => setMobileOpen(false)}>Vision</a>
               <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link>
               <Link to="/lp-portal" onClick={() => setMobileOpen(false)}>LP Portal</Link>
-              <Link to="/auth/login" onClick={() => setMobileOpen(false)}>Login</Link>
+              <Link to={authenticated ? '/portal' : '/auth/login'} onClick={() => setMobileOpen(false)}>{authenticated ? 'Dashboard' : 'Login'}</Link>
             </motion.nav>
           ) : null}
         </AnimatePresence>

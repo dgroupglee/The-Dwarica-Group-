@@ -36,6 +36,7 @@ import AuthEntryPage from './pages/AuthEntryPage';
 import TypographyPreviewPage from './pages/TypographyPreviewPage';
 import LegalInformationPage from './pages/LegalInformationPage';
 import { FRONT_MOTION } from './motion/frontMotion';
+import V3HomePage from './components/V3HomePage';
 
 const MarketGateway = lazy(() => import('./market/MarketGateway'));
 const TimepiecesRealm = lazy(() => import('./market/TimepiecesRealm'));
@@ -43,46 +44,7 @@ const AutomobilesRealm = lazy(() => import('./market/AutomobilesRealm'));
 const ConsignmentRealm = lazy(() => import('./market/ConsignmentRealm'));
 
 function HomePage() {
-  return (
-    <div className="public-home">
-      <FrontPageEffects />
-      <HeroSection />
-      <OpeningStatementSection />
-      <FirmIdentitySection />
-      <SectorTargetsSection />
-      <OperatingPhilosophySection />
-      <HowWeAcquireSection />
-      <RealAssetsSection />
-      <SevenStrategiesAccordion />
-      <CapitalMarketsSection />
-      <PrincipalsSection />
-      <JoinFirmSection />
-      <AcquisitionCriteriaSection />
-      <CapitalDeskSection />
-      <footer className="jc-footer" data-section-label="14 / FOOTER">
-        <span className="jc-footer__mark" aria-hidden="true">DG</span>
-        <div className="jc-footer__cta">
-          <span className="jc-kicker">The Dwarica Group</span>
-          <h2>Considered in every <em>detail.</em></h2>
-          <div className="jc-footer__actions">
-            <a className="jc-button jc-button--light" href="#capital-desk">Request investor access</a>
-            <Link className="jc-button jc-button--quiet" to="/market">Explore the marketplace</Link>
-          </div>
-        </div>
-        <nav className="jc-footer__links" aria-label="Footer navigation">
-          <a href="#strategies">Strategies</a>
-          <a href="#who-we-are">Vision</a>
-          <Link to="/market">Marketplace</Link>
-          <Link to="/lp-portal">LP Portal</Link>
-          <Link to="/auth/login">Login</Link>
-          <Link to="/privacy">Privacy</Link>
-          <Link to="/terms">Terms</Link>
-          <Link to="/disclosures">Disclosures</Link>
-        </nav>
-        <span className="jc-footer__copyright">© {new Date().getFullYear()} The Dwarica Group</span>
-      </footer>
-    </div>
-  );
+  return <V3HomePage />;
 }
 
 function PublicRouteTransition({ children }) {
@@ -235,8 +197,9 @@ function AppContent() {
   );
   return (
     <div className="min-h-screen bg-[var(--canvas)] text-[#F5F5F7]">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navigation />
-      <main>
+      <main id="main-content">
         <AuthSessionRedirect />
         {animatedPublicRoutes ? (
           <AnimatePresence mode="wait" initial={false}>
@@ -248,7 +211,7 @@ function AppContent() {
       <MarketplaceCartDrawer items={items} open={open} onClose={() => setOpen(false)} onRemove={removeItem} onSubmitted={clear} />
       <CardTiltSystem />
       <ScrollRevealSystem />
-      {!isPublicHome ? <SmoothScrollSystem /> : null}
+      <SmoothScrollSystem />
       {!isPublicHome ? <CinematicInteractionSystems /> : null}
       {!isPublicHome ? <FilmGrainOverlay /> : null}
     </div>
