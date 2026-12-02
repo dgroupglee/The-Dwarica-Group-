@@ -2,15 +2,16 @@ import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import CapitalDesk from './CapitalDesk';
+import DGMark from './DGMark';
 import '../v3-home.css';
 
 const strategies = [
-  ['Commercial Real Estate', 'Commercial buildings. Retail centers and malls. Commercial lots and land. Industrial properties and other real assets.'],
-  ['Residential Real Estate', 'Single-family houses. Duplexes. Institutional residential properties.'],
-  ['Private Equity and Acquisitions', 'We acquire profitable small and mid-sized businesses, install management, and scale them. Sectors we target include automotive, watches and jewelry, HVAC and home services, home care and healthcare, assisted living, restaurants, commercial cleaning, modeling agencies, recording studios, and lending.'],
-  ['Watches and Fine Jewelry', 'Luxury timepieces and fine jewelry, sourced through our trade network. Members see full detail on every piece.'],
-  ['Capital Markets', 'Liquid markets reward process over opinion. Our approach rests on three disciplines. Liquidity structure: know how fast you can exit before you enter. Disciplined execution: size every position to its risk and follow written rules, not impulses. Risk management: decide the loss you accept before you take the position, and protect capital first.'],
-  ['Luxury Automotive', 'Luxury and exotic vehicles, sourced and brokered with discretion.'],
+  ['Commercial Real Estate', 'Commercial buildings, retail malls, commercial lots, and industrial real assets. Underwrite cash flow, credit quality, capex needs, and basis—not just the last cap rate.'],
+  ['Residential Real Estate', 'Single-family houses, duplexes, and institutional residential properties. Focus on durable locations, operational control, and disciplined entry pricing.'],
+  ['Private Equity and Acquisitions', 'Acquire profitable or fixable small and mid-sized operating businesses, install a General Manager and operating managers, and build sales, marketing, working-capital discipline, and free cash flow conversion. Automotive dealerships require inventory turn and floor-plan discipline. Sales-driven firms require a sales-floor buildout, leadership, marketing, and conversion systems.'],
+  ['Watches and Fine Jewelry', 'NY State-licensed luxury watch and jewelry sourcing, authentication, private sourcing, and full multi-photo presentation.'],
+  ['Capital Markets', 'Secondary and LP portfolio mechanics, NAV and unfunded exposure, liquidity planning, GP consent, ROFRs, qualified matching services, and transaction execution across a typical 10-to-14-week arc.'],
+  ['Luxury Automotive', 'Luxury and exotic vehicles sourced with discretion. Dealer and auction access, floor-plan discipline, and inventory turnover drive the operating playbook.'],
 ];
 
 const principles = [
@@ -26,7 +27,11 @@ const principles = [
 function OpeningSequence() {
   const wrapperRef = useRef(null);
   const reduced = useReducedMotion();
-  const lowPower = typeof navigator !== 'undefined' && navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 4;
+  const lowPower = typeof navigator !== 'undefined'
+    && navigator.hardwareConcurrency != null
+    && navigator.hardwareConcurrency <= 4
+    && typeof window !== 'undefined'
+    && window.innerWidth >= 768;
   const { scrollYProgress: progress } = useScroll({ target: wrapperRef, offset: ['start start', 'end end'] });
   const markScale = useTransform(progress, [0.1, 0.32], [1, 2.4]);
   const markOpacity = useTransform(progress, [0.1, 0.32], [1, 0.06]);
@@ -47,7 +52,7 @@ function OpeningSequence() {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
-          <div className="opening-lockup"><img src="/brand/dg-primary.png?v=2" alt="" /><h1>The Dwarica Group</h1><p>Private Equity Holding Company</p></div>
+          <div className="opening-lockup"><DGMark className="opening-mark" color="#5588c2" /><h1>The Dwarica Group</h1><p>Private Equity Holding Company</p></div>
         </div>
       </section>
     );
@@ -62,7 +67,7 @@ function OpeningSequence() {
           </motion.g>
         </svg>
         <motion.div className="opening-lockup" style={{ scale: markScale, opacity: markOpacity }}>
-          <img src="/brand/dg-primary.png?v=2" alt="" />
+          <DGMark className="opening-mark" color="#5588c2" />
           <motion.h1 style={{ x: nameX, y: nameY, opacity: nameOpacity }}>The Dwarica Group</motion.h1>
           <motion.p style={{ x: descriptorX, y: descriptorY, opacity: descriptorOpacity }}>Private Equity Holding Company</motion.p>
         </motion.div>
@@ -96,7 +101,7 @@ function VisionSection() {
         <h2 id="vision-title" className="pull-quote">We're two brothers from New York, and we hold one conviction above the rest: time is money, and money is time.</h2>
         <div className="vision-copy">
           <p>Money buys time. Time is the one thing you never get back. That idea runs The Dwarica Group. It decides where we put capital, who we trust to run what we own, and how long we're willing to wait.</p>
-          <p>We're building a private equity holding company that acquires and grows businesses and real assets with the patience of owners. The goal is a firm that outlives any single deal, and a name that means something: Dwarica.</p>
+          <p>The Dwarica Group is a New York-rooted private holding company led by twin-brother principals William and Dion Dwarica. We operate across direct private equity, operating business acquisitions, real assets, secondary and LP portfolio mechanics, and luxury assets—with institutional rigor and no performance theater.</p>
         </div>
         <p className="vision-signature">William Dwarica and Dion Dwarica, Co-Principals.</p>
       </div>
@@ -150,7 +155,45 @@ function OperateSection() {
             <article key={title}><i aria-hidden="true">{index + 1}</i><div><h3>{title}</h3><p>{copy}</p></div></article>
           ))}
         </div>
-        <p className="operate-copy">Every business we own runs on the same operating model. A strong general manager. Operating managers beneath them. Pay tied to performance, with commission-driven structures where better results mean higher earnings. We set the standards and the direction. Managers run the business day to day, and they're rewarded for what they build.</p>
+        <p className="operate-copy">Every business we own runs on the same operating model. A strong general manager. Operating managers beneath them. Pay tied to performance, with commission-driven structures where better results mean higher earnings. We set the standards and the direction. Managers run the business day to day, and they're rewarded for what they build. For food, hospitality, home services, and commercial cleaning, we install one operating standard: accountable leadership, repeatable sales, and manager incentives tied to results. The strategic playbook goal is 5x–10x post-acquisition operational expansion where the fundamentals support it.</p>
+      </div>
+    </section>
+  );
+}
+
+function DiligenceSection() {
+  const pillars = [
+    ['Macro + sector', 'Competitive position, supplier and buyer power, barriers to entry, industry trajectory, and real-world downside.'],
+    ['Operations + cash', 'Inventory turns, supplier credit, payment terms, working-capital movement, and cash conversion.'],
+    ['Hidden liabilities', 'Uncataloged inventory, ownership and partnership structure, environmental exposure, contracts, and legal landmines.'],
+    ['Management + execution', 'Leadership depth, transition risk, special counsel, accounting, strategic, and executive diligence.'],
+  ];
+  return (
+    <section className="v3-section diligence" id="diligence" aria-labelledby="diligence-title">
+      <div className="v3-wrap">
+        <header><span className="v3-kicker">Diligence</span><h2 id="diligence-title">Headline EBITDA is a starting point, not the answer.</h2></header>
+        <div className="diligence-grid">
+          {pillars.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SecondarySection() {
+  const mechanics = [
+    ['Price', 'NAV trajectory, DPI and TVPI, reference-date calls and distributions, base versus adjusted price, and discount to total exposure.'],
+    ['Liquidity', 'Denominator effects, distribution pressure, upcoming calls, monitoring overhead, GP carry, and buyer-pool differences.'],
+    ['Execution', 'ROFRs, price allocation, portfolio slicing, GP consent, matching services, transfer windows, and stapled dynamics.'],
+    ['Structure', 'Hold-versus-sell judgment and synthetic or swap alternatives across a typical 10-to-14-week execution arc.'],
+  ];
+  return (
+    <section className="v3-section secondary" id="secondary" aria-labelledby="secondary-title">
+      <div className="v3-wrap">
+        <header><span className="v3-kicker">Secondary and LP mechanics</span><h2 id="secondary-title">Institutional precision from first question to final transfer.</h2></header>
+        <div className="secondary-grid">
+          {mechanics.map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
+        </div>
       </div>
     </section>
   );
@@ -247,6 +290,8 @@ export default function V3HomePage() {
       <VisionSection />
       <StrategiesSection />
       <OperateSection />
+      <DiligenceSection />
+      <SecondarySection />
       <CompoundingSection />
       <PrinciplesSection />
       <MarketplaceSection />
@@ -256,7 +301,7 @@ export default function V3HomePage() {
       <div id="contact"><CapitalDesk /></div>
       <footer className="v3-footer">
         <div className="v3-wrap footer-grid">
-          <div><img src="/brand/dg-primary.png?v=2" alt="" /><strong>The Dwarica Group</strong></div>
+          <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong></div>
           <nav aria-label="Footer navigation"><a href="#strategies">Strategies</a><a href="#vision">Vision</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
           <p>Disclaimer placeholder. Counsel to supply.</p>
           <small>© {new Date().getFullYear()} The Dwarica Group</small>

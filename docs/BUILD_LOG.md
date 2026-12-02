@@ -15,3 +15,12 @@
 - [PASS] V3 build: `npm run build` completed successfully after the implementation pass.
 - [PASS] Copy guard: `npm run copy-guard` returned zero banned matches.
 - [PASS] Rendered public QA: public routes passed text, accordion, and horizontal-overflow checks at 360, 375, 390, 430, 768, 1024, and 1440px.
+
+## 2026-12-01
+
+- Decision: Replace the raster DG lockup with an inline SVG DG monogram.
+- Reason: Preserve crisp rendering across header, opening, and footer without a white image box or blurred scaling.
+- Decision: Keep the mobile low-power fallback only at 768px and above.
+- Reason: Preserve the 4D opening movement on 360–430px devices while retaining a low-power desktop fallback.
+- Decision: Use the supplied institutional copy without turning strategic goals into historical performance claims.
+- Reason: The 5x–10x mandate is presented as a future operating playbook, not a result already achieved.

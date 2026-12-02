@@ -13,7 +13,9 @@
 .opening-stage{position:sticky;top:0;height:100svh;overflow:clip;contain:layout paint;background:var(--navy-950)}
 .opening-stage:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
 .opening-lockup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;will-change:transform,opacity}
-.opening-lockup img{width:min(140px,22vw);height:auto;margin-bottom:24px;object-fit:contain}
+.opening-mark{width:min(140px,22vw);height:auto;margin-bottom:24px;overflow:visible}
+.front-nav__mark{width:54px;height:38px;flex:0 0 54px}
+.footer-mark{width:54px;height:auto;display:block;margin-bottom:16px}
 .opening-lockup h1{margin:0;color:var(--white);font-family:'Playfair Display Variable','Playfair Display',Georgia,serif;font-size:clamp(2.75rem,7vw,6.5rem);font-weight:500;letter-spacing:-.02em;line-height:1.04;will-change:transform,opacity}
 .opening-lockup p{margin:18px 0 0;color:var(--white);font-family:'Geist Mono Variable','Geist Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;will-change:transform,opacity}
 .opening-far{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
@@ -43,6 +45,8 @@
 
 .compounding h2{font-size:clamp(2rem,4.5vw,3.75rem)}.compounding svg{width:100%;margin:48px 0 16px;overflow:visible}.compounding path{fill:none;stroke:var(--steel-500);stroke-width:2}.compounding ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0;padding:0}.compounding li{padding-top:12px;border-top:1px solid rgba(244,247,251,.14);color:var(--white);font-family:'Geist Mono Variable','Geist Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase}.compounding small{display:block;margin-top:16px;color:var(--ink-400)}
 
+.diligence-grid,.secondary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}.diligence-grid article,.secondary-grid article{border-top:1px solid rgba(244,247,251,.14);padding-top:24px}.diligence-grid span{color:var(--steel-500);font-family:'Geist Mono Variable','Geist Mono',monospace;font-size:11px}.diligence-grid h3,.secondary-grid h3{margin:24px 0 12px;color:var(--white);font-family:'Playfair Display Variable',Georgia,serif;font-size:24px}.diligence-grid p,.secondary-grid p{margin:0}
+
 .principle-list{margin-top:64px}.principle-list article{display:grid;grid-template-columns:90px 5fr 7fr;gap:24px;border-top:1px solid rgba(244,247,251,.14);padding:32px 0}.principle-list article:last-child{border-bottom:1px solid rgba(244,247,251,.14)}.principle-list span{color:var(--steel-500);font-family:'Geist Mono Variable','Geist Mono',monospace}.principle-list h3{margin:0;color:var(--white);font-family:'Playfair Display Variable',Georgia,serif;font-size:28px}.principle-list p{margin:0}
 
 .marketplace-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}.marketplace-grid header{grid-column:1}.marketplace-grid header h2{font-size:clamp(2rem,4.5vw,3.75rem)}.marketplace-visual{grid-row:1/3;grid-column:2;height:520px;display:grid;place-items:center;border:1px solid rgba(244,247,251,.14);background:var(--navy-900)}.marketplace-visual span{font-family:'Geist Mono Variable','Geist Mono',monospace;font-size:clamp(6rem,15vw,12rem);color:rgba(201,211,224,.12)}.marketplace-categories{grid-column:1}.marketplace-categories button{width:100%;min-height:88px;border:0;border-top:1px solid rgba(244,247,251,.14);background:none;color:var(--white);display:grid;grid-template-columns:48px 1fr 32px;align-items:center;text-align:left;font-family:'Playfair Display Variable',Georgia,serif;font-size:28px}.marketplace-categories button:last-of-type{border-bottom:1px solid rgba(244,247,251,.14)}.marketplace-categories button span{color:var(--ink-400);font-family:'Geist Mono Variable','Geist Mono',monospace;font-size:11px}.marketplace-categories .v3-button{margin-top:32px}
@@ -56,11 +60,12 @@
 @media(max-width:767px){
   .front-nav__wordmark,.front-nav__short-name,.front-nav__section-indicator{display:none!important}
   .v3-wrap{width:min(100% - 32px,1280px)}.v3-section{padding:96px 0}
-  .opening{height:260vh}.opening-lockup img{width:108px}.opening-lockup h1{font-size:clamp(2.75rem,12vw,4.5rem);max-width:8em}.opening-lockup p{font-size:10px}.opening-far{display:none}.opening-words span{font-size:32px}.opening-words span:nth-child(n+4){display:none}.opening-streak{width:42vw!important}.opening-headline{font-size:clamp(2.75rem,13vw,4.5rem)}
+  .opening{height:260vh}.opening-mark{width:108px}.opening-lockup h1{font-size:clamp(2.75rem,12vw,4.5rem);max-width:8em}.opening-lockup p{font-size:10px}.opening-far{display:none}.opening-words span{font-size:32px}.opening-words span:nth-child(n+4){display:none}.opening-streak{width:42vw!important}.opening-headline{font-size:clamp(2.75rem,13vw,4.5rem)}
   .pull-quote{width:100%;margin-bottom:48px}.vision-copy{grid-template-columns:1fr;margin-left:0}.vision-signature{margin-left:0}
   .strategies-grid{grid-template-columns:1fr}.strategies-heading{position:relative;top:auto}.strategy-row button{grid-template-columns:48px 1fr 44px;min-height:96px}.strategy-detail p{padding:0 44px 24px 48px}
   .operate-ladder article{grid-template-columns:56px 1fr;min-height:160px;padding-left:20px}.operate-copy{margin-left:76px}
   .compounding ol{grid-template-columns:1fr 1fr;gap:24px}.principle-list article{grid-template-columns:48px 1fr}.principle-list article p{grid-column:2}
+  .diligence-grid,.secondary-grid{grid-template-columns:1fr 1fr}
   .marketplace-grid{grid-template-columns:1fr}.marketplace-visual{grid-column:1;grid-row:auto;height:320px}.marketplace-categories{grid-column:1}.investors-grid,.team-grid{grid-template-columns:1fr}.team-grid{gap:48px}.footer-grid{grid-template-columns:1fr}.footer-grid small{grid-column:1}
 }
 

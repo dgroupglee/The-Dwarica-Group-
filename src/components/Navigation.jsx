@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/useAuth';
 import { useCart } from '../context/useCart';
 import { Button } from './ui/button';
+import DGMark from './DGMark';
 
 const navItems = [
   { label: 'Strategies', href: '/#strategies' },
@@ -57,7 +58,7 @@ export default function Navigation() {
       <header ref={headerRef} className="front-nav">
         <div className="front-nav__inner">
           <Link to="/" className="front-nav__brand" aria-label="The Dwarica Group home">
-            <img src="/brand/dg-primary.png?v=2" alt="" />
+            <DGMark className="front-nav__mark" color="#5588c2" />
             <span className="front-nav__wordmark">The Dwarica Group</span>
             <span className="front-nav__short-name">DG</span>
           </Link>
