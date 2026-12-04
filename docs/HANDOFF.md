@@ -6,7 +6,7 @@ Updated: 2026-12-03
 
 - Work branch: `v3-will`, based on `v3` at `087c82380137496cdce83f45107b9319e81500f2`.
 - Latest pushed commit: `e34cb05bac554c68d6723b848ef5b67d54941135` (`Stop tracking dependencies and build output`).
-- V3.4 handoff files and `.gitignore` changes are saved in a local `v3-will` commit, but not pushed. No V3.4 application code has been changed.
+- V3.4 handoff files and `.gitignore` changes are saved in local commit `e5b0961b2ac630b61c23f52d1aea4fc786ac361e` on `v3-will`, but not pushed. No V3.4 application code has been changed.
 - The V3.4 delegation copy differs from the original attachment only by removal of one trailing space at line 102. Its embedded sample secret-scan regex triggers the strict staged-diff scan, so the push gate is blocked pending William's decision. No exception is assumed.
 - Unrelated existing worktree changes in `.DS_Store`, `master-prompt.md`, `supabase/.temp/cli-latest`, `.continue/`, and `Luxury Platform Development Brief - Google Gemini.html` are not part of this work and must not be staged or modified.
 
@@ -17,7 +17,7 @@ Updated: 2026-12-03
 - `.gitignore` covers generated folders, environment files while allowing `.env.example`, logs, `.DS_Store`, and ignored public reference files.
 - `AGENTS.md` and `.github/copilot-instructions.md` are identical. Dion's workflow and ownership boundaries are in `docs/TEAM_LOG.md`.
 - `http://127.0.0.1:5173/` and `http://127.0.0.1:8123/` both returned HTTP 200. Leave the existing 5173 server running.
-- The previously recorded baseline `npm run build` and `npm run copy-guard` passed; rerun before the next tier boundary.
+- The previously recorded baseline `npm run build` and `npm run copy-guard` passed. A fresh `npm run verify` was started before this handoff refresh; its result must be checked or rerun before the next tier boundary.
 
 ## Decisions and blockers
 
