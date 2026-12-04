@@ -117,3 +117,15 @@ Reference:
 - Live-domain check: `https://dwaricagroup.vercel.app/` returns HTTP 200, but serves `index-DQVnvff6.js` / `index-Bsa2n5W0.css`, while the local production preview serves `index-X8bwEvhd.js` / `index-B2UFl1Qp.css`. The V3.2 build is not verified on the live domain.
 - Waiting on William: authenticate Vercel and link the intended project using the approved sign-in flow. Do not share an access token in chat.
 - The pending release blockers remain Lighthouse (76; target 85, LCP 3849ms; target 2500ms, TBT 223ms; target 200ms) and protected-route axe failures; no protected code was changed.
+
+## 2026-12-03 - Production deployment
+
+- [PASS] Vercel project: linked the existing `dwaricagroup` project in team `dgroup-s-projects`, whose production URL is `https://dwaricagroup.vercel.app/`.
+- [PASS] Build configuration: set `buildCommand` to `npm run build` and `outputDirectory` to `dist` in `vercel.json`; `.gitignore` now ignores `.env*` while preserving `.env.example`.
+- [PASS] Vercel build: `npx vercel build --prod --yes` completed and emitted `.vercel/output/static/index.html` plus the current Vite JS/CSS bundles.
+- [PASS] GitHub: config commit `f55d00c9dc1dcb090ebf6d4615c9566ac422cf76` is pushed to `v3`; remote and local refs match.
+- [PASS] Production: Vercel deployment `dpl_7o4ghyyFpxXk3jFT1uPRpjA4LrwH` is READY and aliases `https://dwaricagroup.vercel.app/`; production returns HTTP 200 and serves the same JS/CSS fingerprints as local `dist`.
+- [PASS] Production preview: opened the deployed homepage and visually confirmed the DG lockup and descriptor render.
+- [PASS] Deployment Protection: `vercel curl` created an automation bypass secret during verification. Removed that secret in Vercel settings and redeployed; Vercel Authentication protection remains enabled. No secret value was recorded or committed.
+- [FAIL] Live Lighthouse: Performance 71 (target >=85), LCP 5082ms (target <=2500ms), CLS 0 (passes <=0.05), TBT 176ms (passes <=200ms).
+- [FAIL] Protected-route axe findings remain on auth and LP-portal routes; those areas were not changed.

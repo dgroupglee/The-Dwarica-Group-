@@ -6,7 +6,7 @@ V3.2 supersedes the earlier atom-and-lines opening. This report records the newe
 
 - [PASS] Precedence: V3.2 opening and copy requirements were used where they replace V3.1. The earlier unauthorized push remains documented in `BUILD_LOG.md` as commit `d456bb61d86e8935cfbbd20ff3e991111f6a4986`.
 - [PASS] Branch and boundaries: work is on `v3`; no `main`, auth, portal tabs, `/admin`, or Supabase code was changed.
-- [PASS] Publication authorization: William explicitly requested GitHub and `dwaricagroup.vercel.app`. The V3.2 commit is on GitHub; Vercel deployment remains blocked by expired CLI authentication.
+- [PASS] Publication authorization: William explicitly requested GitHub and `dwaricagroup.vercel.app`; both have now been published from `v3`.
 
 ## 1. William's direction
 
@@ -107,7 +107,7 @@ V3.2 supersedes the earlier atom-and-lines opening. This report records the newe
 - [FAIL] 14.6 Approval of all draft public copy.
 - [FAIL] 14.7 Optional sequence frames: none were supplied.
 - [FAIL] 14.8 Dion's input has not been received.
-- [FAIL] 14.9 Jesko screenshots, DG monogram files, team bios/photos, public email, real iPhone Safari check, and final publication verification remain pending. The deployment decision itself has been supplied by William.
+- [FAIL] 14.9 Jesko screenshots, DG monogram files, team bios/photos, public email, and real iPhone Safari check remain pending. Publication was verified separately below.
 
 ## Verification commands and open issues
 
@@ -120,12 +120,17 @@ V3.2 supersedes the earlier atom-and-lines opening. This report records the newe
 - [FAIL] `BASE_URL=http://127.0.0.1:4173 npm run qa:lighthouse`: Performance 76, LCP 3849ms, CLS 0.00016, TBT 223ms.
 - [PASS] `http://127.0.0.1:5173/` answers HTTP 200; keep the dev server running.
 - [PASS] GitHub publication: commit `e6f36763abf256c63ed5be97bb1a97e340384518` was pushed to `origin/v3` and verified with `git ls-remote`; no PR was opened and `main` was untouched.
-- [FAIL] Vercel publication: `npx vercel whoami` reports logged out and no local Vercel project link exists. The requested domain returns HTTP 200, but serves `index-DQVnvff6.js` / `index-Bsa2n5W0.css`, not this commit's preview assets `index-X8bwEvhd.js` / `index-B2UFl1Qp.css`. No deployment for this commit is recorded; the requested version is not verified live.
+- [PASS] Vercel production: deployment `dpl_7o4ghyyFpxXk3jFT1uPRpjA4LrwH` is READY and aliased to `https://dwaricagroup.vercel.app/`; it returns HTTP 200 and serves `index-X8bwEvhd.js` / `index-B2UFl1Qp.css`, matching the local production build.
+- [PASS] Protection cleanup: the temporary automation bypass created by authenticated verification was removed in the Vercel dashboard; production was redeployed afterward, with Deployment Protection retained.
+- [FAIL] Live Lighthouse: Performance 71 (target >=85), LCP 5082ms (target <=2500ms), CLS 0 (passes <=0.05), and TBT 176ms (passes <=200ms).
 
 ## 8. Publication status
 
-- [PASS] GitHub: V3.2 source and evidence are on branch `v3` at `e6f36763abf256c63ed5be97bb1a97e340384518`.
-- [FAIL] Vercel: deployment could not be authorized because the CLI session is logged out; deployment and production-domain verification remain pending.
+- [PASS] GitHub: V3.2 source, deployment configuration, and evidence are on branch `v3` at `f55d00c9dc1dcb090ebf6d4615c9566ac422cf76`.
+- [PASS] Vercel: production deployment `dpl_7o4ghyyFpxXk3jFT1uPRpjA4LrwH` is READY and aliased to `https://dwaricagroup.vercel.app/`.
+- [PASS] Live content: production responds HTTP 200; its JS/CSS fingerprints match the V3.2 production build, and the deployed opening was visually checked in a browser.
+- [PASS] Deployment configuration: Vercel builds with `npm run build` and publishes `dist`; Vercel's configured production branch remains `main`, but the explicit CLI production deploy used local `v3` without changing `main`.
+- [PASS] Protection: the automatically-created automation bypass was removed, followed by a fresh production deploy; Vercel Authentication protection remains enabled.
 - [PASS] Local service: `http://127.0.0.1:5173/` and `http://127.0.0.1:4173/` return HTTP 200.
-- [FAIL] Live service: `https://dwaricagroup.vercel.app/` returns HTTP 200 but its asset fingerprints differ from the current local production preview, so this does not prove the V3.2 build is deployed.
-- Waiting on William: authenticate Vercel and link the intended project through its approved flow; do not send access tokens in chat.
+- [FAIL] Production Lighthouse: Performance 71 and LCP 5082ms miss targets; CLS 0 and TBT 176ms pass.
+- [FAIL] Protected-route axe: auth and LP-portal findings remain; those protected areas were not changed.
