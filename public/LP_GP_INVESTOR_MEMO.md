@@ -3,7 +3,7 @@
 This public copy is an institutional overview. The complete memorandum is available in `docs/LP_GP_INVESTOR_MEMO.md`.
 
 ## Executive Mandate
-The Dwarica Group is a New York-rooted private holding company led by William and Dion Dwarica. It operates across direct private equity, operating business acquisitions, real assets, secondary and LP portfolio mechanics, and luxury assets.
+The Dwarica Group is a New York-rooted private holding company led by William and Dion Dwarica. It operates across direct private equity, operating business acquisitions, real estate, secondary and LP portfolio mechanics, and luxury assets.
 
 ## Sourcing
 DGROUP combines direct owner outreach, personal and professional networks, sector intelligence, trade shows, and select intermediaries. The firm avoids crowded auctions and declining industries where entry price and operating durability do not leave a defensible margin.

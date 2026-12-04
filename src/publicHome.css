@@ -206,14 +206,19 @@
 .front-nav__brand img,
 .front-nav__brand svg {
   width: 34px;
-  height: 34px;
+  height: auto;
   object-fit: contain;
 }
 .front-nav__brand svg {
   width: 34px;
-  height: 34px;
+  height: auto;
   flex: 0 0 34px;
   overflow: visible;
+}
+.front-nav__brand svg.front-nav__mark {
+  width: 54px;
+  height: 38px;
+  flex-basis: 54px;
 }
 
 .front-nav__wordmark,
@@ -1535,6 +1540,12 @@
   .front-nav__brand img {
     width: 31px;
     height: 31px;
+  }
+
+  .front-nav__brand svg.front-nav__mark {
+    width: 34px;
+    height: 24px;
+    flex-basis: 34px;
   }
 
   .front-nav__short-name {

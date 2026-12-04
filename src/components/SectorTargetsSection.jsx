@@ -9,7 +9,7 @@ const sectors = [
   { title: 'Home services', detail: 'HVAC and related home services.' },
   { title: 'Commercial cleaning', detail: 'Commercial and facility cleaning contracts.' },
   { title: 'Luxury goods', detail: 'Fine watches, jewelry, and gold.' },
-  { title: 'Real assets', detail: 'Commercial, residential, and industrial real estate.' },
+  { title: 'Real estate', detail: 'Commercial, residential, and industrial property.' },
 ];
 
 export default function SectorTargetsSection() {

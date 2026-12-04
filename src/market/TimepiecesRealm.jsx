@@ -224,7 +224,7 @@ export default function TimepiecesRealm() {
                             <span>Serial number</span>
                             <span>Provenance notes</span>
                           </div>
-                          <button type="button" onClick={(event) => { event.stopPropagation(); setEmailPrompt({ type: 'guest_cart', item }); }}>Join to unlock</button>
+                          <button type="button" onClick={(event) => { event.stopPropagation(); setEmailPrompt({ type: 'guest_cart', item }); }}>Join to view details</button>
                         </div>
                       ) : null}
                     </div>

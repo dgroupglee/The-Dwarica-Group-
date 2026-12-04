@@ -1,19 +1,65 @@
-import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import CapitalDesk from './CapitalDesk';
 import DGMark from './DGMark';
+import ImageSequenceScene from './ImageSequenceScene';
 import ScrollChapters from './ScrollChapters';
+import Term from './Term';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
+import useMappedScrollValue from '../motion/useMappedScrollValue';
 import '../v3-home.css';
 
+const V3_MOTTO = 'Own it. Grow it. Pass it on.';
+
 const strategies = [
-  ['Commercial Real Estate', 'Commercial buildings, retail malls, commercial lots, and industrial real assets.'],
-  ['Residential Real Estate', 'Single-family houses, duplexes, and residential properties.'],
-  ['Private Equity and Acquisitions', 'We buy small and mid-sized companies, put strong operators in charge, and help them grow.'],
-  ['Watches and Fine Jewelry', 'Timepieces and fine jewelry sourced through a trade network, with NY State licensing and private sourcing.'],
-  ['Capital Markets', 'Secondary interests and LP portfolio mechanics, with clear checks on price, cash flow, ownership, and transfer terms.'],
-  ['Luxury Automotive', 'Luxury and exotic vehicles sourced and brokered with discretion.'],
+  {
+    title: 'Commercial Real Estate',
+    detail: 'Commercial buildings. Retail centers and malls. Commercial lots and land. Industrial properties.',
+    whyBackUs: 'real-estate',
+  },
+  {
+    title: 'Residential Real Estate',
+    detail: 'Homes, duplexes, small buildings, and land.',
+    whyBackUs: 'real-estate',
+  },
+  {
+    title: 'Private Equity and Acquisitions',
+    detail: 'We buy profitable small and mid-sized companies. We hire strong leaders and help them grow.',
+    whyBackUs: 'private-equity',
+  },
+  {
+    title: 'Watches and Fine Jewelry',
+    detail: 'We source watches and fine jewelry through a trade network. New York State licenses and private sourcing.',
+  },
+  {
+    title: 'Capital Markets',
+    detail: <>We review secondary interests, including a transfer of an <Term term="lp">LP</Term> stake before a fund ends. We check price, cash flow, ownership, and terms.</>,
+  },
+  {
+    title: 'Luxury Automotive',
+    detail: 'Luxury cars, sourced with care.',
+  },
+];
+
+const realEstateReasons = [
+  ['A clear focus.', 'We concentrate on commercial and residential property in the markets we know.'],
+  ['Before the market.', 'We look for opportunities before they reach open listings.'],
+];
+
+const privateEquityReasons = [
+  ['More than one bet.', 'We combine similar businesses into larger platforms, which are often worth more together than apart.'],
+  ['Operators in charge.', 'We put strong managers in place and stay close to the work.'],
+  ['A long view.', 'We plan to hold good companies for the long run.'],
+  ['Wide reach.', 'We review opportunities across many industries, so capital goes where the best deals are.'],
+];
+
+const leaders = [
+  ['Cyrus the Great', 'Kept what worked and respected the people who made it work.'],
+  ['Alexander the Great', 'Moved early and led from the front.'],
+  ['Julius Caesar', 'Decided, then committed.'],
+  ['Napoleon Bonaparte', 'Promoted on merit and built systems that outlived him.'],
+  ['Marcus Aurelius', 'Did the work in front of him with discipline.'],
 ];
 
 const growChapters = [
@@ -35,31 +81,140 @@ const principleChapters = [
   { numeral: '07', headline: 'Protect the name.', body: 'Reputation is the longest-lived asset we hold.' },
 ];
 
+const compoundingSteps = [
+  { title: '01 Buy.', body: 'We acquire strong businesses in the same industry.' },
+  { title: '02 Combine.', body: <>We bring them under one team and one set of systems. That larger company is the <Term term="platform">platform</Term>.</> },
+  { title: '03 Grow.', body: 'A larger company can win bigger customers and run more efficiently.' },
+  { title: '04 Hold.', body: <>We keep building, and we decide with our partners what's next. The <Term term="exit">exit</Term> is that choice.</> },
+];
+
+function ColumnSymbolDefinitions() {
+  return (
+    <svg className="v3-symbol-definitions" aria-hidden="true" focusable="false">
+      <symbol id="column" viewBox="0 0 80 400">
+        <rect x="2" y="14" width="76" height="10" fill="currentColor" />
+        <rect x="6" y="24" width="68" height="16" fill="currentColor" />
+        <rect x="14" y="40" width="52" height="300" fill="currentColor" />
+        <rect x="46" y="40" width="20" height="300" fill="var(--navy-950)" />
+        <rect x="6" y="340" width="68" height="14" fill="currentColor" />
+        <rect x="2" y="354" width="76" height="10" fill="currentColor" />
+      </symbol>
+      <symbol id="standard" viewBox="0 0 40 140">
+        <rect x="18" y="0" width="4" height="140" fill="var(--steel-500)" />
+        <rect x="22" y="8" width="16" height="22" fill="var(--steel-500)" />
+      </symbol>
+    </svg>
+  );
+}
+
+function StandardIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 40 140" aria-hidden="true" focusable="false"><use href="#standard" /></svg>;
+}
+
+function ColumnLayer({ count, className = '' }) {
+  return (
+    <div className={`opening-column-layer ${className}`} aria-hidden="true">
+      {Array.from({ length: count }, (_, index) => (
+        <svg className="opening-column" key={index} viewBox="0 0 80 400" focusable="false">
+          <use href="#column" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 function OpeningSequence() {
   const wrapperRef = useRef(null);
+  const markRef = useRef(null);
   const reduced = useReducedMotion();
   const lowPower = typeof navigator !== 'undefined' && navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 4;
+  const mobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const [handoffTarget, setHandoffTarget] = useState({ x: 0, y: 0, scale: 1 });
   const { scrollYProgress: p } = useScroll({ target: wrapperRef, offset: ['start start', 'end end'] });
-  const markScale = useTransform(p, [0.12, 0.40], [1, 1.25]);
-  const markOpacity = useTransform(p, [0.12, 0.40], [1, 0.08]);
-  const nameY = useTransform(p, [0.12, 0.40], ['0vh', '-4vh']);
-  const nameOpacity = useTransform(p, [0.12, 0.38], [1, 0]);
-  const descriptorY = useTransform(p, [0.12, 0.40], ['0vh', '4vh']);
-  const descriptorOpacity = useTransform(p, [0.12, 0.38], [1, 0]);
-  const farOpacity = useTransform(p, [0.12, 0.28], [0, 0.35]);
-  const farScale = useTransform(p, [0.12, 0.40], [0.95, 1.05]);
-  const leftX = useTransform(p, [0.62, 0.90], ['-6vw', '0vw']);
-  const rightX = useTransform(p, [0.62, 0.90], ['6vw', '0vw']);
-  const bottomY = useTransform(p, [0.62, 0.90], ['6vh', '0vh']);
-  const headlineOpacity = useTransform(p, [0.62, 0.68, 0.90], [0, 1, 1]);
-  const passageOpacity = useTransform(p, [0.28, 0.38, 0.62, 0.72], [0, 0.7, 0.7, 0]);
+  const markScale = useMappedScrollValue(p, [0.1, 0.4], [1, handoffTarget.scale]);
+  const markX = useMappedScrollValue(p, [0.1, 0.4], [0, handoffTarget.x]);
+  const markY = useMappedScrollValue(p, [0.1, 0.4], [0, handoffTarget.y]);
+  const markOpacity = useMappedScrollValue(p, [0.36, 0.4], [1, 0]);
+  const headerOpacity = useMappedScrollValue(p, [0.36, 0.4], [0, 1]);
+  const lockupTextOpacity = useMappedScrollValue(p, [0.12, 0.3], [1, 0]);
+  const backX = useMappedScrollValue(p, [0.25, 0.7], ['10vw', '-10vw']);
+  const backOpacity = useMappedScrollValue(p, [0.25, 0.34], [0, 0.35]);
+  const midX = useMappedScrollValue(p, [0.25, 0.7], ['22vw', '-22vw']);
+  const midOpacity = useMappedScrollValue(p, [0.25, 0.34], [0, 0.6]);
+  const frontX = useMappedScrollValue(p, [0.25, 0.7], ['40vw', '-40vw']);
+  const frontOpacity = useMappedScrollValue(p, [0.25, 0.34], [0, 1]);
+  const leftX = useMappedScrollValue(p, [0.55, 0.75], ['-6vw', '0vw']);
+  const rightX = useMappedScrollValue(p, [0.55, 0.75], ['6vw', '0vw']);
+  const bottomY = useMappedScrollValue(p, [0.55, 0.75], ['6vh', '0vh']);
+  const headlineOpacity = useMappedScrollValue(p, [0.55, 0.72, 1], [0, 1, 1]);
+  const mottoOpacity = useMappedScrollValue(p, [0.75, 0.9, 1], [0, 1, 1]);
 
-  if (reduced || (lowPower && typeof window !== 'undefined' && window.innerWidth >= 768)) {
+  useLayoutEffect(() => {
+    if (reduced || lowPower) return undefined;
+    const stageMark = markRef.current;
+    const headerMark = document.querySelector('[data-opening-header-mark]');
+    if (!stageMark || !headerMark) {
+      console.error('Opening mark handoff requires both the stage mark and header mark.');
+      return undefined;
+    }
+    if (typeof ResizeObserver === 'undefined') {
+      console.error('Opening mark handoff requires ResizeObserver.');
+      return undefined;
+    }
+
+    const updateTarget = () => {
+      const rect = headerMark.getBoundingClientRect();
+      const stage = stageMark.closest('.opening-stage');
+      const stageRect = stage?.getBoundingClientRect();
+      if (!stageRect) {
+        console.error('Opening mark handoff could not measure the sticky stage.');
+        return;
+      }
+      const sourceCenterX = window.innerWidth / 2;
+      const sourceCenterY = stageRect.top + stageRect.height / 2 - 42;
+      setHandoffTarget({
+        x: rect.left + rect.width / 2 - sourceCenterX,
+        y: rect.top + rect.height / 2 - sourceCenterY,
+        scale: rect.width / stageMark.offsetWidth,
+      });
+    };
+
+    const observer = new ResizeObserver(updateTarget);
+    observer.observe(headerMark);
+    const nav = headerMark.closest('.front-nav');
+    if (nav) observer.observe(nav);
+    window.addEventListener('resize', updateTarget, { passive: true });
+    updateTarget();
+    const unsubscribe = headerOpacity.on('change', (opacity) => {
+      headerMark.style.opacity = String(opacity);
+    });
+    headerMark.style.opacity = String(headerOpacity.get());
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateTarget);
+      unsubscribe();
+      headerMark.style.opacity = '';
+    };
+  }, [headerOpacity, lowPower, reduced]);
+
+  if (reduced || lowPower) {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
-          <div className="opening-lockup"><DGMark className="opening-mark" color="#5588c2" /><h1>The Dwarica Group</h1><p>PRIVATE EQUITY HOLDING COMPANY</p></div>
-          <h2 className="opening-static-headline">Six strategies. One compounding system.</h2>
+          <div className="opening-lockup">
+            <span className="opening-mark-wrap" aria-hidden="true"><DGMark className="opening-mark" color="#FFFFFF" /></span>
+            <div className="opening-lockup-copy"><h1>The Dwarica Group.</h1><p>PRIVATE EQUITY HOLDING COMPANY</p></div>
+          </div>
+          <div className="opening-colonnade opening-colonnade--static" aria-hidden="true">
+            <div className="opening-colonnade-layer opening-colonnade-layer--back"><ColumnLayer count={6} /></div>
+            <div className="opening-colonnade-layer opening-colonnade-layer--mid"><ColumnLayer count={4} /></div>
+            <div className="opening-colonnade-layer opening-colonnade-layer--front"><ColumnLayer count={2} /></div>
+          </div>
+          <div className="opening-static-claim">
+            <h2 className="opening-static-headline">Six strategies. One compounding system.</h2>
+            <p className="opening-motto">{V3_MOTTO}</p>
+          </div>
         </div>
       </section>
     );
@@ -68,63 +223,172 @@ function OpeningSequence() {
   return (
     <section ref={wrapperRef} className="opening" aria-label="The Dwarica Group">
       <div className="opening-stage">
-        <svg className="opening-far" viewBox="0 0 1440 900" aria-hidden="true">
-          <motion.g style={{ opacity: farOpacity, scale: farScale }} transform="translate(720 450)">
-            {[0,30,60,90,120,150].map((angle) => <line key={angle} x1="0" y1="0" x2="620" y2="0" transform={`rotate(${angle})`} />)}
-          </motion.g>
-        </svg>
-        <motion.div className="opening-lockup" style={{ scale: markScale, opacity: markOpacity }}>
-          <DGMark className="opening-mark" color="#5588c2" />
-          <motion.h1 style={{ y: nameY, opacity: nameOpacity }}>The Dwarica Group</motion.h1>
-          <motion.p style={{ y: descriptorY, opacity: descriptorOpacity }}>PRIVATE EQUITY HOLDING COMPANY</motion.p>
-        </motion.div>
-        <div className="opening-words" aria-hidden="true">
-          {['Private equity','Real estate','Capital markets','Watches','Automotive','Jewelry'].map((word, index) => {
-            const start = 0.30 + index * 0.055;
-            const opacity = useTransform(p, [start, start + 0.08, Math.min(0.70, start + 0.28)], [0, 1, 0]);
-            const scale = useTransform(p, [start, Math.min(0.70, start + 0.28)], [0.85, 1.10]);
-            return <motion.span key={word} style={{ opacity, scale }}>{word}</motion.span>;
-          })}
+        <div className="opening-colonnade" aria-hidden="true">
+          <motion.div className="opening-colonnade-layer opening-colonnade-layer--back" style={{ x: backX, opacity: backOpacity }} data-opening-animated="columns-back">
+            <ColumnLayer count={6} />
+          </motion.div>
+          <motion.div className="opening-colonnade-layer opening-colonnade-layer--mid" style={{ x: midX, opacity: midOpacity }} data-opening-animated="columns-mid">
+            <ColumnLayer count={4} />
+          </motion.div>
+          <motion.div className="opening-colonnade-layer opening-colonnade-layer--front" style={{ x: frontX, opacity: frontOpacity }} data-opening-animated="columns-front">
+            <ColumnLayer count={2} />
+          </motion.div>
         </div>
-        {[['18%','14%','24vw'],['42%','28%','34vw'],['68%','58%','29vw'],['78%','72%','20vw']].map(([top,left,width], index) => (
-          <motion.i key={left} className="opening-streak" style={{ top, left, width, opacity: useTransform(p, [0.30 + index * 0.05,0.38 + index * 0.05,0.70],[0,0.8,0]) }} />
-        ))}
-        <motion.h2 className="opening-headline" style={{ opacity: headlineOpacity }} aria-label="Six strategies. One compounding system.">
-          <motion.span style={{ x: leftX }}>Six strategies.</motion.span>
-          <motion.span style={{ x: rightX }}>One compounding</motion.span>
-          <motion.span style={{ y: bottomY }}>system.</motion.span>
+        <div className="opening-lockup">
+          <motion.div
+            ref={markRef}
+            className="opening-mark-mover"
+            style={{ x: markX, y: markY, scale: markScale, opacity: markOpacity }}
+            data-opening-animated="mark"
+          >
+            <DGMark className="opening-mark" color="#FFFFFF" aria-hidden="true" />
+          </motion.div>
+          <motion.div className="opening-lockup-copy" style={{ opacity: lockupTextOpacity }} data-opening-animated="lockup-copy">
+            <h1>The Dwarica Group.</h1>
+            <p>PRIVATE EQUITY HOLDING COMPANY</p>
+          </motion.div>
+        </div>
+        <motion.h2 className="opening-headline" aria-label="Six strategies. One compounding system.">
+          <motion.span style={{ x: leftX, opacity: headlineOpacity }} data-opening-animated="headline-left">Six strategies.</motion.span>
+          <motion.span style={{ x: rightX, opacity: headlineOpacity }} data-opening-animated="headline-middle">One compounding</motion.span>
+          <motion.span style={{ y: bottomY, opacity: headlineOpacity }} data-opening-animated="headline-bottom">system.</motion.span>
         </motion.h2>
-        <motion.div className="opening-passage-mark" style={{ opacity: 0.7 }} aria-hidden="true">DG / 01</motion.div>
+        <motion.p className="opening-motto" style={{ opacity: mottoOpacity }} data-opening-animated="motto">{V3_MOTTO}</motion.p>
       </div>
     </section>
   );
+}
+
+function PageSectionMotion() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.hardwareConcurrency <= 4) return undefined;
+    const root = document.querySelector('.v3-public-home');
+    if (!root || !('IntersectionObserver' in window)) return undefined;
+    const targets = [
+      ...root.querySelectorAll('.v3-section h2, .v3-section h3, .v3-section .v3-kicker'),
+    ].filter((element) => !element.closest('.scroll-chapters'));
+    const rules = [...root.querySelectorAll('.v3-section article, .v3-section .strategy-row, .v3-section .escrow-steps li, .v3-section .compounding li')]
+      .filter((element) => !element.closest('.scroll-chapters'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('v3-motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    targets.forEach((element, index) => {
+      element.classList.add(element.matches('.v3-kicker') ? 'v3-motion-label' : 'v3-motion-heading');
+      element.style.setProperty('--motion-x', `${index % 2 === 0 ? -32 : 32}px`);
+      element.style.setProperty('--motion-delay', `${index % 3 * 60}ms`);
+      observer.observe(element);
+    });
+    rules.forEach((element, index) => {
+      element.classList.add('v3-motion-rule');
+      element.setAttribute('data-rule', 'true');
+      element.style.setProperty('--motion-delay', `${index % 3 * 60}ms`);
+      observer.observe(element);
+    });
+
+    root.classList.add('v3-motion-ready');
+    return () => {
+      observer.disconnect();
+      root.classList.remove('v3-motion-ready');
+    };
+  }, []);
+
+  return null;
 }
 
 function AboutSection() {
+  const pillars = [
+    ['Strength', 'We build businesses that can carry weight.'],
+    ['Honor', 'We keep our word and deal straight.'],
+    ['Family', "We're a family firm, and we treat partners like family."],
+    ['Legacy', "We're building something meant to outlive us."],
+  ];
+
   return (
     <section className="v3-section about" id="about" aria-labelledby="about-title">
-      <div className="v3-wrap about-grid">
-        <header><span className="v3-kicker">About</span><div className="about-watermark" aria-hidden="true">DG</div></header>
-        <div>
-          <h2 id="about-title" className="pull-quote">The Dwarica Group is a family-owned holding company that buys good businesses and real assets, and grows them.</h2>
-          <div className="about-copy"><p>We acquire profitable small and mid-sized companies, put strong operators in charge, and build them into something much bigger. We also own and develop real estate, and we trade in watches, fine jewelry, and luxury vehicles through a network we have built over years.</p><p>Everything we do is built to last. We buy carefully, we stay close to every business we own, and we reinvest what works. We would rather own a few things for a long time than chase a lot of things for a short one.</p></div>
+      <div className="v3-wrap">
+        <div className="about-grid">
+          <header><span className="v3-kicker">About</span></header>
+          <div>
+            <h2 id="about-title" className="pull-quote">The Dwarica Group is a family firm that buys good businesses and real estate, and builds them into something that lasts.</h2>
+            <div className="about-copy">
+              <p>We're two brothers from New York. We acquire profitable companies, put strong people in charge, and grow them. We also invest in real estate, and we trade watches, fine jewelry, and luxury vehicles through a network we've built.</p>
+              <p>We study the leaders who built things that lasted, and we hold ourselves to their standard. Our goal is a firm that our families and our partners can stand on for generations.</p>
+            </div>
+          </div>
+        </div>
+        <div className="about-pillars" aria-label="Strength, honor, family, and legacy">
+          {pillars.map(([title, detail]) => (
+            <article key={title}>
+              <svg className="about-pillar-column" viewBox="0 0 80 400" aria-hidden="true" focusable="false"><use href="#column" /></svg>
+              <span>{title}</span>
+              <p>{detail}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function VisionSection() {
+function StandardSection() {
+  const [activeLeader, setActiveLeader] = useState(leaders[0][0]);
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      const nearest = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((left, right) => (
+          Math.abs(left.boundingClientRect.top + left.boundingClientRect.height / 2 - window.innerHeight / 2)
+          - Math.abs(right.boundingClientRect.top + right.boundingClientRect.height / 2 - window.innerHeight / 2)
+        ))[0];
+      if (nearest) setActiveLeader(nearest.target.getAttribute('data-leader'));
+    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+    const rows = [...list.querySelectorAll('[data-leader]')];
+    rows.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="v3-section vision" id="vision" aria-labelledby="vision-title">
-      <div className="v3-watermark" aria-hidden="true">DG</div>
-      <div className="v3-wrap">
-        <h2 id="vision-title" className="pull-quote">Two brothers from New York, building something that outlasts both of us.</h2>
-        <div className="vision-copy">
-          <p>We came up without a head start. No family fortune, no shortcuts, just a decision to own real things, run them well, and keep growing them. That decision still sets the standard for everything we buy.</p>
-          <p>The Dwarica Group exists to take good businesses and make them far bigger than they were. Every deal is a step toward a firm our families and our name can stand on for generations. Growth is the work, and legacy is the reason we do it.</p>
+    <section className="v3-section leaders" id="standard" aria-labelledby="standard-title">
+      <div className="v3-wrap leaders-grid">
+        <div className="leaders-copy">
+          <header>
+            <span className="v3-kicker">The standard we study</span>
+            <h2 id="standard-title">We study the leaders who built things that lasted.</h2>
+          </header>
+          <ul className="leader-list" ref={listRef}>
+            {leaders.map(([name, lesson]) => (
+              <li key={name} data-leader={name}>
+                <button
+                  type="button"
+                  aria-pressed={activeLeader === name}
+                  onMouseEnter={() => setActiveLeader(name)}
+                  onFocus={() => setActiveLeader(name)}
+                  onClick={() => setActiveLeader(name)}
+                >
+                  <span className="leader-thumbnail" aria-hidden="true"><span>{name}</span></span>
+                  <span className="leader-copy">
+                    <strong>{name}</strong>
+                    <span>{lesson}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="leader-standard-close">Their eras were different. The standard is the same: organize well, treat people right, and plan for the day you're gone.</p>
         </div>
-        <p className="vision-signature">William Dwarica and Dion Dwarica, Co-Principals.</p>
+        <div className="leader-portrait" aria-hidden="true">
+          <span key={activeLeader} className="leader-portrait-name">{activeLeader}</span>
+        </div>
       </div>
     </section>
   );
@@ -137,14 +401,42 @@ function StrategiesSection() {
       <div className="v3-wrap strategies-grid">
         <header className="strategies-heading"><h2 id="strategies-title">Six ways to build.</h2><p>One operating standard across distinct lanes.</p></header>
         <div className="strategy-list">
-          {strategies.map(([title, detail], index) => {
+          {strategies.map((strategy, index) => {
+            const { title, detail, whyBackUs } = strategy;
             const expanded = open === index;
             return (
               <div className={expanded ? 'strategy-row is-open' : 'strategy-row'} key={title}>
                 <button type="button" aria-expanded={expanded} aria-controls={`strategy-detail-${index}`} onClick={() => setOpen(expanded ? -1 : index)}>
                   <span className="strategy-number">0{index + 1}</span><span className="strategy-title">{title}</span><span className="strategy-arrow" aria-hidden="true">→</span>
                 </button>
-                <div id={`strategy-detail-${index}`} className="strategy-detail" role="region"><div><p>{detail}</p></div></div>
+                <div id={`strategy-detail-${index}`} className="strategy-detail" role="region" aria-label={`${title} details`} aria-hidden={!expanded} inert={expanded ? undefined : ''}>
+                  <div>
+                    <p>{detail}</p>
+                    {whyBackUs ? (
+                      <div className="strategy-reasons">
+                        <h3>Why back us</h3>
+                        <ul>
+                          {(whyBackUs === 'real-estate' ? realEstateReasons : privateEquityReasons).map(([label, body]) => (
+                            <li key={label}><strong>{label}</strong> {body}</li>
+                          ))}
+                          {whyBackUs === 'real-estate' ? (
+                            <li>
+                              <strong>Clear roles.</strong>
+                              <p>As the <Term term="gp">GP</Term>, we find the deal and run it.</p>
+                              <p>As an <Term term="lp">LP</Term>, you back it. We keep you informed at every step.</p>
+                            </li>
+                          ) : null}
+                        </ul>
+                        {whyBackUs === 'private-equity' ? (
+                          <div className="advisory-development">
+                            <span>In development</span>
+                            <p><strong>Advisory.</strong> We're developing two services for owners. One is consulting to help a business grow. The other is M&amp;A advisory to help owners decide what comes next.</p>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -154,33 +446,151 @@ function StrategiesSection() {
   );
 }
 
+function CodeFormationScene({ progress, staticScene }) {
+  const [stepIndex, setStepIndex] = useState(0);
+  const headingOpacity = useMappedScrollValue(progress, [0, 0.08], [0.95, 1]);
+  const firstX = useMappedScrollValue(progress, [0, 0.2, 0.55, 0.8], ['-50vw', '0vw', '0vw', '-6vw']);
+  const firstOpacity = useMappedScrollValue(progress, [0, 0.08], [0, 1]);
+  const backX = useMappedScrollValue(progress, [0.2, 0.55, 0.8], ['-52vw', '0vw', '6vw']);
+  const backOpacity = useMappedScrollValue(progress, [0.2, 0.32], [0, 1]);
+  const frontX = useMappedScrollValue(progress, [0.2, 0.55, 0.8], ['-70vw', '0vw', '-8vw']);
+  const frontOpacity = useMappedScrollValue(progress, [0.2, 0.34], [0, 1]);
+  const bannerY = useMappedScrollValue(progress, [0.55, 0.8], ['6vh', '0vh']);
+  const bannerOpacity = useMappedScrollValue(progress, [0.55, 0.72], [0, 1]);
+  const stepsOpacity = useMappedScrollValue(progress, [0.16, 0.26], [0, 1]);
+  const captionOpacity = useMappedScrollValue(progress, [0.8, 0.9], [0, 1]);
+
+  useMotionValueEvent(progress, 'change', (value) => {
+    if (staticScene) return;
+    const next = value < 0.55 ? 0 : value < 0.8 ? 1 : value < 0.9 ? 2 : 3;
+    setStepIndex((current) => current === next ? current : next);
+  });
+
+  if (staticScene) {
+    return (
+      <div className="v3-wrap compounding-static-content">
+        <span className="v3-kicker">How capital compounds</span>
+        <h2 id="compounding-title">How capital compounds.</h2>
+        <p className="compounding-subline">The <Term term="roll-up">roll-up</Term>.</p>
+        <div className="compounding-static-formation" aria-hidden="true">
+          {[0, 1, 2, 3].map((index) => <StandardIcon className="compounding-standard" key={index} />)}
+          <StandardIcon className="compounding-banner" />
+        </div>
+        <ol className="compounding-static-steps">
+          {compoundingSteps.map((step) => <li key={step.title}><strong>{step.title}</strong><p>{step.body}</p></li>)}
+        </ol>
+        <p className="compounding-caption">Illustrative concept only. Not a projection.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="compounding-stage">
+      <header className="compounding-heading">
+        <span className="v3-kicker">How capital compounds</span>
+        <motion.div style={{ opacity: headingOpacity }}>
+          <h2 id="compounding-title">How capital compounds.</h2>
+          <p className="compounding-subline">The <Term term="roll-up">roll-up</Term>.</p>
+        </motion.div>
+      </header>
+      <motion.div className="compounding-standard-layer compounding-standard-layer--mid" style={{ x: firstX, opacity: firstOpacity }} aria-hidden="true">
+        <StandardIcon className="compounding-standard compounding-standard--mid" />
+      </motion.div>
+      <motion.div className="compounding-standard-layer compounding-standard-layer--back" style={{ x: backX, opacity: backOpacity }} aria-hidden="true">
+        <StandardIcon className="compounding-standard compounding-standard--back-a" />
+        <StandardIcon className="compounding-standard compounding-standard--back-b" />
+      </motion.div>
+      <motion.div className="compounding-standard-layer compounding-standard-layer--front" style={{ x: frontX, opacity: frontOpacity }} aria-hidden="true">
+        <StandardIcon className="compounding-standard compounding-standard--front" />
+      </motion.div>
+      <motion.div className="compounding-banner-layer" style={{ y: bannerY, opacity: bannerOpacity }} aria-hidden="true">
+        <StandardIcon className="compounding-banner" />
+      </motion.div>
+      <motion.div className="compounding-active-step" style={{ opacity: stepsOpacity }} aria-live="polite">
+        <strong>{compoundingSteps[stepIndex].title}</strong>
+        <p>{compoundingSteps[stepIndex].body}</p>
+      </motion.div>
+      <motion.p className="compounding-caption" style={{ opacity: captionOpacity }}>Illustrative concept only. Not a projection.</motion.p>
+    </div>
+  );
+}
+
 function CompoundingSection() {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const pathLength = useTransform(scrollYProgress, [0.15, 0.7], [0, 1]);
+  const reduced = useReducedMotion();
+  const lowPower = typeof navigator !== 'undefined' && navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 4;
+  const [mobile, setMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
+  const [sequence, setSequence] = useState(null);
+  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const handleSequenceFailure = useCallback(() => setSequence(null), []);
+
+  useEffect(() => {
+    const updateViewport = () => setMobile(window.innerWidth < 768);
+    window.addEventListener('resize', updateViewport, { passive: true });
+    return () => window.removeEventListener('resize', updateViewport);
+  }, []);
+
+  const sequenceSet = lowPower || mobile ? 'mobile' : 'desktop';
+  useEffect(() => {
+    const controller = new AbortController();
+    setSequence(null);
+    const url = `/sequences/legion/${sequenceSet}/manifest.json`;
+    fetch(url, { signal: controller.signal })
+      .then((response) => {
+        if (response.status === 404) return null;
+        if (!response.ok) throw new Error(`Could not load sequence manifest ${url}: HTTP ${response.status}`);
+        if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) return null;
+        return response.json();
+      })
+      .then((manifest) => {
+        if (!manifest || controller.signal.aborted) return;
+        const maxFrames = sequenceSet === 'mobile' ? 60 : 120;
+        const expectedWidth = sequenceSet === 'mobile' ? 720 : 1280;
+        if (!Number.isInteger(manifest.frameCount) || manifest.frameCount < 1 || manifest.frameCount > maxFrames
+          || manifest.width !== expectedWidth || !Number.isInteger(manifest.height) || manifest.height < 1) {
+          throw new Error(`Invalid ${sequenceSet} sequence manifest: ${JSON.stringify(manifest)}`);
+        }
+        setSequence(manifest);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') console.error('Image sequence unavailable; keeping the code formation scene.', error);
+      });
+    return () => controller.abort();
+  }, [sequenceSet]);
+
+  const staticFallback = (reduced || lowPower) && !sequence;
+  const staticLayout = reduced || staticFallback;
   return (
-    <section ref={ref} className="v3-section compounding" id="compounding-engine" aria-labelledby="compounding-title">
-      <div className="v3-wrap"><span className="v3-kicker">How capital compounds</span><h2 id="compounding-title">How capital compounds.</h2>
-        <svg viewBox="0 0 1000 260" role="img" aria-label="Capital, operators, cash flow, reinvest"><motion.path style={{ pathLength }} d="M40 210 C180 210 240 180 330 150 C440 112 500 128 590 96 C720 48 790 74 960 32" pathLength="1" /></svg>
-        <ol><li>Capital</li><li>Operators</li><li>Cash flow</li><li>Reinvest</li></ol>
-        <p className="compounding-copy">Capital goes in. Operators take over. Cash flow is reinvested. The cycle repeats.</p><small>Illustrative concept only. Not a projection.</small>
-      </div>
+    <section
+      ref={ref}
+      className={staticLayout ? 'compounding compounding--static' : 'compounding-scene'}
+      id="compounding-engine"
+      aria-labelledby="compounding-title"
+    >
+      {sequence ? (
+        <ImageSequenceScene manifest={sequence} sequenceSet={sequenceSet} progress={progress} reduced={reduced} onFailure={handleSequenceFailure} />
+      ) : (
+        <CodeFormationScene progress={progress} staticScene={reduced || lowPower} />
+      )}
     </section>
   );
 }
 
 function DiligenceSection() {
   const items = [
-    ['01', 'We start with the profit, then dig deeper.', 'Yearly profit is where we begin. Then we check how much real cash the business brings in after bills, taxes, and equipment. Cash tells us what a business is actually worth.'],
-    ['02', 'What is happening in each industry.', 'Before we trust any business, we look at whether its industry is growing, shrinking, or changing, and what that means for the next few years.'],
-    ['03', 'Who owns what.', 'Before a deal closes, we get a clear list of who owns every share and what each owner is entitled to. No surprises after we sign.'],
-    ['04', 'How investors come in and out.', 'Investors who back a deal put money in and leave the running to us. If an investor later wants to sell their stake to someone else, that is called a secondary sale. We explain how that works, step by step, before anyone commits.'],
-    ['05', 'From the first call to the final handover.', 'One clear path: we talk, we check the books, we agree on terms, the lawyers put it on paper, and ownership moves to us. You know what comes next at every step.'],
+    ['01', 'Profit and cash.', 'We check reported profit against cash left after bills, taxes, and equipment.'],
+    ['02', 'Industry and competition.', 'We look at the market, competitors, suppliers, customers, and what may change.'],
+    ['03', 'How the business runs.', 'We check customers, the team, stock, supplier terms, and how money moves.'],
+    ['04', 'Ownership and obligations.', 'We check the owners and read the contracts. We check land for damage, waste, or cleanup costs.'],
+    ['05', 'People and handover.', 'We plan the handover with lawyers and accountants. We work with people who run the business.'],
   ];
   return (
     <section className="v3-section diligence" id="diligence" aria-labelledby="diligence-title">
-      <div className="v3-wrap"><header><span className="v3-kicker">How we pick what to buy</span><h2 id="diligence-title">We check everything before we buy.</h2></header>
-        <div className="diligence-grid">{items.map(([numeral,headline,body]) => <article key={numeral}><span>{numeral}</span><h3>{headline}</h3><p>{body}</p></article>)}</div>
+      <div className="v3-wrap"><header><span className="v3-kicker">How we pick what to buy</span><h2 id="diligence-title">We check a business before we buy.</h2></header>
+        <p className="diligence-intro"><Term term="diligence">Diligence</Term> is a full check of a business before we buy it.</p>
+        <ol className="diligence-list">{items.map(([numeral, headline, body]) => (
+          <li key={numeral}><span>{numeral}</span><h3>{headline}</h3><p>{body}</p></li>
+        ))}</ol>
       </div>
     </section>
   );
@@ -209,7 +619,7 @@ function PrinciplesSection() {
   return (
     <section className="v3-section principles" id="principles" aria-labelledby="principles-title">
       <div className="v3-wrap"><header><span className="v3-kicker">Principles in practice</span><h2 id="principles-title">The standard, stated plainly.</h2></header>
-        <ScrollChapters chapters={principleChapters} counterPrefix="01" sectionClassName="principles-chapters" />
+        <ScrollChapters chapters={principleChapters} sectionClassName="principles-chapters" />
       </div>
     </section>
   );
@@ -222,9 +632,9 @@ function MarketplaceSection() {
     <section className="v3-section marketplace-preview" id="marketplace" aria-labelledby="marketplace-title">
       <div className="v3-wrap marketplace-grid">
         <header><span className="v3-kicker">Marketplace</span><h2 id="marketplace-title">Objects with value beyond the moment.</h2></header>
-        <div className="marketplace-visual" aria-live="polite"><span>{active}</span></div>
+        <div className="marketplace-visual" aria-hidden="true"><span>{active}</span></div>
         <div className="marketplace-categories">
-          {categories.map(([number,title]) => <button key={title} type="button" onMouseEnter={() => setActive(number)} onFocus={() => setActive(number)}><span>{number}</span>{title}<b aria-hidden="true">→</b></button>)}
+          {categories.map(([number,title]) => <button key={title} type="button" aria-pressed={active === number} onMouseEnter={() => setActive(number)} onFocus={() => setActive(number)}><span>{number}</span>{title}<b aria-hidden="true">→</b></button>)}
           <Link className="v3-button" to="/market">Explore the marketplace</Link>
         </div>
       </div>
@@ -235,7 +645,15 @@ function MarketplaceSection() {
 function InvestorsSection() {
   return (
     <section className="v3-section investors" id="investors" aria-labelledby="investors-title">
-      <div className="v3-wrap investors-grid"><h2 id="investors-title">For accredited investors.</h2><div><p>{'{{COUNSEL_LEGEND}}'}</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></div>
+      <div className="v3-wrap investors-grid">
+        <h2 id="investors-title">How we work with investors.</h2>
+        <div className="investor-explainer">
+          <p>We're the general partner, or <Term term="gp">GP</Term>. We find the deal, run the company, and make the decisions.</p>
+          <p>Our limited partners, or <Term term="lp">LP</Term>s, back the deal with capital and share in the outcome. LPs don't run anything. We keep them informed, and we put our standards in writing.</p>
+          <p className="investor-legend">{'{{COUNSEL_LEGEND}}'}</p>
+          <Link className="v3-button" to="/auth/register">Request investor access</Link>
+        </div>
+      </div>
     </section>
   );
 }
@@ -243,37 +661,77 @@ function InvestorsSection() {
 function TeamSection() {
   return (
     <section className="v3-section team" id="team" aria-labelledby="team-title">
-      <div className="v3-wrap"><h2 id="team-title">Principals.</h2><div className="team-grid">
-        {['William Dwarica','Dion Dwarica'].map((name) => <article key={name}><div className="portrait-slot" aria-label={`${name} portrait pending`} /><h3>{name}</h3><p>Co-Principal</p><small>Bio pending</small></article>)}
-      </div></div>
+      <div className="v3-wrap">
+        <span className="v3-kicker">Our leadership</span>
+        <h2 id="team-title">Principals.</h2>
+        <ul className="team-list">
+          {['William Dwarica', 'Dion Dwarica'].map((name) => (
+            <li key={name}>
+              <div className="team-portrait" aria-hidden="true"><span>{name}</span></div>
+              <div><h3>{name}</h3><p>Co-Principal</p><small>Biography pending.</small></div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
+  );
+}
+
+function BusinessOwnersSection() {
+  return (
+    <section className="v3-section owners" id="owners" aria-labelledby="owners-title">
+      <div className="v3-wrap owners-grid">
+        <h2 id="owners-title">Thinking about what's next for your business?</h2>
+        <div>
+          <p>You built something real. If you're deciding what comes next, we'd like to hear about it. We look for companies that are well run and well loved, and we plan to hold them for the long haul. Whether you want to step back, bring in a partner, or hand it to the right hands, start with one direct conversation.</p>
+          <a className="v3-button" href="#contact">Start the conversation</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FooterColonnade() {
+  return (
+    <div className="footer-colonnade" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, index) => (
+        <svg className="footer-column" key={index} viewBox="0 0 80 400" focusable="false">
+          <use href="#column" />
+        </svg>
+      ))}
+    </div>
   );
 }
 
 export default function V3HomePage() {
   return (
     <div className="v3-public-home">
+      <ColumnSymbolDefinitions />
+      <PageSectionMotion />
       <OpeningSequence />
-      <AboutSection />
-      <VisionSection />
-      <StrategiesSection />
-      <span id="operate" className="anchor-alias" aria-hidden="true" />
-      <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
-        <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} counterPrefix="01" sectionClassName="grow-chapters" /></div>
-      </section>
-      <CompoundingSection />
-      <DiligenceSection />
-      <PrinciplesSection />
-      <MarketplaceSection />
-      <EscrowSection />
-      <InvestorsSection />
-      <TeamSection />
-      <div id="contact"><CapitalDesk /></div>
-      <footer className="v3-footer"><div className="v3-wrap footer-grid">
-        <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong></div>
-        <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
-        <p>Disclaimer placeholder. Counsel to supply.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>
-      </div></footer>
+      <div className="v3-content-flow">
+        <AboutSection />
+        <StandardSection />
+        <StrategiesSection />
+        <span id="operate" className="anchor-alias" aria-hidden="true" />
+        <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
+          <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} sectionClassName="grow-chapters" /></div>
+        </section>
+        <CompoundingSection />
+        <DiligenceSection />
+        <PrinciplesSection />
+        <MarketplaceSection />
+        <EscrowSection />
+        <InvestorsSection />
+        <TeamSection />
+        <BusinessOwnersSection />
+        <div id="contact"><CapitalDesk /></div>
+        <footer className="v3-footer"><FooterColonnade /><div className="v3-wrap footer-grid">
+          <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong><p className="footer-motto">{V3_MOTTO}</p></div>
+          <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
+          <p>Legal disclaimer pending counsel.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>
+        </div></footer>
+      </div>
     </div>
   );
 }

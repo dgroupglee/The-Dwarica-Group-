@@ -149,7 +149,7 @@ export default function ConsignmentRealm() {
             <label className="consignment-field"><span>Description</span><textarea className="consignment-textarea" name="description" value={form.description} onChange={updateField} required placeholder={`Describe the ${form.category.toLowerCase()} — model, condition, documentation, and relevant history...`} /></label>
             <label className={`consignment-upload ${dragOver ? 'is-drag-over' : ''}`} onDragOver={(event) => { event.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={(event) => { event.preventDefault(); setDragOver(false); handleFiles(event.dataTransfer.files); }}>
               <Input className="sr-only" type="file" accept="image/jpeg,image/png,image/heic" multiple onChange={(event) => handleFiles(event.target.files)} />
-              <p className="text-xs text-white/40">{fileNames.length ? fileNames.join(', ') : 'Drop photos here — or click to upload'}</p><p className="mt-1 text-[10px] text-white/20">JPEG, PNG, HEIC accepted</p>
+              <p className="text-xs text-[var(--ink-200)]">{fileNames.length ? fileNames.join(', ') : 'Drop photos here — or click to upload'}</p><p className="mt-1 text-[10px] text-[var(--ink-200)]">JPEG, PNG, HEIC accepted</p>
             </label>
             {error ? <p role="alert" className="text-xs text-[var(--silver)]">{error}</p> : null}
             <button type="submit" disabled={submitting} className="primary-button w-full">{submitting ? 'Routing securely…' : 'Submit for Review'}</button>

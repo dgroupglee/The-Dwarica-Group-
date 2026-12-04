@@ -76,7 +76,7 @@ export default function CapitalDesk() {
           Talk to us
         </button>
       </div>
-      <p className="jc-contact__privacy" data-front-reveal>Never include sensitive financial or banking details.</p>
+      <p className="jc-contact__privacy" data-front-reveal>Do not share bank or money details here.</p>
 
       {dialogOpen ? (
         <div

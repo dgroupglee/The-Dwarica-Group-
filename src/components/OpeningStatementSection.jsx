@@ -8,7 +8,7 @@ export default function OpeningStatementSection() {
     >
       <span className="jc-kicker" data-front-reveal>01 / What we do</span>
       <h2 id="jc-statement-title" data-front-reveal>
-        We acquire, operate, and scale businesses and real assets.
+        We acquire, operate, and scale businesses and real estate.
       </h2>
     </section>
   );

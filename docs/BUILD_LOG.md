@@ -50,3 +50,60 @@ Before/after measurements:
 
 Reference:
 - No Jesko Jets screenshots were supplied in `docs/reference/jesko/`; section 5 pacing defaults were used.
+
+## 2026-12-02 - Scroll motion correction
+
+- [FAIL] Jesko reference screenshots: `docs/reference/jesko/` does not exist in this checkout. The updated motion specification is being used as the design source; screenshots remain requested from William.
+- [FAIL] Prior push boundary: commit `d456bb61d86e8935cfbbd20ff3e991111f6a4986` is present on `origin/v3` (`git ls-remote` confirmed). The prior push was not authorized by the delegation. No further push, PR, `main` change, or deployment is being made.
+- Status correction: the previous V3.1 report overstated completion. Its PASS claims are not treated as verified by this work; requirements are being rechecked and recorded individually in `docs/V3_1_REPORT.md`.
+- Constraints: continue only on local branch `v3`; do not modify auth, portal, `/admin`, or Supabase code.
+
+## 2026-12-03 - Final evidence pass
+
+- Updated `docs/V3_1_REPORT.md` with itemized PASS/FAIL evidence for delegation sections 4–12; the previous blanket PASS report is replaced.
+- [PASS] Opening sampler: ran at 1440x900 and 390x844 with actual scroll progress checked against requested sample positions. All sampled scales are at most 1.0; the DG mark is 0.08 at p=.50 and strictly non-increasing from .08 through .50. Three 1px non-scaling SVG ellipse strokes are visible in the atom phase.
+- [PASS] Reduced motion and low-power variants: both use a non-sticky stage and retain the lockup, headline, and chapter content.
+- [PASS] Opening screenshots: 14 frames regenerated as `-verified.png` images in `qa-output/opening/` and visually inspected. The sampler uses instant scroll and asserts actual progress to avoid captures during the site's smooth-scroll transition.
+- [PASS] Scroll trace: zero long tasks over 50ms at desktop 1440 and Pixel 5 with 4x CPU throttling; traces remain in `qa-output/traces/`.
+- [PASS] Descriptor fit: 320–430px in 10px steps; no text overflow and at least 20px clear at the narrowest width. Detailed bounds are in `docs/V3_1_REPORT.md`.
+- [PASS] `npm run build`, `npm run copy-guard`, and `npm run ui-guard`; Vite reports existing static/dynamic marketplace import chunk warnings.
+- [WARN] Readability: 378 paragraphs exceed grade 9.
+- [FAIL] `npm run verify`: exits 1 at desktop blank-scroll. 390px passes. At 1440px failures are y=80–560 (0.368%), 6320–6720 (0.464%), 9920–10800 (0.399%), 11840–12320 (0.590%), and 12880–13520 (0.477%).
+- [FAIL] Lighthouse on `http://127.0.0.1:4173/`: Performance 73, LCP 4591ms, CLS 0, TBT 192.5ms. Performance and LCP miss their thresholds; CLS and TBT pass.
+- [FAIL] Axe: 13 configured public routes at 390px and 1440px (26 scans); 14 route/viewport scans fail. Findings include 10 serious contrast findings and four critical `aria-required-children` findings on login/register. Auth pages remain untouched due to the protected-area boundary.
+- [FAIL] Full-page visual inspection, including every section, chapter, market detail/drawer state, and long-title fixture, remains incomplete. iPhone Safari and counsel/provider approvals remain with William.
+- Server check: `http://127.0.0.1:5173/` returned HTTP 200 and remains running; production preview `http://127.0.0.1:4173/` returned HTTP 200.
+- Boundary confirmation: no additional push, PR, deployment, `main` change, or protected auth/portal/Supabase edit was made.
+
+## 2026-12-03 - V3.2 Phase 2 copy and structure
+
+- Status: Phase 2 implementation is in progress; the accessibility gate and full verification have not yet passed.
+- Updated the public home page with the four identity pillars, the five-leader inspiration list, six strategies, real-estate and private-equity "Why back us" copy, investor and business-owner sections, and the in-development advisory block.
+- Added the shared glossary and keyboard-operable `Term` popover. Historical leader portraits remain flat navy name panels; no portraits, GIFs, or emblem were added.
+- Replaced "real assets" in public source, metadata, social preview, and the public investor memo. The copy guard currently checks the source/public tree for this wording.
+- Reworked the readability check to measure rendered paragraph text on public routes, rather than source code and documentation. Short UI fragments under eight words are excluded because the Flesch-Kincaid formula is not meaningful for fragments.
+- Counsel review required before launch: the "Why back us" claims; investor and business-owner copy; consulting/M&A advisory wording and any licensing/entity questions; the family-office concept (not used in public copy); the five-to-ten-times growth ambition; and the Rule 506(c) legend. No fees, returns, timeframes, minimums, or dollar figures were added.
+- Pending William and Dion: confirm real-estate markets; review and approve all draft copy; supply/approve the emblem; provide leader portrait sources and credits if desired; review the motto; and provide input on the counsel flags. The default motto remains "Own it. Grow it. Pass it on."
+- This work remains local to branch `v3`. No push, pull request, deployment, `main` change, or auth, portal, `/admin`, or Supabase edit was made.
+
+## 2026-12-03 - V3.2 latest evidence and release request
+
+- Status correction: V3.2 replaces the atom/rings/streaks opening with the shrink-to-header handoff and passing colonnade. Do not reuse the older V3.1 atom screenshots or scale measurements.
+- Reference check: `docs/reference/jesko/` is missing. No reference screenshots were available; the V3.2 specification was used instead. William still needs to provide them.
+- Emblem decision: no crest, shield, eagle, or mascot has been drawn. The candidates for William and Dion are a standard, a single column, or both as a crest. The DG monogram remains the mark.
+- [PASS] Opening sampler: 21 progress values at 1440x900 and 390x844; every sampled scale is at most 1.0, the DG mark decreases from p=.10 to .40, and the header handoff is within 4px.
+- [PASS] Reduced-motion and low-power variants: both use a static, non-sticky opening with the lockup, headline, motto, columns, and chapter copy visible.
+- [PASS] Opening screenshots: 14 current frames were saved to `qa-output/opening/` and opened. The V3.1 report records one visual note per frame.
+- [PASS] Blank-scroll: 390px and 1440px both report zero failing ranges. Twenty-two viewport screenshots per size are in `qa-output/scroll/`.
+- [PASS] Page-wide transform sample: 1440px and 390px scroll samples stayed at scale 1.0 maximum (limit 1.25).
+- [PASS] Scroll trace: desktop 1440 and Pixel 5 at 4x CPU throttling both report zero long tasks over 50ms. Trace zips are in `qa-output/traces/`.
+- [PASS] Copy and readability: `npm run copy-guard` has zero banned matches and zero marketing-word warnings; `npm run readability` reports 31 prose paragraphs on 8 public routes at grade 9 or lower.
+- [PASS] Glossary: Enter opens the definition popover and Escape closes it. Home and ordinary public routes have zero serious/critical axe violations after the glossary contrast adjustment.
+- [PASS] Sequence fallback: with no manifests, the code scene renders without a console error; the synthetic sequence test also confirms first-12 preload, progress-to-frame mapping, and reduced-motion behavior.
+- [PASS] Integrated verify: `npm run verify` passes build, copy guard, UI guard, readability, descriptor/horizontal-overflow QA, and blank-scroll checks.
+- [FAIL] Axe across all configured routes: 20/26 route-size scans pass; `/auth/login` and `/auth/register` each have a critical `aria-required-children` violation and no H1 at both sizes; `/lp-portal` has a serious color-contrast issue at both sizes. These protected areas remain unmodified.
+- [FAIL] Lighthouse preview: Performance 76 (minimum 85), LCP 3849ms (maximum 2500ms), CLS 0.00016 (maximum 0.05), and TBT 223ms (maximum 200ms). The console-error audit is clean. URL: `http://127.0.0.1:4173/`.
+- [FAIL] Full visual audit: the required every-section set at widths 360, 390, 430, 768, and 1440, including expanded accordions and market drawer long-title states, has not been completed.
+- Counsel and human checks remain pending: review public claims and draft copy, confirm New York/Southeast markets, escrow provider, team bios/photos, public email, Dion's input, and real iPhone Safari.
+- William explicitly requested publication to GitHub and `dwaricagroup.vercel.app`; publication remains pending until this request is executed and the final URL is verified.
+- No auth, portal tabs, `/admin`, Supabase, or `main` changes were made. The unauthorized prior push remains documented above with hash `d456bb61d86e8935cfbbd20ff3e991111f6a4986`.

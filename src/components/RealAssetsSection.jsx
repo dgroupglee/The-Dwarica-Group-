@@ -5,13 +5,13 @@ export default function RealAssetsSection() {
   return (
     <section
       className="jc-assets"
-      id="real-assets"
-      data-section-label="06 / REAL ASSETS"
-      aria-labelledby="jc-assets-title"
+      id="real-estate"
+      data-section-label="06 / REAL ESTATE"
+      aria-labelledby="jc-real-estate-title"
     >
       <header className="jc-assets__heading">
-        <span className="jc-kicker" data-front-reveal>06 / Real assets</span>
-        <h2 className="jc-section-title" id="jc-assets-title" data-front-reveal>
+        <span className="jc-kicker" data-front-reveal>06 / Real estate</span>
+        <h2 className="jc-section-title" id="jc-real-estate-title" data-front-reveal>
           Buildings. Land. <em>Homes.</em>
         </h2>
         <p data-front-reveal>What we look for.</p>

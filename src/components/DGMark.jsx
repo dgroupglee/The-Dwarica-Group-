@@ -1,6 +1,6 @@
-export default function DGMark({ className = '', label = 'The Dwarica Group DG monogram', color = 'currentColor' }) {
+export default function DGMark({ className = '', label = 'The Dwarica Group DG monogram', color = 'currentColor', ...attributes }) {
   return (
-    <svg className={className} viewBox="0 0 300 210" role="img" aria-label={label}>
+    <svg {...attributes} className={className} viewBox="0 0 300 210" role="img" aria-label={label}>
       <text
         x="150"
         y="168"

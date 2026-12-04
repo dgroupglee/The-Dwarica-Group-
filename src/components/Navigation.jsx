@@ -56,7 +56,7 @@ export default function Navigation() {
       <header ref={headerRef} className="front-nav">
         <div className="front-nav__inner">
           <Link to="/" className="front-nav__brand" aria-label="The Dwarica Group home">
-            <DGMark className="front-nav__mark" color="#5588c2" />
+            <DGMark className="front-nav__mark" color="#5588c2" data-opening-header-mark="true" />
             <span className="front-nav__wordmark">The Dwarica Group</span>
             <span className="front-nav__short-name">DG</span>
           </Link>
@@ -95,7 +95,6 @@ export default function Navigation() {
             >
               <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
               <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
-              <a href="#vision" onClick={() => setMobileOpen(false)}>Vision</a>
               <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link>
               <Link to="/lp-portal" onClick={() => setMobileOpen(false)}>LP Portal</Link>
               <Link to={authenticated ? '/portal' : '/auth/login'} onClick={() => setMobileOpen(false)}>{authenticated ? 'Dashboard' : 'Login'}</Link>

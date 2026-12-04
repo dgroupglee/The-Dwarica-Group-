@@ -1,16 +1,17 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import { chromium } from 'playwright';
 
-function files(dir, found = []) {
-  if (!fs.existsSync(dir)) return found;
-  for (const name of fs.readdirSync(dir)) {
-    const file = path.join(dir, name);
-    const stat = fs.statSync(file);
-    if (stat.isDirectory()) files(file, found);
-    else if (/\.(jsx|js|md|html)$/.test(name)) found.push(file);
-  }
-  return found;
-}
+const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:5173';
+const publicRoutes = [
+  '/',
+  '/market',
+  '/market/timepieces',
+  '/market/automobiles',
+  '/market/consign',
+  '/privacy',
+  '/terms',
+  '/disclosures',
+];
+
 function syllables(word) {
   const value = word.toLowerCase().replace(/[^a-z]/g, '');
   if (!value) return 0;
@@ -18,6 +19,7 @@ function syllables(word) {
   if (value.endsWith('e') && !/(le|ye)$/.test(value)) count -= 1;
   return Math.max(1, count);
 }
+
 function grade(text) {
   const sentences = Math.max(1, (text.match(/[.!?]+/g) || []).length);
   const words = text.match(/\b[a-zA-Z]+\b/g) || [];
@@ -26,17 +28,40 @@ function grade(text) {
   return 0.39 * (words.length / sentences) + 11.8 * (syllableCount / words.length) - 15.59;
 }
 
-let worst = [];
-for (const file of [...files('src/components'), ...files('src/pages'), ...files('docs')]) {
-  if (file.includes('/docs/reference/')) continue;
-  const text = fs.readFileSync(file, 'utf8');
-  for (const paragraph of text.replace(/<[^>]+>/g, ' ').split(/\n|[.!?]\s/)) {
-    const clean = paragraph.replace(/[`'"{}[\]()]/g, ' ').trim();
-    if (clean.split(/\s+/).length < 8) continue;
-    const score = grade(clean);
-    if (score > 9) worst.push({ file, score, text: clean.slice(0, 180) });
+const browser = await chromium.launch({ headless: true });
+const failures = [];
+let scoredParagraphs = 0;
+let shortFragments = 0;
+
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  for (const route of publicRoutes) {
+    const url = new URL(route, baseUrl);
+    const response = await page.goto(url.href, { waitUntil: 'domcontentloaded' });
+    if (!response?.ok()) throw new Error(`Readability scan could not load ${url}: HTTP ${response?.status() ?? 'no response'}`);
+    const paragraphs = await page.locator('p').allTextContents();
+    for (const paragraph of paragraphs) {
+      const text = paragraph.replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      if (text.split(/\s+/).length < 8) {
+        shortFragments += 1;
+        continue;
+      }
+      scoredParagraphs += 1;
+      const score = grade(text);
+      if (score > 9) failures.push({ route, score, text });
+    }
   }
+} finally {
+  await browser.close();
 }
-worst.sort((a, b) => b.score - a.score);
-console.log(`[WARN] readability: ${worst.length} paragraphs above grade 9`);
-worst.slice(0, 20).forEach((item) => console.log(`${item.file}: grade ${item.score.toFixed(1)} - ${item.text}`));
+
+if (failures.length) {
+  console.error(`[FAIL] readability: ${failures.length} rendered paragraphs exceed grade 9`);
+  failures.forEach(({ route, score, text }) => {
+    console.error(`${route}: grade ${score.toFixed(1)} - ${text}`);
+  });
+  process.exitCode = 1;
+} else {
+  console.log(`[PASS] readability: ${scoredParagraphs} prose paragraphs on ${publicRoutes.length} public routes are grade 9 or lower; ${shortFragments} short fragments are not scored`);
+}

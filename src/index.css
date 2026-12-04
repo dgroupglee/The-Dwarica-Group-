@@ -100,7 +100,7 @@
   }
 }
 
-html, body, #root { max-width: 100vw; overflow-x: hidden; }
+html, body, #root { max-width: 100vw; }
 
 .font-mono,
 .font-dm-mono {
@@ -127,8 +127,6 @@ body {
   color: var(--ink-200);
   font-family: 'Inter Variable', Inter, system-ui, sans-serif;
   font-weight: 400;
-  perspective: 1400px;
-  overflow-x: hidden;
   line-height: 1.7;
 }
 
@@ -2359,7 +2357,7 @@ html.lenis {
 .inventory-card { position: relative; min-height: 350px; transition: transform 200ms ease, box-shadow 200ms ease; }
 .inventory-public-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); }
 .inventory-public-specs div { display: grid; gap: 5px; min-width: 0; }
-.inventory-public-specs span { color: var(--text-muted); font: 8px 'General Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.inventory-public-specs span { color: var(--ink-200); font: 8px 'General Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .inventory-public-specs strong { color: var(--text-primary); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
 .inventory-image-placeholder { display: grid; place-items: center; min-height: 150px; margin: -22px -18px 22px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .inventory-image-placeholder span { max-width: 80%; color: rgba(245,245,241,0.7); font-family: 'Clash Display', sans-serif; font-size: 1.8rem; text-align: center; }
@@ -2759,7 +2757,7 @@ html.lenis {
 .house-view-page { min-height: calc(100vh - 82px); padding: 112px 24px 120px; background: var(--canvas); }.house-view-inner { width: min(980px, 100%); margin: 0 auto; }.house-view-header { margin-bottom: 64px; }.house-view-header h1 { margin: 20px 0 8px; color: var(--text-primary); font: 400 clamp(3rem, 7vw, 6.5rem)/.86 'Clash Display', sans-serif; }.house-view-header p { margin: 0; color: var(--text-secondary); font: italic 1.35rem 'Clash Display', sans-serif; }.house-view-feed { display: grid; gap: 18px; }.house-view-post { padding: 30px; border: 1px solid var(--border); border-left: 2px solid var(--silver); background: var(--card); }.house-view-category { color: var(--silver); font: 8px 'General Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase; }.house-view-post h2 { margin: 12px 0 14px; color: var(--text-primary); font: 400 1.65rem/1.1 'Clash Display', sans-serif; }.house-view-post p { margin: 0 0 22px; color: rgba(245,245,247,.65); font-size: 14px; line-height: 1.85; }.house-view-post time { color: var(--text-muted); font: 9px 'General Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }.house-view-loading { min-height: calc(100vh - 82px); display: grid; place-items: center; background: var(--canvas); }
 .lp-active-inventory { margin-top: 64px; padding-top: 36px; border-top: 1px solid var(--silver-border); }.lp-active-inventory h2 { margin: 12px 0; color: #fff; font: 400 clamp(2rem, 4vw, 3.4rem)/.95 'Clash Display', sans-serif; }.lp-active-inventory > p { max-width: 64ch; color: var(--text-secondary); line-height: 1.8; }.lp-active-inventory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }.lp-active-inventory-card { display: grid; gap: 10px; min-height: 150px; padding: 20px; border: 1px solid var(--border); background: var(--card); text-decoration: none; transition: transform .25s ease, border-color .25s ease, background .25s ease; }.lp-active-inventory-card:hover { transform: translateY(-4px); border-color: var(--silver-border); background: var(--silver-dim); }.lp-active-inventory-card span, .lp-active-inventory-card small { color: var(--text-muted); font: 8px 'General Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }.lp-active-inventory-card strong { color: #fff; font: 400 1.3rem/1 'Clash Display', sans-serif; }.lp-active-inventory-card b { color: var(--silver); font: 400 1.35rem 'Clash Display', sans-serif; }.lp-active-inventory-card small { color: var(--silver); }
 @media (max-width: 768px) {
-  body, #root { max-width: 100vw; overflow-x: hidden; }
+  body, #root { max-width: 100vw; }
   .flex-row-mobile { flex-direction: column !important; }
   h1 { font-size: clamp(2rem, 8vw, 4rem) !important; }
   h2 { font-size: clamp(1.5rem, 6vw, 3rem) !important; }

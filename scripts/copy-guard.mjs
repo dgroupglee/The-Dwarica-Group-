@@ -34,6 +34,26 @@ const banned = [
   /\bPershing\b/i,
   /\bAckman\b/i,
   /\bSchwarzman\b/i,
+  /\breal assets\b/i,
+];
+
+const marketingWarnings = [
+  /\bunlock\b/i,
+  /\belevate\b/i,
+  /\brevolutionize\b/i,
+  /\bseamless\b/i,
+  /\bcutting[- ]edge\b/i,
+  /\bnext[- ]level\b/i,
+  /\bgame[- ]changing\b/i,
+  /\bworld[- ]class\b/i,
+  /\bstate[- ]of[- ]the[- ]art\b/i,
+  /\bempower\b/i,
+  /\bjourney\b/i,
+  /\blandscape\b/i,
+  /\btapestry\b/i,
+  /\bdelve\b/i,
+  /\bsynergy\b/i,
+  /\bleverage\b/i,
 ];
 
 const textExtensions = new Set(['.js', '.jsx', '.ts', '.tsx', '.css', '.html', '.json', '.xml', '.txt', '.svg', '.md']);
@@ -44,6 +64,7 @@ const scanRoots = [
 ];
 
 const matches = [];
+const warnings = [];
 function scanFile(file) {
   if (!textExtensions.has(path.extname(file).toLowerCase()) && file !== 'index.html') return;
   if (file.includes('/docs/') || file.includes('/tests/') || file.includes('/node_modules/')) return;
@@ -53,6 +74,9 @@ function scanFile(file) {
     if (/copy-guard-allow:\s*\S/.test(line)) return;
     banned.forEach((pattern) => {
       if (pattern.test(line)) matches.push({ file, line: index + 1, text: line.trim() });
+    });
+    marketingWarnings.forEach((pattern) => {
+      if (pattern.test(line)) warnings.push({ file, line: index + 1, text: line.trim(), term: pattern.source });
     });
   });
 }
@@ -75,5 +99,8 @@ for (const item of scanRoots) {
 if (matches.length) {
   for (const match of matches) console.error(`${match.file}:${match.line}: ${match.text}`);
   process.exit(1);
+}
+for (const warning of warnings) {
+  console.warn(`[WARN] ${warning.file}:${warning.line}: review marketing wording (${warning.term}): ${warning.text}`);
 }
 console.log('[PASS] copy guard: zero banned matches');
