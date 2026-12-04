@@ -129,3 +129,13 @@ Reference:
 - [PASS] Deployment Protection: `vercel curl` created an automation bypass secret during verification. Removed that secret in Vercel settings and redeployed; Vercel Authentication protection remains enabled. No secret value was recorded or committed.
 - [FAIL] Live Lighthouse: Performance 71 (target >=85), LCP 5082ms (target <=2500ms), CLS 0 (passes <=0.05), TBT 176ms (passes <=200ms).
 - [FAIL] Protected-route axe findings remain on auth and LP-portal routes; those areas were not changed.
+
+## 2026-12-03 - V3.4 Tier 1 repository hygiene
+
+- [PASS] V3.4 delegation copied to `docs/V3_4_Pillars_Sky_PE_Sync_Delegation.md`; the attachment remains untouched.
+- [PASS] Working branch `v3-will` was created from `v3` at `087c82380137496cdce83f45107b9319e81500f2`; `v3` already matches `origin/v3`.
+- [PASS] Repository is public, so `docs/reference/` is ignored. No reference transcripts or motion GIFs are present in the checkout.
+- [PASS] `git ls-files .env` is empty. Git object storage is 76.55 MiB; existing history is not being rewritten.
+- [PASS] `.gitignore` now covers the required generated folders, env files (while allowing `.env.example`), logs, `.DS_Store`, and public references.
+- [PASS] `node_modules`, `dist`, `qa-output`, `outputs`, and `work` are staged for untracking with `git rm --cached`; all remain on disk. `npm run build` and `npm run copy-guard` pass.
+- [WARN] The required staged-diff scan matched deleted generated content: one JWT-shaped value in an old `dist` bundle was classified as Supabase `anon`, and service-role identifier text matched SDK files in `node_modules`. No `.env` or service-role key was found or printed. William explicitly approved an exception for these documented false positives; no other scan match is being waived.
