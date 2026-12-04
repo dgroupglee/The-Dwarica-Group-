@@ -1,0 +1,55 @@
+# V3.4 Handoff
+
+Updated: 2026-12-03
+
+## Branch and sync
+
+- Work branch: `v3-will`, based on `v3` at `087c82380137496cdce83f45107b9319e81500f2`.
+- Latest pushed commit: `e34cb05bac554c68d6723b848ef5b67d54941135` (`Stop tracking dependencies and build output`).
+- V3.4 handoff files and `.gitignore` changes are saved in a local `v3-will` commit, but not pushed. No V3.4 application code has been changed.
+- The V3.4 delegation copy differs from the original attachment only by removal of one trailing space at line 102. Its embedded sample secret-scan regex triggers the strict staged-diff scan, so the push gate is blocked pending William's decision. No exception is assumed.
+- Unrelated existing worktree changes in `.DS_Store`, `master-prompt.md`, `supabase/.temp/cli-latest`, `.continue/`, and `Luxury Platform Development Brief - Google Gemini.html` are not part of this work and must not be staged or modified.
+
+## Completed and checked
+
+- Stopped tracking `node_modules/`, `dist/`, `qa-output/`, `outputs/`, and `work/` without deleting local files.
+- Confirmed `.env` is not tracked. The public repository's pack is 76.55 MiB; history was not rewritten.
+- `.gitignore` covers generated folders, environment files while allowing `.env.example`, logs, `.DS_Store`, and ignored public reference files.
+- `AGENTS.md` and `.github/copilot-instructions.md` are identical. Dion's workflow and ownership boundaries are in `docs/TEAM_LOG.md`.
+- `http://127.0.0.1:5173/` and `http://127.0.0.1:8123/` both returned HTTP 200. Leave the existing 5173 server running.
+- The previously recorded baseline `npm run build` and `npm run copy-guard` passed; rerun before the next tier boundary.
+
+## Decisions and blockers
+
+- `docs/BUILD_LOG.md` records V3.4 contradictions: keep the guard required by sections 7.1 and 11; omit a standalone Leaders slide and “In development” labels; use the second numbered principles list; derive the page counter from the actual sections.
+- No V3.3 delegation was found in `docs/` or William's Downloads. V3.3-specific requirements are not verified.
+- No PE transcripts, Jesko screenshots, motion GIFs, licensed clips, or rendered pillar art are present in the checkout. `docs/reference/` stays ignored because the GitHub repository is public.
+- Protected auth, portal, `/admin`, and Supabase code remains out of scope.
+
+## Resume commands
+
+```bash
+git fetch origin
+git checkout v3-will
+npm install
+npm run build
+npm run copy-guard
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Required dev URL: `http://127.0.0.1:5173/`. Verify it returns HTTP 200 before reporting.
+
+## Next work
+
+1. Resolve the staged-diff scan blocker without modifying or bypassing the supplied delegation.
+2. Run `npm run verify` at the Tier 1 boundary and refresh the V3.2 axe/Lighthouse evidence without editing protected code.
+3. Implement and test the sky-to-land opening and roof-free Doric pillars.
+4. Update public copy and hide the home-page marketplace behind the required flag.
+5. Add poster-first background support; licensed/original footage and credits remain William/Dion inputs.
+6. Run the V3.4 motion, accessibility, performance, and visual proof suite; create `docs/V3_4_REPORT.md`.
+
+## Waiting on William and Dion
+
+- V3.3 delegation, PE transcripts, Jesko screenshots, licensed/original clips and credits, optional rendered pillar assets.
+- Bios and factual details, copy/motto approval, verification of historical references, counsel review, and the iPhone Safari check.
+- Direction on the strict push-gate collision described above; do not deploy production.

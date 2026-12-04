@@ -137,5 +137,16 @@ Reference:
 - [PASS] Repository is public, so `docs/reference/` is ignored. No reference transcripts or motion GIFs are present in the checkout.
 - [PASS] `git ls-files .env` is empty. Git object storage is 76.55 MiB; existing history is not being rewritten.
 - [PASS] `.gitignore` now covers the required generated folders, env files (while allowing `.env.example`), logs, `.DS_Store`, and public references.
-- [PASS] `node_modules`, `dist`, `qa-output`, `outputs`, and `work` are staged for untracking with `git rm --cached`; all remain on disk. `npm run build` and `npm run copy-guard` pass.
+- [PASS] `node_modules`, `dist`, `qa-output`, `outputs`, and `work` were untracked with `git rm --cached` in the hygiene commit; all remain on disk. `npm run build` and `npm run copy-guard` passed at that tier.
 - [WARN] The required staged-diff scan matched deleted generated content: one JWT-shaped value in an old `dist` bundle was classified as Supabase `anon`, and service-role identifier text matched SDK files in `node_modules`. No `.env` or service-role key was found or printed. William explicitly approved an exception for these documented false positives; no other scan match is being waived.
+
+## 2026-12-03 - V3.4 interpretation and sync gate
+
+- Decision: Keep `scripts/quote-guard.mjs` as required by sections 7.1 and 11. Section 2.2 says to retire it, then contradicts itself by saying to enforce it.
+- Decision: Omit the standalone Leaders/“How we lead” slide and all “In development” placeholders. The explicit bans in sections 2.4, 7.7, and 8.1 take precedence over the conflicting page-order examples in section 9.
+- Decision: Use the second, explicitly numbered eight-principle list in section 8.3 as the final copy set; the section contains two different lists. Keep the slide counter derived from actual sections: omit the Leaders slide and merge Investors into LPs if the layout supports it.
+- The repository copy of the supplied delegation had one trailing space on line 102. Removed that whitespace only so `git diff --check` can pass; the original attachment remains untouched and all words are unchanged.
+- [FAIL] V3.4 push gate: the supplied delegation document includes the literal secret-scan expression `service_role|SUPABASE_SERVICE|...`. The required staged-diff scan matches that instruction text. Apart from the documented trailing-whitespace cleanup, the supplied spec remains unchanged; no exception has been approved for this match, so do not push while it remains in the staged diff.
+- [PASS] Local service check: `http://127.0.0.1:5173/` and `http://127.0.0.1:8123/` both returned HTTP 200 on 2026-12-03. Keep the existing 5173 service running.
+- [FAIL] V3.3 requirements: no V3.3 delegation was found in the repository `docs/` tree or William's Downloads; V3.3-only requirements remain unverified.
+- [BLOCKED] Reference inputs: `docs/reference/` contains no PE transcripts, Jesko screenshots, motion GIFs, licensed clips, or rendered pillar art. It remains ignored because this repository is public.

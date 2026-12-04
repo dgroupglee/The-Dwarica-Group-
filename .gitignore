@@ -1,5 +1,6 @@
 .vercel
-.env*
+.env
+.env.*
 !.env.example
 node_modules/
 dist/
@@ -8,3 +9,5 @@ work/
 qa-output/
 .DS_Store
 supabase/.temp/
+*.log
+docs/reference/
