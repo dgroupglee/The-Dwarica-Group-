@@ -105,5 +105,15 @@ Reference:
 - [FAIL] Lighthouse preview: Performance 76 (minimum 85), LCP 3849ms (maximum 2500ms), CLS 0.00016 (maximum 0.05), and TBT 223ms (maximum 200ms). The console-error audit is clean. URL: `http://127.0.0.1:4173/`.
 - [FAIL] Full visual audit: the required every-section set at widths 360, 390, 430, 768, and 1440, including expanded accordions and market drawer long-title states, has not been completed.
 - Counsel and human checks remain pending: review public claims and draft copy, confirm New York/Southeast markets, escrow provider, team bios/photos, public email, Dion's input, and real iPhone Safari.
-- William explicitly requested publication to GitHub and `dwaricagroup.vercel.app`; publication remains pending until this request is executed and the final URL is verified.
+- William explicitly requested publication to GitHub and `dwaricagroup.vercel.app`; at the time of this note, that request had not yet been executed.
 - No auth, portal tabs, `/admin`, Supabase, or `main` changes were made. The unauthorized prior push remains documented above with hash `d456bb61d86e8935cfbbd20ff3e991111f6a4986`.
+
+## 2026-12-03 - GitHub upload and Vercel blocker
+
+- [PASS] GitHub: committed the V3.2 implementation and evidence as `e6f36763abf256c63ed5be97bb1a97e340384518` and pushed only `v3`; `git ls-remote` confirms the remote ref. No PR was opened and `main` was untouched.
+- [PASS] Screenshot review: opened all 14 latest `opening-v32-*.png` frames in `qa-output/opening/`; the lockup contracts, the columns stay restrained, and the settled headline/motto are readable at both tested sizes.
+- [PASS] Final verify: `npm run verify` passed after the final copy edits; dev server and production preview both return HTTP 200.
+- [FAIL] Vercel deployment: `npx vercel whoami` reports logged out; no local `.vercel/project.json` exists. No deployment for this commit appears in GitHub deployments.
+- Live-domain check: `https://dwaricagroup.vercel.app/` returns HTTP 200, but serves `index-DQVnvff6.js` / `index-Bsa2n5W0.css`, while the local production preview serves `index-X8bwEvhd.js` / `index-B2UFl1Qp.css`. The V3.2 build is not verified on the live domain.
+- Waiting on William: authenticate Vercel and link the intended project using the approved sign-in flow. Do not share an access token in chat.
+- The pending release blockers remain Lighthouse (76; target 85, LCP 3849ms; target 2500ms, TBT 223ms; target 200ms) and protected-route axe failures; no protected code was changed.

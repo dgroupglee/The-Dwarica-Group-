@@ -6,7 +6,7 @@ V3.2 supersedes the earlier atom-and-lines opening. This report records the newe
 
 - [PASS] Precedence: V3.2 opening and copy requirements were used where they replace V3.1. The earlier unauthorized push remains documented in `BUILD_LOG.md` as commit `d456bb61d86e8935cfbbd20ff3e991111f6a4986`.
 - [PASS] Branch and boundaries: work is on `v3`; no `main`, auth, portal tabs, `/admin`, or Supabase code was changed.
-- [PASS] Publication authorization: William's later request explicitly asks for GitHub and `dwaricagroup.vercel.app`; publication work is authorized. Current publish status will be recorded after execution.
+- [PASS] Publication authorization: William explicitly requested GitHub and `dwaricagroup.vercel.app`. The V3.2 commit is on GitHub; Vercel deployment remains blocked by expired CLI authentication.
 
 ## 1. William's direction
 
@@ -39,7 +39,7 @@ V3.2 supersedes the earlier atom-and-lines opening. This report records the newe
 - [PASS] 3.3 Column artwork: one inline SVG symbol renders flat columns; the front and mid colors are raised one step where the navy-on-navy contrast was too low. Motion uses transform and opacity only.
 - [PASS] 3.4 Motto: `V3_MOTTO` is the single source for "Own it. Grow it. Pass it on."; the footer reuses it.
 - [PASS] 3.5 Reduced motion/low power: both variants remove the pinned stage and show the lockup, static columns, headline, motto, and chapter copy.
-- [PASS] 3.6 Transform and handoff proof: 21 progress values run at both sizes; maximum sampled scale is 1.0, mark scale is non-increasing from p=.10 to .40, no sampled animated item is under 3px, and the p=.40 handoff is within 4px.
+- [PASS] 3.6 Transform and handoff proof: 21 progress values run at both sizes; maximum sampled scale is 1.0, mark scale is non-increasing from p=.10 to .40, no sampled animated item is under 3px, and the p=.40 handoff is within 4px. The opening contains 9 visible animated groups on desktop and 8 on mobile.
 - [PASS] 3.6 Blank-scroll and trace: blank-scroll passes at 390px and 1440px with zero failing ranges; desktop and Pixel 5 at 4x CPU throttling report zero long tasks over 50ms.
 - [PASS] 3.6 Screenshots: 14 screenshots are saved in `qa-output/opening/` and each was opened:
   - [PASS] `opening-v32-1440x900-p0.00.png`: full centered DG lockup and descriptor on navy.
@@ -119,4 +119,13 @@ V3.2 supersedes the earlier atom-and-lines opening. This report records the newe
 - [FAIL] `node tests/public-accessibility.mjs` overall: 20/26 scans pass; `/auth/login` and `/auth/register` each fail with critical `aria-required-children` and no H1 at both viewports; `/lp-portal` fails serious color contrast at both viewports.
 - [FAIL] `BASE_URL=http://127.0.0.1:4173 npm run qa:lighthouse`: Performance 76, LCP 3849ms, CLS 0.00016, TBT 223ms.
 - [PASS] `http://127.0.0.1:5173/` answers HTTP 200; keep the dev server running.
-- [FAIL] Vercel/GitHub publication: not yet executed at report creation. William's request is explicit; record the commit, push, deployment, and live URL after execution.
+- [PASS] GitHub publication: commit `e6f36763abf256c63ed5be97bb1a97e340384518` was pushed to `origin/v3` and verified with `git ls-remote`; no PR was opened and `main` was untouched.
+- [FAIL] Vercel publication: `npx vercel whoami` reports logged out and no local Vercel project link exists. The requested domain returns HTTP 200, but serves `index-DQVnvff6.js` / `index-Bsa2n5W0.css`, not this commit's preview assets `index-X8bwEvhd.js` / `index-B2UFl1Qp.css`. No deployment for this commit is recorded; the requested version is not verified live.
+
+## 8. Publication status
+
+- [PASS] GitHub: V3.2 source and evidence are on branch `v3` at `e6f36763abf256c63ed5be97bb1a97e340384518`.
+- [FAIL] Vercel: deployment could not be authorized because the CLI session is logged out; deployment and production-domain verification remain pending.
+- [PASS] Local service: `http://127.0.0.1:5173/` and `http://127.0.0.1:4173/` return HTTP 200.
+- [FAIL] Live service: `https://dwaricagroup.vercel.app/` returns HTTP 200 but its asset fingerprints differ from the current local production preview, so this does not prove the V3.2 build is deployed.
+- Waiting on William: authenticate Vercel and link the intended project through its approved flow; do not send access tokens in chat.
