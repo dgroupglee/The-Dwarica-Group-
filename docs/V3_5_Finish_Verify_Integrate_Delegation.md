@@ -155,3 +155,9 @@ Final report in `docs/V3_5_REPORT.md` and in the chat: Part A items one per line
 3. GitHub Actions repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Settings, Secrets and variables, Actions, Variables), and the same two values in Vercel's Preview environment.
 4. PE.txt and PE2.txt in `docs/reference/` (only if the repo is private), licensed background clips, bios, DG monogram files, and counsel review.
 5. Written "approved to deploy" before any further production deploy or merge to `main`.
+# Add-On — Cut Marching/Soldier GIFs & Audit Overnight Work (`v3-dion` / `v3-will`)
+
+1. Remove any generated or bundled GIF, video, or animation of soldiers, crowds, or people marching. Background motion stays limited to the navy-graded sky, horizon, atmospheric layers, and roof-free Doric pillar architecture.
+2. At the beginning of each session, run `git fetch origin --prune` and inspect overnight commits and branches. Verify Dion's work against the branch diff and `docs/DION_CHANGES.md` / `docs/TEAM_LOG.md`; never assume unverified work is visible.
+3. Do not invent or swap in visual motifs, GIFs, or sections without explicit direction. Log every removal or change in `docs/BUILD_LOG.md` and `docs/TEAM_LOG.md`.
+

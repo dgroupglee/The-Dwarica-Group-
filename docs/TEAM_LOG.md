@@ -47,3 +47,6 @@ Resolve conflicts on `v3-dion`. Do not merge into `v3`; William decides whether 
 
 Changed `package.json` to add consolidated guard and CI QA entry points; removed prohibited public operating-manager/performance-pay copy and gated investor sections. No protected auth, portal, admin, or Supabase code changed.
 
+# 2026-12-05 — visual cut rule
+
+Removed the self-generated procession figures and procession background slot from `v3-will`; retained the navy atmosphere and Doric pillar motion. Audited remote branches; `origin/v3-dion` is absent.

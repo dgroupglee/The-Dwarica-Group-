@@ -170,3 +170,7 @@ Reference:
 - `origin/v3-dion` does not exist after fetch, so Dion integration is blocked without guessing. No integration branch was created.
 - Removed public operating-manager, general-manager, performance-pay, commission-driven, and passive-result wording. Added the five-to-ten-times ambition as a goal only; counsel review remains required.
 - Added the Rule 506(c) investor legend as public copy; counsel review remains required.
+# 2026-12-05 — visual cut rule
+
+- Removed the generated procession/marching-person motif and its background slot. V3.5 motion remains limited to navy sky, horizon, atmospheric layers, and roof-free Doric pillars. No soldier, crowd, or generic GIF/video loop is permitted.
+- Overnight audit found no `origin/v3-dion`; all available remote branches and commits were inspected. No Dion work was silently assumed or integrated.

@@ -18,7 +18,7 @@
 | Legacy guard and verify wiring | missing | `scripts/legacy-guard.mjs`, `scripts/verify.mjs` | Added; direct guard PASS. |
 | Remote source-of-truth sync | pending | git branch `v3-will` | Local and origin were equal before this pass; push follows verification. |
 | Visible sky with scroll-linked horizon | PASS | `src/components/V3HomePage.jsx`, `src/v3-home.css` | Browser capture at 390x844 and 1440x900 shows the navy sky, grain, cloud bands, and horizon/platform descent. |
-| Original procession / marching-man stand-in | PASS | `src/components/PillarInterlude.jsx`, `src/v3-home.css` | Browser capture shows five animated navy silhouettes with heads, bodies, and alternating legs between the columns. No attached GIF was copied. |
+| Procession / marching-person motif | CUT | `src/components/PillarInterlude.jsx`, `src/data/backgrounds.js` | Removed by the V3.5 visual cut rule; interludes now show only the navy atmosphere, heart line, and Doric pillars. |
 | Poster-first moving-background slots | PASS | `src/data/backgrounds.js`, `src/components/BackgroundVideo.jsx` | Four navy SVG posters render now; future licensed filenames are documented in `public/video/README.md`. |
 | Six-column strategy colonnade | PASS | `src/components/V3HomePage.jsx`, `src/v3-home.css` | Browser accessibility tree exposes all six lanes and desktop capture shows the pinned colonnade. |
 | Six-step compounding colonnade | PASS | `src/components/V3HomePage.jsx` | Browser tree exposes Buy, Combine, Grow, Reinvest, Hold, and Decide what's next. |
