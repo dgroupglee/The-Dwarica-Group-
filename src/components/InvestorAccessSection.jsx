@@ -25,7 +25,7 @@ export default function InvestorAccessSection() {
       <div className="front-investor-access__terms" data-front-reveal>
         <span className="front-kicker">Counsel to finalize</span>
         <p>Securities are offered only to verified accredited investors under Rule 506(c) of Regulation D. Nothing on this site is an offer or solicitation.</p>
-        <p>Fees, minimums, and lockups are placeholders for counsel review. No fund size or terms are presented.</p>
+        <p>Fees, minimums, and lockups remain subject to counsel review. No fund size or terms are presented.</p>
       </div>
       <a className="front-button front-button--primary" href="#capital-desk" data-front-reveal>Request investor access</a>
     </section>

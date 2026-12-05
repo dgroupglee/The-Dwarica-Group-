@@ -1,12 +1,12 @@
 # V3.4 Handoff
 
-Updated: 2026-12-03
+Updated: 2026-12-04
 
 ## Branch and sync
 
 - Work branch: `v3-will`, based on `v3` at `087c82380137496cdce83f45107b9319e81500f2`.
-- Latest pushed commit: `e34cb05bac554c68d6723b848ef5b67d54941135` (`Stop tracking dependencies and build output`).
-- V3.4 handoff files and `.gitignore` changes are saved in local commit `e5b0961b2ac630b61c23f52d1aea4fc786ac361e` on `v3-will`, but not pushed. No V3.4 application code has been changed.
+- Latest pushed commit: `2ab626a` (`feat: begin V3.4 navy website implementation`).
+- V3.4 application work is pushed to `origin/v3-will`; this tier adds poster-first backgrounds, pillar interludes, and placeholder cleanup.
 - The V3.4 delegation copy differs from the original attachment only by removal of one trailing space at line 102. Its embedded sample secret-scan regex triggers the strict staged-diff scan, so the push gate is blocked pending William's decision. No exception is assumed.
 - Unrelated existing worktree changes in `.DS_Store`, `master-prompt.md`, `supabase/.temp/cli-latest`, `.continue/`, and `Luxury Platform Development Brief - Google Gemini.html` are not part of this work and must not be staged or modified.
 
@@ -41,12 +41,12 @@ Required dev URL: `http://127.0.0.1:5173/`. Verify it returns HTTP 200 before re
 
 ## Next work
 
-1. Resolve the staged-diff scan blocker without modifying or bypassing the supplied delegation.
+1. Commit and push the poster-first backgrounds and pillar interludes.
 2. Run `npm run verify` at the Tier 1 boundary and refresh the V3.2 axe/Lighthouse evidence without editing protected code.
-3. Implement and test the sky-to-land opening and roof-free Doric pillars.
+3. Run the V3.4 motion, accessibility, performance, and visual proof suite.
 4. Update public copy and hide the home-page marketplace behind the required flag.
-5. Add poster-first background support; licensed/original footage and credits remain William/Dion inputs.
-6. Run the V3.4 motion, accessibility, performance, and visual proof suite; create `docs/V3_4_REPORT.md`.
+5. Add licensed/original footage and credits when supplied by William/Dion.
+6. Create `docs/V3_4_REPORT.md` after the proof suite.
 
 ## Waiting on William and Dion
 

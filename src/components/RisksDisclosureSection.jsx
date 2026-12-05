@@ -6,7 +6,7 @@ export default function RisksDisclosureSection() {
         <h2 id="front-risks-title">Understand the <em>risk</em>.</h2>
       </div>
       <p data-front-reveal>Acquisitions can underperform. Debt obligations remain, and debt can increase losses.</p>
-      <p className="front-pending" data-front-reveal>Disclosure language is a placeholder. Counsel to finalize before publication.</p>
+      <p className="front-pending" data-front-reveal>Disclosure language remains subject to counsel review before publication.</p>
     </section>
   );
 }

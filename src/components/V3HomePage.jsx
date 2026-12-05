@@ -13,6 +13,9 @@ import { MARKETPLACE_ENABLED } from '../config/features';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScrollEngine } from '../utils/scrollEngine';
+import BackgroundVideo from './BackgroundVideo';
+import PillarInterlude from './PillarInterlude';
+import { BACKGROUND_CLIPS } from '../data/backgrounds';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -497,7 +500,7 @@ const privateEquityCards = [
 ];
 
 function PrivateEquitySection() {
-  return <section className="v3-section v3-copy-section" id="private-equity" aria-labelledby="private-equity-title"><div className="v3-wrap"><span className="v3-kicker">Private equity</span><h2 id="private-equity-title">Private equity, in plain English.</h2><p className="v3-section-lead">We buy good businesses, make them better, and hand them to the next owner at the right time.</p><div className="v3-flash-list">{privateEquityCards.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>;
+  return <section className="v3-section v3-copy-section" id="private-equity" aria-labelledby="private-equity-title"><BackgroundVideo clip={BACKGROUND_CLIPS.equity} /><div className="v3-wrap"><span className="v3-kicker">Private equity</span><h2 id="private-equity-title">Private equity, in plain English.</h2><p className="v3-section-lead">We buy good businesses, make them better, and hand them to the next owner at the right time.</p><div className="v3-flash-list">{privateEquityCards.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>;
 }
 
 const decisionQuestions = [
@@ -513,7 +516,7 @@ function DecisionSection() {
 }
 
 function ExitSection() {
-  return <section className="v3-section v3-copy-section" id="exit" aria-labelledby="exit-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">Exit</span><h2 id="exit-title">Every exit starts before the entry.</h2><p>We think about the next owner before we become the current one. Who would buy this business? What would they need to see? A company that's well run, growing, and easy to understand has more buyers and a better chance at a fair outcome. That's what we build toward. When the time comes, we decide with our partners whether to keep building or hand it to the next owner.</p></div></section>;
+  return <section className="v3-section v3-copy-section" id="exit" aria-labelledby="exit-title"><BackgroundVideo clip={BACKGROUND_CLIPS.exit} /><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">Exit</span><h2 id="exit-title">Every exit starts before the entry.</h2><p>We think about the next owner before we become the current one. Who would buy this business? What would they need to see? A company that's well run, growing, and easy to understand has more buyers and a better chance at a fair outcome. That's what we build toward. When the time comes, we decide with our partners whether to keep building or hand it to the next owner.</p></div></section>;
 }
 
 function LimitedPartnerSection() {
@@ -789,6 +792,7 @@ export default function V3HomePage() {
       <OpeningSequence />
       <div className="v3-content-flow">
         <AboutSection />
+        <PillarInterlude label="Lead from the front" />
         <StrategiesSection />
         <PrivateEquitySection />
         <DecisionSection />
@@ -798,6 +802,7 @@ export default function V3HomePage() {
         </section>
         <CompoundingSection />
         <ExitSection />
+        <PillarInterlude label="Build for the next owner" />
         <DiligenceSection />
         <PrinciplesSection />
         {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}
@@ -805,6 +810,7 @@ export default function V3HomePage() {
         <InvestorsSection />
         <LimitedPartnerSection />
         <GPAdvisorySection />
+        <PillarInterlude label="One compounding system" />
         <TeamSection />
         <BusinessOwnersSection />
         <div id="contact"><CapitalDesk /></div>
