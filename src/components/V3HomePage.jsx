@@ -35,7 +35,7 @@ const strategies = [
   },
   {
     title: 'Private Equity and Acquisitions',
-    detail: 'We acquire profitable small and mid-sized businesses, install management, and scale them. Sectors we target include automotive, watches and jewelry, HVAC and home services, home care and healthcare, assisted living, restaurants, commercial cleaning, modeling agencies, recording studios, and lending.',
+    detail: ['We acquire profitable small and mid-sized businesses, install management, and scale them.', 'Our targets include automotive, watches and jewelry, HVAC and home services, home care and healthcare, assisted living, restaurants, commercial cleaning, modeling agencies, recording studios, and lending.'],
     whyBackUs: 'private-equity',
   },
   {
@@ -44,11 +44,11 @@ const strategies = [
   },
   {
     title: 'Capital Markets',
-    detail: <>Liquid markets reward process over opinion. Our approach rests on three disciplines. Liquidity structure: know how fast you can exit before you enter. Disciplined execution: size every position to its risk and follow written rules, not impulses. Risk management: decide the loss you'll accept before you take the position, and protect capital first.</>,
+    detail: ['Liquid markets reward process over opinion. Our approach rests on three disciplines.', 'Liquidity structure: know how fast you can exit before you enter. Disciplined execution: size every position to its risk and follow written rules, not impulses.', "Risk management: decide the loss you'll accept before you take the position, and protect capital first."],
   },
   {
     title: 'Luxury Automotive',
-    detail: 'Luxury and exotic vehicles, sourced and brokered with discretion.',
+    detail: ['Luxury and exotic vehicles.', 'Sourced and brokered with discretion.'],
   },
 ];
 
@@ -466,7 +466,7 @@ function StrategiesSection() {
                 </button>
                 <div id={`strategy-detail-${index}`} className="strategy-detail" role="region" aria-label={`${title} details`} aria-hidden={!expanded} inert={expanded ? undefined : ''}>
                   <div>
-                    <p>{detail}</p>
+                    {Array.isArray(detail) ? detail.map((part) => <p key={part}>{part}</p>) : <p>{detail}</p>}
                     {whyBackUs ? (
                       <div className="strategy-reasons">
                         <h3>Why back us</h3>
@@ -535,7 +535,7 @@ function DecisionSection() {
 }
 
 function OperateSection() {
-  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><div className="operate-ladder"><article><i>01</i><div><h3>General Manager</h3><p>Every business has a strong general manager accountable for the whole.</p></div></article><article><i>02</i><div><h3>Operating Managers</h3><p>Operating managers run the work beneath them and make the standards real.</p></div></article><article><i>03</i><div><h3>Performance Pay</h3><p>Pay ties to performance, with commission-driven structures where better results mean higher earnings.</p></div></article></div><p className="operate-copy">We set the standards and direction. Managers run the business day to day, and they're rewarded for what they build.</p></div></section>;
+  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><div className="operate-ladder"><article><i>01</i><div><h3>General Manager</h3><p>Every business has a strong general manager. That person is accountable for the whole.</p></div></article><article><i>02</i><div><h3>Operating Managers</h3><p>Operating managers run the work beneath them. They make the standards real.</p></div></article><article><i>03</i><div><h3>Performance Pay</h3><p>Pay ties to performance. Commission-driven structures mean better results bring higher earnings.</p></div></article></div><p className="operate-copy">We set the standards and direction. Managers run the business day to day. They are rewarded for what they build.</p></div></section>;
 }
 
 function ExitSection() {
@@ -547,7 +547,7 @@ function LimitedPartnerSection() {
 }
 
 function GPAdvisorySection() {
-  return <section className="v3-section v3-copy-section" id="for-gps" aria-labelledby="for-gps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For GPs and advising</span><h2 id="for-gps-title">Operators first. Advisors to GPs and deal teams.</h2><p>On our own acquisitions, we operate as the general partner: sourcing disciplined opportunities, running deep due diligence across the business and its leadership, backing strong operators, and building a bigger, more profitable company with a clear exit path. Alongside our own portfolio, we advise other GPs, emerging funds, and family or operating groups on how to structure and position their funds and transactions, align capital with motivated buyers and partners, and execute cleanly from entry to exit.</p></div></section>;
+  return <section className="v3-section v3-copy-section" id="for-gps" aria-labelledby="for-gps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For GPs and advising</span><h2 id="for-gps-title">Operators first. Advisors to GPs and deal teams.</h2><p>On our own acquisitions, we operate as the general partner. We source disciplined opportunities and run deep due diligence across the business and its leadership.</p><p>We back strong operators and build a bigger, more profitable company with a clear exit path. Alongside our own portfolio, we advise other GPs, emerging funds, and family or operating groups.</p><p>We help structure and position funds and transactions, align capital with motivated buyers and partners, and execute cleanly from entry to exit.</p></div></section>;
 }
 
 function CodeFormationScene({ progress, staticScene }) {
