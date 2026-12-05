@@ -26,7 +26,7 @@ export default function BackgroundVideo({ clip, opacity = 0.3 }) {
 
   if (!clip) return null;
   return <div ref={box} className="bg-video" style={{ '--bg-opacity': opacity }} aria-hidden="true">
-    {clip.poster ? <img className="bg-video__poster" src={clip.poster} alt="" /> : null}
+    {clip.poster ? <img className="bg-video__poster" src={clip.poster} alt="" loading="lazy" decoding="async" /> : null}
     {!reduced && near && (clip.mp4 || clip.webm) ? <video ref={video} muted loop playsInline preload="metadata" poster={clip.poster || undefined}>
       {clip.webm ? <source src={clip.webm} type="video/webm" /> : null}
       {clip.mp4 ? <source src={clip.mp4} type="video/mp4" /> : null}

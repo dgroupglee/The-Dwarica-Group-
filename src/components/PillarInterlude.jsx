@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import BackgroundVideo from './BackgroundVideo';
+import { BACKGROUND_CLIPS } from '../data/backgrounds';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +23,10 @@ export default function PillarInterlude({ label = 'Continuity' }) {
   }, []);
 
   return <div ref={root} className="pillar-interlude" aria-label={label}>
+    <BackgroundVideo clip={BACKGROUND_CLIPS.procession} opacity={0.24} />
+    <div className="procession-motif" aria-hidden="true" role="presentation">
+      {[0, 1, 2, 3, 4].map((index) => <span className="procession-figure" key={index}><i /><b /><em /><u /></span>)}
+    </div>
     <div className="pillar-interlude__columns" aria-hidden="true">
       {['far', 'mid', 'near', 'near', 'mid', 'far'].map((tier, index) => <svg key={`${tier}-${index}`} className={`pillar-interlude__column pillar-interlude__column--${tier}`} viewBox="0 0 80 400"><use href="#column" /></svg>)}
     </div>

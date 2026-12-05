@@ -159,3 +159,8 @@ Reference:
 - [PASS] `npm run build`, `npm run copy-guard`, `npm run ui-guard`, and `npm run secret-scan`.
 - [WARN] Full `npm run verify` remains environment-limited because the bundled Playwright Chromium cannot launch in this sandbox.
 | 2026-12-04 | V3.4 sync mini-delegation added as an additive handoff. The original V3.4 document and approved GP/LP/advising copy remain unchanged; navy cleanup must distinguish legacy branding from legitimate product data and functional overlays. | docs/V3_4_CODEX_SYNC_MINI_DELEGATION.md | Next: sync the handoff commits to `v3-will`, then implement V3.4 in tiers. |
+## 2026-12-04 - V3.4 motif completion pass
+
+- Added an original CSS/SVG procession stand-in because the delegation replaces the old marching-flags scene and no licensed footage was supplied. Attached GIFs were treated as visual references only.
+- Added navy poster slots and documented future clip filenames: `opening-sky`, `procession`, `equity`, and `exit`, each with MP4/WebM plus WebP poster variants.
+- Added the six-column strategy colonnade, six-step compounding labels, scroll-linked horizon, exact V3.4 origin copy, and a closing-section height correction to remove the long blank end.
