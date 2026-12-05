@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const nodes = [
       { index: '01', title: 'Brokerage', meta: 'Fee income and private market liquidity', x: 50, y: 8 },
-      { index: '02', title: 'Acquisitions', meta: 'Capital deployment into real assets and operating companies', x: 76, y: 32 },
+      { index: '02', title: 'Acquisitions', meta: 'Capital deployment into real estate and operating companies', x: 76, y: 32 },
       { index: '03', title: 'Cash Flow', meta: 'Net operating returns and asset appreciation', x: 84, y: 62 },
       { index: '04', title: 'Markets', meta: 'Active positioning and cross-market yield', x: 68, y: 84 },
       { index: '05', title: 'AUM', meta: 'Compounding capital base across all strategies', x: 28, y: 76 }

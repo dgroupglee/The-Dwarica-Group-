@@ -22,7 +22,7 @@ export default function ManifestoSection() {
           <span>{expanded ? 'Close the statement' : 'Read the conviction'}</span>
           <span aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button>
-        {expanded ? <div className="manifesto-detail"><strong>Six operating lanes, one enduring standard.</strong><p>The Dwarica Group brings the same principal attention to real assets, operating businesses, liquid markets, luxury inventory, and strategic infrastructure. The system is designed to make each allocation more informed by the others.</p><a href="#capital-desk">Continue to the Allocation Desk →</a></div> : null}
+        {expanded ? <div className="manifesto-detail"><strong>Six operating lanes, one enduring standard.</strong><p>The Dwarica Group brings the same principal attention to real estate, operating businesses, liquid markets, luxury inventory, and strategic infrastructure. The system is designed to make each allocation more informed by the others.</p><a href="#capital-desk">Continue to the Allocation Desk →</a></div> : null}
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ export function initLenis() {
 
   const lenis = new Lenis({
     autoRaf: false,
-    lerp: 0.085,
+    lerp: 0.1,
     smoothWheel: true,
     syncTouch: false,
     wheelMultiplier: 0.9,

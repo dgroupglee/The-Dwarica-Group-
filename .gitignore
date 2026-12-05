@@ -1,3 +1,13 @@
 .vercel
-.env*
-node_modules
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+outputs/
+work/
+qa-output/
+.DS_Store
+supabase/.temp/
+*.log
+docs/reference/

@@ -1,29 +1,35 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/useAuth';
 import { useCart } from '../context/useCart';
 import { Button } from './ui/button';
+import DGMark from './DGMark';
+import { MARKETPLACE_ENABLED } from '../config/features';
 
 const navItems = [
+  { label: 'About', href: '/#about' },
   { label: 'Strategies', href: '/#strategies' },
-  { label: 'Engine', href: '/#compounding-engine' },
-  { label: 'Vision', href: '/#manifesto' },
-  { label: 'Capital Desk', href: '/#capital-desk' },
 ];
 
 export default function Navigation() {
+  const location = useLocation();
   const { savedItems, user } = useAuth();
   const { items: cartItems, setOpen: setCartOpen } = useCart();
   const authenticated = Boolean(user && !user.is_anonymous);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isFrontPage = location.pathname === '/';
+  const isMarketplace = location.pathname.startsWith('/market');
+  const headerRef = useRef(null);
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (event) => {
       if (event.key === 'Escape') { setMobileOpen(false); return; }
       if (event.key !== 'Tab') return;
-      const menu = document.getElementById('mobile-navigation');
+      const menu = document.getElementById('front-mobile-navigation') || document.getElementById('mobile-navigation');
       const focusable = menu ? [...menu.querySelectorAll('a, button')].filter((item) => !item.disabled) : [];
       if (!focusable.length) return;
       const first = focusable[0];
@@ -32,8 +38,73 @@ export default function Navigation() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!isFrontPage) return undefined;
+    const syncScrollState = () => headerRef.current?.classList.toggle('is-scrolled', window.scrollY > 24);
+    syncScrollState();
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', syncScrollState);
+  }, [isFrontPage]);
+
+  if (isFrontPage) {
+    return (
+      <header ref={headerRef} className="front-nav">
+        <div className="front-nav__inner">
+          <Link to="/" className="front-nav__brand" aria-label="The Dwarica Group home">
+            <DGMark className="front-nav__mark" color="#5588c2" data-opening-header-mark="true" />
+            <span className="front-nav__wordmark">The Dwarica Group</span>
+            <span className="front-nav__short-name">DG</span>
+          </Link>
+          <span className="front-nav__section-indicator" data-front-section-indicator aria-hidden="true">
+            00 / THE DWARICA GROUP
+          </span>
+          <nav className="front-nav__links" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#strategies">Strategies</a>
+            {MARKETPLACE_ENABLED ? <Link className="front-nav__market" to="/market">Marketplace</Link> : null}
+            <Link to="/lp-portal">LP Portal</Link>
+            <Link to={authenticated ? '/portal' : '/auth/login'}>{authenticated ? 'Dashboard' : 'Login'}</Link>
+          </nav>
+          <button
+            type="button"
+            className="front-nav__toggle"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="front-mobile-navigation"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+        <AnimatePresence initial={false}>
+          {mobileOpen ? (
+            <motion.nav
+              id="front-mobile-navigation"
+              className="front-nav__mobile"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24 }}
+            >
+              <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
+              <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
+              {MARKETPLACE_ENABLED ? <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link> : null}
+              <Link to="/lp-portal" onClick={() => setMobileOpen(false)}>LP Portal</Link>
+              <Link to={authenticated ? '/portal' : '/auth/login'} onClick={() => setMobileOpen(false)}>{authenticated ? 'Dashboard' : 'Login'}</Link>
+            </motion.nav>
+          ) : null}
+        </AnimatePresence>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--canvas)]/80 backdrop-blur-xl">
@@ -60,7 +131,7 @@ export default function Navigation() {
         </nav>
 
         <div className="flex items-center gap-2 md:gap-3">
-          <Link to="/market" aria-label="Marketplace" className="inline-flex h-9 items-center border border-[var(--silver)]/50 bg-zinc-950/50 px-2.5 text-[9px] font-medium uppercase tracking-[0.16em] text-white no-underline transition hover:border-[var(--silver)] hover:bg-zinc-900 md:hidden">Market</Link>
+          {MARKETPLACE_ENABLED ? <Link to="/market" aria-label="Marketplace" className="inline-flex h-9 items-center border border-[var(--silver)]/50 bg-zinc-950/50 px-2.5 text-[9px] font-medium uppercase tracking-[0.16em] text-white no-underline transition hover:border-[var(--silver)] hover:bg-zinc-900 md:hidden">Market</Link> : null}
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center border border-white/10 text-white transition hover:border-[var(--silver)] hover:text-[var(--silver)] md:hidden"
@@ -75,19 +146,21 @@ export default function Navigation() {
               {!mobileOpen ? <motion.path d="M4 17H20" animate={{ pathLength: 1 }} /> : null}
             </svg>
           </button>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            aria-label={`Open allocation cart, ${cartItems.length} selected items`}
-            title="Open allocation cart"
-            className="private-vault-access relative inline-flex h-10 w-10 items-center justify-center border border-white/10 bg-white/0 text-white transition hover:border-[var(--silver)] hover:text-[var(--silver)] md:h-11 md:w-11"
-          >
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-              <path d="M4 8.5h16v11H4zM6.5 8.5V6.8A2.8 2.8 0 0 1 9.3 4h5.4a2.8 2.8 0 0 1 2.8 2.8v1.7M9 12h6M9 15h6" />
-            </svg>
-            {cartItems.length > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--silver)] px-1 text-[8px] font-semibold text-[var(--canvas)] md:h-5 md:min-w-5 md:text-[9px]">{cartItems.length}</span> : null}
-          </button>
-          <Button
+          {isMarketplace ? (
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open allocation cart, ${cartItems.length} selected items`}
+              title="Open allocation cart"
+              className="private-vault-access relative inline-flex h-10 w-10 items-center justify-center border border-white/10 bg-white/0 text-white transition hover:border-[var(--silver)] hover:text-[var(--silver)] md:h-11 md:w-11"
+            >
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <path d="M4 8.5h16v11H4zM6.5 8.5V6.8A2.8 2.8 0 0 1 9.3 4h5.4a2.8 2.8 0 0 1 2.8 2.8v1.7M9 12h6M9 15h6" />
+              </svg>
+              {cartItems.length > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--silver)] px-1 text-[8px] font-semibold text-[var(--canvas)] md:h-5 md:min-w-5 md:text-[9px]">{cartItems.length}</span> : null}
+            </button>
+          ) : null}
+          {MARKETPLACE_ENABLED ? <Button
             render={
               <Link
                 to="/market"
@@ -101,7 +174,7 @@ export default function Navigation() {
             nativeButton={false}
           >
             Marketplace
-          </Button>
+          </Button> : null}
         </div>
       </div>
       <AnimatePresence initial={false}>
@@ -125,7 +198,7 @@ export default function Navigation() {
                   {item.label}
                 </Link>
               ))}
-              <Link to="/market" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-[var(--silver)]">Marketplace</Link>
+              {MARKETPLACE_ENABLED ? <Link to="/market" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-[var(--silver)]">Marketplace</Link> : null}
               <Link to="/portal" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-white/70 transition hover:text-[var(--silver)]">Private Portal</Link>
               <Link to="/lp-portal" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-white/70 transition hover:text-[var(--silver)]">LP Portal</Link>
               {authenticated ? <Link to="/house-view" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-white/70 transition hover:text-[var(--silver)]">House View</Link> : null}

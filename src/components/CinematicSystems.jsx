@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ESCROW_COPY_LIVE } from '../config/escrow';
 
 export function CinematicInteractionSystems() {
   useEffect(() => {
@@ -68,6 +69,7 @@ export function TelemetryDrawer({ item, onClose, category = 'Private asset' }) {
           {Object.entries(item).filter(([key]) => !['id', 'detail', 'model', 'name'].includes(key) && typeof item[key] !== 'object').slice(0, 8).map(([key, value]) => <div key={key}><span>{key.replaceAll('_', ' ')}</span><strong>{String(value || 'On file')}</strong></div>)}
         </div>
         <p className="telemetry-drawer-detail">{item.detail || 'Complete provenance, service, and delivery intelligence is held in the private desk file.'}</p>
+        {ESCROW_COPY_LIVE ? <div className="buy-through-escrow-panel"><strong>Buy through escrow</strong><ol><li>You choose or ask us to source it.</li><li>Payment is held by a licensed escrow provider.</li><li>You receive and inspect the piece.</li><li>Funds are released when you approve.</li></ol><a href="/terms">Terms of Sale</a></div> : null}
         <div className="telemetry-drawer-status"><span className="telemetry-pulse" /> Desk record available / principal review on request</div>
       </motion.aside>
     </motion.div> : null}

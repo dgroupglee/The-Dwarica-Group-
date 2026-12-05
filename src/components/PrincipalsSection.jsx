@@ -1,12 +1,22 @@
-import { useRef } from 'react';
-
-
 const principals = [
-  { initial: 'W', name: 'William Dwarica', role: 'Co-Founding Managing Principal / Chief Executive & Deal Architect', copy: 'William leads the firm’s strategic architecture across acquisitions, real estate, private ownership, and operational roll-ups. His role is to identify where capital can become durable value, then shape the structure, execution path, and long-term platform logic around that opportunity.' },
-  { initial: 'D', name: 'Dion Dwarica', role: 'Co-Founding Managing Principal / Chief Investment Officer', copy: 'Dion leads the firm’s market intelligence, risk lens, and capital deployment tempo across liquid markets, alternative assets, and monetization channels. He connects operational awareness with market timing so the platform can move decisively without losing discipline.' },
+  { id: 'william', name: 'William Dwarica', label: '09 / WILLIAM DWARICA', className: 'jc-principal--william' },
+  { id: 'dion', name: 'Dion Dwarica', label: '10 / DION DWARICA', className: 'jc-principal--dion' },
 ];
 
 export default function PrincipalsSection() {
-  const root = useRef(null);
-  return <section ref={root} id="principals" className="principals-section"><div className="section-frame"><span className="section-kicker">Principal leadership / dual-principal engine</span><h2 className="section-title">Two mandates. One operating standard.</h2><p className="principals-intro">The firm is led by two principals with different but complementary mandates: one focused on deal architecture, operating expansion, and acquisition execution; the other focused on market intelligence, risk calibration, and capital timing. Together, they create a single decision-making framework that spans every vertical and every stage of the investment cycle.</p><p className="principals-intro">That continuity matters. The same principals who assess the opportunity are the ones who guide deployment, capital structure, asset management, and long-term portfolio direction. It keeps the platform coherent, responsive, and accountable.</p><div className="principals-grid">{principals.map((principal) => <article data-scroll-reveal className="principal-card" key={principal.name}><span className="principal-initial">{principal.initial}</span><span className="principal-label">{principal.role}</span><h3>{principal.name}</h3><p>{principal.copy}</p></article>)}</div></div></section>;
+  return principals.map(({ id, name, label, className }) => (
+    <section
+      className={`jc-principal ${className}`}
+      id={id}
+      key={id}
+      data-section-label={label}
+      aria-labelledby={`jc-principal-title-${id}`}
+    >
+      <div className="jc-principal__content" data-front-reveal>
+        <span className="jc-principal__role">Co-founder and Principal</span>
+        <h2 id={`jc-principal-title-${id}`}>{name}</h2>
+        <div className="jc-principal__photo-slot" data-photo-slot={id} hidden />
+      </div>
+    </section>
+  ));
 }
