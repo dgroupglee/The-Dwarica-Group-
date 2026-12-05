@@ -164,3 +164,9 @@ Reference:
 - Added an original CSS/SVG procession stand-in because the delegation replaces the old marching-flags scene and no licensed footage was supplied. Attached GIFs were treated as visual references only.
 - Added navy poster slots and documented future clip filenames: `opening-sky`, `procession`, `equity`, and `exit`, each with MP4/WebM plus WebP poster variants.
 - Added the six-column strategy colonnade, six-step compounding labels, scroll-linked horizon, exact V3.4 origin copy, and a closing-section height correction to remove the long blank end.
+# 2026-12-05 — V3.5 audit and boundary log
+
+- The prior V3.4 release reached `v3-will` at `f4c1383` and `main` at `0b59bce`; this occurred before the V3.5 boundary was supplied. No rollback or production redeploy was performed in this pass.
+- `origin/v3-dion` does not exist after fetch, so Dion integration is blocked without guessing. No integration branch was created.
+- Removed public operating-manager, general-manager, performance-pay, commission-driven, and passive-result wording. Added the five-to-ten-times ambition as a goal only; counsel review remains required.
+- Added the Rule 506(c) investor legend as public copy; counsel review remains required.

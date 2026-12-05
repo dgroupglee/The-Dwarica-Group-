@@ -29,7 +29,6 @@ export default function RealAssetsSection() {
           </article>
         ))}
       </div>
-      <p className="jc-assets__counsel">New York real estate counsel to review before publication.</p>
     </section>
   );
 }

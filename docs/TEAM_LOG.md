@@ -43,3 +43,7 @@ Resolve conflicts on `v3-dion`. Do not merge into `v3`; William decides whether 
 - Never work in the same file concurrently. Push only `v3` or `v3-will`; Dion pushes `v3-dion` from his own workflow.
 - Tier 1 handoff docs are committed locally on `v3-will` but not pushed. The exact V3.4 delegation contains the literal secret-scan regex and causes the required staged-diff scan to match; `docs/BUILD_LOG.md` records the blocked push. Unrelated existing worktree changes are excluded.
 | 2026-12-04 | `v3-will` | Additive Codex/Mac Mini sync handoff recorded; no shared source files changed. | `docs/V3_4_CODEX_SYNC_MINI_DELEGATION.md`, `docs/BUILD_LOG.md`, `docs/TEAM_LOG.md` | Next: push the pending local V3.4 handoff commits, then begin Tier 2 implementation. |
+# 2026-12-05 — V3.5 finish pass
+
+Changed `package.json` to add consolidated guard and CI QA entry points; removed prohibited public operating-manager/performance-pay copy and gated investor sections. No protected auth, portal, admin, or Supabase code changed.
+

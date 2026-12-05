@@ -1,9 +1,9 @@
 import { frontRevealDelay } from '../motion/frontMotion';
 
 const managementStructure = [
-  'A general manager in the seat.',
-  'Operating managers beneath them.',
-  'Commission pay where a role sells.',
+  'Clear ownership for the whole business.',
+  'Leaders close to the work.',
+  'Written standards and direct accountability.',
 ];
 
 export default function OperatingPhilosophySection() {
@@ -36,7 +36,7 @@ export default function OperatingPhilosophySection() {
         <h3>Care is a people business.</h3>
         <p>
           When we acquire a care business, we build the team around it: direct support professionals for daily living,
-          meals, and personal care, led by managers and a general manager.
+          meals, and personal care, led by an accountable care team.
         </p>
         <span className="jc-operating__note">
           Care businesses are licensed and regulated. Ownership changes require approval.
@@ -44,7 +44,7 @@ export default function OperatingPhilosophySection() {
       </div>
       <p className="jc-operating__financial" data-front-reveal>
         <span className="jc-kicker">Financial services</span>
-        Sales-driven businesses are built on commission, run by managers.
+        Sales-driven businesses are built on clear standards and accountable leadership.
       </p>
     </section>
   );

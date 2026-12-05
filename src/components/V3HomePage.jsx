@@ -9,7 +9,7 @@ import Term from './Term';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
 import useMappedScrollValue from '../motion/useMappedScrollValue';
 import '../v3-home.css';
-import { MARKETPLACE_ENABLED } from '../config/features';
+import { MARKETPLACE_ENABLED, INVESTOR_SECTIONS_ENABLED } from '../config/features';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScrollEngine } from '../utils/scrollEngine';
@@ -535,7 +535,7 @@ function DecisionSection() {
 }
 
 function OperateSection() {
-  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><div className="operate-ladder"><article><i>01</i><div><h3>General Manager</h3><p>Every business has a strong general manager. That person is accountable for the whole.</p></div></article><article><i>02</i><div><h3>Operating Managers</h3><p>Operating managers run the work beneath them. They make the standards real.</p></div></article><article><i>03</i><div><h3>Performance Pay</h3><p>Pay ties to performance. Commission-driven structures mean better results bring higher earnings.</p></div></article></div><p className="operate-copy">We set the standards and direction. Managers run the business day to day. They are rewarded for what they build.</p></div></section>;
+  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><p className="operate-copy">We set the direction, study the work closely, and give capable leaders room to execute. Clear ownership, direct conversations, and written standards keep each business moving.</p></div></section>;
 }
 
 function ExitSection() {
@@ -543,7 +543,7 @@ function ExitSection() {
 }
 
 function LimitedPartnerSection() {
-  return <section className="v3-section v3-copy-section" id="for-lps" aria-labelledby="for-lps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For LPs</span><h2 id="for-lps-title">What our partners can expect.</h2><p>A limited partner, or LP, brings capital and trusts us to do the work. We owe that trust four things. A disciplined price. A deep check on the business before we commit. A clear plan for how each investment ends. And plain words about how it's going.</p><p className="investor-legend">{'{{COUNSEL_LEGEND}}'}</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></section>;
+  return <section className="v3-section v3-copy-section" id="for-lps" aria-labelledby="for-lps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For LPs</span><h2 id="for-lps-title">What our partners can expect.</h2><p>A limited partner, or LP, brings capital and trusts us to do the work. We owe that trust four things. A disciplined price. A deep check on the business before we commit. A clear plan for how each investment ends. And plain words about how it's going.</p><p className="investor-legend">Securities are offered only to verified accredited investors under Rule 506(c) of Regulation D. Nothing on this site is an offer or a solicitation.</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></section>;
 }
 
 function GPAdvisorySection() {
@@ -831,17 +831,15 @@ export default function V3HomePage() {
         <DiligenceSection />
         <PrinciplesSection />
         {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}
-        <InvestorsSection />
-        <LimitedPartnerSection />
-        <GPAdvisorySection />
+        {INVESTOR_SECTIONS_ENABLED ? <><InvestorsSection /><LimitedPartnerSection /><GPAdvisorySection /></> : null}
         <PillarInterlude label="One compounding system" />
         <TeamSection />
         <BusinessOwnersSection />
         <div id="contact"><CapitalDesk /></div>
         <footer className="v3-footer"><FooterColonnade /><div className="v3-wrap footer-grid">
           <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong><p className="footer-motto">{V3_MOTTO}</p></div>
-          <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
-          <p>Legal disclaimer pending counsel.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>
+          <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a>{MARKETPLACE_ENABLED ? <Link to="/market">Marketplace</Link> : null}<Link to="/lp-portal">LP Portal</Link></nav>
+          <p>Nothing on this site is an offer or a solicitation.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>
         </div></footer>
       </div>
     </div>

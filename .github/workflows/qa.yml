@@ -1,0 +1,23 @@
+name: V3.5 QA
+on:
+  push:
+    branches: [v3-will, v3-dion, v3-integration]
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run guards
+      - run: npm run qa:ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-output, path: qa-output/, retention-days: 14 }

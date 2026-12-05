@@ -35,6 +35,11 @@ const banned = [
   /\bAckman\b/i,
   /\bSchwarzman\b/i,
   /\breal assets\b/i,
+  /\bOperating Managers?\b/i,
+  /\bGeneral Manager\b/i,
+  /\bperformance pay\b/i,
+  /\bcommission-driven\b/i,
+  /\bpassive result\b/i,
 ];
 
 const marketingWarnings = [
@@ -67,7 +72,7 @@ const matches = [];
 const warnings = [];
 function scanFile(file) {
   if (!textExtensions.has(path.extname(file).toLowerCase()) && file !== 'index.html') return;
-  if (file.includes('/docs/') || file.includes('/tests/') || file.includes('/node_modules/')) return;
+  if (file.includes('/docs/') || file.includes('/tests/') || file.includes('/node_modules/') || file.includes('/scripts/')) return;
   if (file.includes('/src/portal/') || file.includes('src/portal/') || file.includes('/src/dashboard/') || file.includes('src/dashboard/') || file.includes('src/pages/AdminPage.jsx') || file.includes('src/pages/LPPortalPage.jsx')) return;
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {

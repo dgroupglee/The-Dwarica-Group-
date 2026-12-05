@@ -53,3 +53,13 @@ Required dev URL: `http://127.0.0.1:5173/`. Verify it returns HTTP 200 before re
 - V3.3 delegation, PE transcripts, Jesko screenshots, licensed/original clips and credits, optional rendered pillar assets.
 - Bios and factual details, copy/motto approval, verification of historical references, counsel review, and the iPhone Safari check.
 - Direction on the strict push-gate collision described above; do not deploy production.
+# V3.5 boundary handoff
+
+Previous pre-V3.4 main commit: `cfead97dd059ca8a3a68271aaf3936425ad867a9`.
+
+Rollback command: `git push origin rollback/pre-v34-main`.
+
+If rollback is approved: Vercel dashboard, Deployments, previous production deployment, Promote to Production.
+
+V3.5 preview: not verified; no branch preview URL was available in this sandbox.
+
