@@ -25,30 +25,30 @@ const V3_MOTTO = 'Own it. Grow it. Pass it on.';
 const strategies = [
   {
     title: 'Commercial Real Estate',
-    detail: 'Commercial buildings. Retail centers and malls. Commercial lots and land. Industrial properties.',
+    detail: 'Commercial buildings. Retail centers and malls. Commercial lots and land. Industrial properties and other property.',
     whyBackUs: 'real-estate',
   },
   {
     title: 'Residential Real Estate',
-    detail: 'Homes, duplexes, small buildings, and land.',
+    detail: 'Single-family houses. Duplexes. Institutional residential properties.',
     whyBackUs: 'real-estate',
   },
   {
     title: 'Private Equity and Acquisitions',
-    detail: 'We buy profitable small and mid-sized companies. We hire strong leaders and help them grow.',
+    detail: 'We acquire profitable small and mid-sized businesses, install management, and scale them. Sectors we target include automotive, watches and jewelry, HVAC and home services, home care and healthcare, assisted living, restaurants, commercial cleaning, modeling agencies, recording studios, and lending.',
     whyBackUs: 'private-equity',
   },
   {
     title: 'Watches and Fine Jewelry',
-    detail: 'We source watches and fine jewelry through a trade network. New York State licenses and private sourcing.',
+    detail: 'Luxury timepieces and fine jewelry, sourced through our trade network. Members see full detail on every piece.',
   },
   {
     title: 'Capital Markets',
-    detail: <>We review secondary interests, including a transfer of an <Term term="lp">LP</Term> stake before a fund ends. We check price, cash flow, ownership, and terms.</>,
+    detail: <>Liquid markets reward process over opinion. Our approach rests on three disciplines. Liquidity structure: know how fast you can exit before you enter. Disciplined execution: size every position to its risk and follow written rules, not impulses. Risk management: decide the loss you'll accept before you take the position, and protect capital first.</>,
   },
   {
     title: 'Luxury Automotive',
-    detail: 'Luxury cars, sourced with care.',
+    detail: 'Luxury and exotic vehicles, sourced and brokered with discretion.',
   },
 ];
 
@@ -92,10 +92,12 @@ const principleChapters = [
 ];
 
 const compoundingSteps = [
-  { title: '01 Buy.', body: 'We acquire strong businesses in the same industry.' },
-  { title: '02 Combine.', body: <>We bring them under one team and one set of systems. That larger company is the <Term term="platform">platform</Term>.</> },
-  { title: '03 Grow.', body: 'A larger company can win bigger customers and run more efficiently.' },
-  { title: '04 Hold.', body: <>We keep building, and we decide with our partners what's next. The <Term term="exit">exit</Term> is that choice.</> },
+  { title: 'Buy', body: 'We acquire strong businesses in the same industry.' },
+  { title: 'Combine', body: <>We bring them under one team and one set of systems. That larger company is the <Term term="platform">platform</Term>.</> },
+  { title: 'Grow', body: 'A larger company can win bigger customers and run more efficiently.' },
+  { title: 'Reinvest', body: 'Cash flow goes back into the next step of growth and the next business.' },
+  { title: 'Hold', body: 'We keep building with patience and stay close to the operators doing the work.' },
+  { title: "Decide what's next", body: <>We decide with our partners whether to keep building or choose the next owner. The <Term term="exit">exit</Term> is that choice.</> },
 ];
 
 function ColumnSymbolDefinitions() {
@@ -188,6 +190,7 @@ function OpeningSequence() {
         },
       })
         .to('.opening-sky', { yPercent: -12 }, 0.1)
+        .fromTo('.opening-horizon', { yPercent: 35, opacity: 0.2 }, { yPercent: -8, opacity: 0.85 }, 0.12)
         .fromTo('.opening-platform', { yPercent: 30 }, { yPercent: 0 }, 0.1)
         .to('.opening-watermark', { opacity: 0.08 }, 0.2);
     }, wrapperRef);
@@ -247,7 +250,7 @@ function OpeningSequence() {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
-          <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div></div>
+          <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div><div className="opening-horizon" /></div>
           <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
           <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
           <div className="opening-lockup">
@@ -271,7 +274,7 @@ function OpeningSequence() {
   return (
     <section ref={wrapperRef} className="opening" aria-label="The Dwarica Group">
       <div className="opening-stage">
-        <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div></div>
+        <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div><div className="opening-horizon" /></div>
         <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
         <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
         <div className="opening-colonnade" aria-hidden="true">
@@ -366,10 +369,11 @@ function AboutSection() {
         <div className="about-grid">
           <header><span className="v3-kicker">About</span></header>
           <div>
-            <h2 id="about-title" className="pull-quote">We're two brothers from New York, and we hold one conviction above the rest: time is money, and money is time.</h2>
+            <h2 id="about-title" className="pull-quote">A family firm built to leave something behind.</h2>
             <div className="about-copy">
-              <p>Money buys time. Time is the one thing you never get back. That idea runs The Dwarica Group. It decides where we put capital, who we trust to run what we own, and how long we're willing to wait.</p>
-              <p>We're building a private equity holding company that acquires and grows businesses and property with the patience of owners. The goal is a firm that outlives any single deal, and a name that means something: Dwarica.</p>
+              <p>The Dwarica Group began with two brothers and a plain idea: own what is real and grow it for a long time. That means private equity, property, and the businesses we're building toward.</p>
+              <p>We buy carefully. We learn a business before we change it. We put strong people in charge, and we decide how an investment ends before we begin it.</p>
+              <p>Some of what we build will help put families in homes. Some will become companies another owner is proud to take over. All of it is meant to outlast us.</p>
             </div>
           </div>
         </div>
@@ -491,6 +495,20 @@ function StrategiesSection() {
   );
 }
 
+function StrategyColonnade() {
+  const root = useRef(null);
+  useLayoutEffect(() => {
+    if (!root.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    initScrollEngine();
+    const context = gsap.context(() => {
+      const columns = gsap.utils.toArray('.strategy-colonnade__column');
+      gsap.fromTo(columns, { yPercent: 34, opacity: 0.45 }, { yPercent: -12, opacity: (index) => index === 0 ? 1 : 0.45, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
+    }, root);
+    return () => context.revert();
+  }, []);
+  return <section ref={root} className="strategy-colonnade" aria-label="Six strategies in a Doric colonnade"><div className="strategy-colonnade__stage"><div className="strategy-colonnade__columns">{strategies.map((strategy, index) => <div className="strategy-colonnade__item" key={strategy.title}><svg className="strategy-colonnade__column" viewBox="0 0 80 400" aria-hidden="true"><use href="#column" /></svg><span>{String(index + 1).padStart(2, '0')} {strategy.title}</span></div>)}</div><p>Six lanes. One operating standard.</p></div></section>;
+}
+
 const privateEquityCards = [
   ['Buy well.', 'The price we pay shapes everything after it. Overpay, and you can own a good business for years and still be let down. We hold the line on price.'],
   ['Know the business.', 'The numbers are the starting point. We study the industry, how cash really moves, what the business owes, and the people who run it.'],
@@ -548,7 +566,7 @@ function CodeFormationScene({ progress, staticScene }) {
 
   useMotionValueEvent(progress, 'change', (value) => {
     if (staticScene) return;
-    const next = value < 0.55 ? 0 : value < 0.8 ? 1 : value < 0.9 ? 2 : 3;
+    const next = Math.min(compoundingSteps.length - 1, Math.floor(Math.max(0, value) * compoundingSteps.length));
     setStepIndex((current) => current === next ? current : next);
   });
 
@@ -559,7 +577,7 @@ function CodeFormationScene({ progress, staticScene }) {
         <h2 id="compounding-title">How capital compounds.</h2>
         <p className="compounding-subline">The <Term term="roll-up">roll-up</Term>.</p>
         <div className="compounding-static-formation" aria-hidden="true">
-          {[0, 1, 2, 3].map((index) => <StandardIcon className="compounding-standard" key={index} />)}
+          {compoundingSteps.map((step) => <StandardIcon className="compounding-standard" key={step.title} />)}
           <StandardIcon className="compounding-banner" />
         </div>
         <ol className="compounding-static-steps">
@@ -800,6 +818,7 @@ export default function V3HomePage() {
         <AboutSection />
         <PillarInterlude label="Lead from the front" />
         <StrategiesSection />
+        <StrategyColonnade />
         <PrivateEquitySection />
         <DecisionSection />
         <OperateSection />
