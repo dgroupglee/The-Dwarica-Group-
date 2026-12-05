@@ -16,6 +16,7 @@ import { initScrollEngine } from '../utils/scrollEngine';
 import BackgroundVideo from './BackgroundVideo';
 import PillarInterlude from './PillarInterlude';
 import { BACKGROUND_CLIPS } from '../data/backgrounds';
+import PillarScrollRail from './PillarScrollRail';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -246,7 +247,7 @@ function OpeningSequence() {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
-          <div className="opening-sky" aria-hidden="true" />
+          <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div></div>
           <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
           <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
           <div className="opening-lockup">
@@ -270,7 +271,7 @@ function OpeningSequence() {
   return (
     <section ref={wrapperRef} className="opening" aria-label="The Dwarica Group">
       <div className="opening-stage">
-        <div className="opening-sky" aria-hidden="true" />
+        <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div></div>
         <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
         <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
         <div className="opening-colonnade" aria-hidden="true">
@@ -365,10 +366,10 @@ function AboutSection() {
         <div className="about-grid">
           <header><span className="v3-kicker">About</span></header>
           <div>
-            <h2 id="about-title" className="pull-quote">The Dwarica Group is a family firm that buys good businesses and real estate, and builds them into something that lasts.</h2>
+            <h2 id="about-title" className="pull-quote">We're two brothers from New York, and we hold one conviction above the rest: time is money, and money is time.</h2>
             <div className="about-copy">
-              <p>We're two brothers from New York. We acquire profitable companies, put strong people in charge, and grow them. We also invest in real estate, and we trade watches, fine jewelry, and luxury vehicles through a network we've built.</p>
-              <p>We study the leaders who built things that lasted, and we hold ourselves to their standard. Our goal is a firm that our families and our partners can stand on for generations.</p>
+              <p>Money buys time. Time is the one thing you never get back. That idea runs The Dwarica Group. It decides where we put capital, who we trust to run what we own, and how long we're willing to wait.</p>
+              <p>We're building a private equity holding company that acquires and grows businesses and property with the patience of owners. The goal is a firm that outlives any single deal, and a name that means something: Dwarica.</p>
             </div>
           </div>
         </div>
@@ -513,6 +514,10 @@ const decisionQuestions = [
 
 function DecisionSection() {
   return <section className="v3-section v3-copy-section" id="how-we-decide" aria-labelledby="how-we-decide-title"><div className="v3-wrap"><span className="v3-kicker">How we decide</span><h2 id="how-we-decide-title">How we decide.</h2><div className="v3-stepped-list">{decisionQuestions.map(([question, answer], index) => <article key={question}><span>0{index + 1}</span><div><h3>{question}</h3><p>{answer}</p></div></article>)}</div><p className="v3-section-close">We check all five before we commit. If an answer is unclear, we keep asking.</p></div></section>;
+}
+
+function OperateSection() {
+  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><div className="operate-ladder"><article><i>01</i><div><h3>General Manager</h3><p>Every business has a strong general manager accountable for the whole.</p></div></article><article><i>02</i><div><h3>Operating Managers</h3><p>Operating managers run the work beneath them and make the standards real.</p></div></article><article><i>03</i><div><h3>Performance Pay</h3><p>Pay ties to performance, with commission-driven structures where better results mean higher earnings.</p></div></article></div><p className="operate-copy">We set the standards and direction. Managers run the business day to day, and they're rewarded for what they build.</p></div></section>;
 }
 
 function ExitSection() {
@@ -788,6 +793,7 @@ export default function V3HomePage() {
   return (
     <div className="v3-public-home">
       <ColumnSymbolDefinitions />
+      <PillarScrollRail />
       <PageSectionMotion />
       <OpeningSequence />
       <div className="v3-content-flow">
@@ -796,7 +802,7 @@ export default function V3HomePage() {
         <StrategiesSection />
         <PrivateEquitySection />
         <DecisionSection />
-        <span id="operate" className="anchor-alias" aria-hidden="true" />
+        <OperateSection />
         <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
           <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} sectionClassName="grow-chapters" /></div>
         </section>
@@ -806,7 +812,6 @@ export default function V3HomePage() {
         <DiligenceSection />
         <PrinciplesSection />
         {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}
-        <EscrowSection />
         <InvestorsSection />
         <LimitedPartnerSection />
         <GPAdvisorySection />

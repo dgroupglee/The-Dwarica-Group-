@@ -34,6 +34,8 @@ Resolve conflicts on `v3-dion`. Do not merge into `v3`; William decides whether 
 
 ## Coordination
 
+- 2026-12-04: Planned additive legacy color guard and V3.4 cloud/pillar rail work; no auth, portal, Supabase, or environment files changed.
+
 - Log a line here before changing `App.jsx`, `Navigation.jsx`, `index.css`, or `package.json`.
 - 2026-12-04: Planned shared home-navigation change for V3.4 marketplace flag; `/market` routes and marketplace components remain untouched.
 - 2026-12-04: Planned shared package change to add GSAP for the V3.4 scroll engine; authentication, portal, marketplace, and Supabase code remain untouched.

@@ -13,6 +13,7 @@
     "qa:portal": "node tests/portal-closure.mjs",
     "copy-guard": "node scripts/copy-guard.mjs",
     "secret-scan": "node scripts/secret-scan.mjs",
+  "guard:legacy": "node scripts/legacy-guard.mjs",
     "ui-guard": "node scripts/ui-guard.mjs",
     "readability": "node scripts/readability.mjs",
     "qa:v31": "node tests/v31-qa.mjs",
