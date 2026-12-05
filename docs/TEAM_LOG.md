@@ -50,3 +50,6 @@ Changed `package.json` to add consolidated guard and CI QA entry points; removed
 # 2026-12-05 — visual cut rule
 
 Removed the self-generated procession figures and procession background slot from `v3-will`; retained the navy atmosphere and Doric pillar motion. Audited remote branches; `origin/v3-dion` is absent.
+# 2026-12-05 — V3.6 public claims guard
+
+Added `scripts/public-claims-guard.mjs` and wired `guard:claims` into `verify`. This is an additive public-copy check; marketplace, portal, admin, authentication, and Supabase code remain untouched.

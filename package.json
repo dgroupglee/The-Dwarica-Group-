@@ -16,6 +16,7 @@
     "quote-guard": "node scripts/quote-guard.mjs",
     "image-guard": "node scripts/image-guard.mjs",
     "credits-guard": "node scripts/credits-guard.mjs",
+    "guard:claims": "node scripts/public-claims-guard.mjs",
     "guards": "npm run copy-guard && npm run ui-guard && npm run quote-guard && npm run legacy:guard && npm run image-guard && npm run credits-guard && npm run secret-scan && npm run gif-guard",
     "legacy:guard": "node scripts/legacy-guard.mjs",
     "gif-guard": "node scripts/gif-guard.mjs",
@@ -25,7 +26,7 @@
     "readability": "node scripts/readability.mjs",
     "qa:v31": "node tests/v31-qa.mjs",
     "qa:blank": "node --experimental-strip-types tests/blank-scroll.spec.ts",
-    "verify": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs && npm run guard:claims",
     "qa:v3": "node tests/v3-closure.mjs",
     "qa:lighthouse": "lighthouse ${BASE_URL:-http://127.0.0.1:8123} --output=json --output=html --output-path=outputs/lighthouse --chrome-flags=\"--headless\""
   },

@@ -174,3 +174,6 @@ Reference:
 
 - Removed the generated procession/marching-person motif and its background slot. V3.5 motion remains limited to navy sky, horizon, atmospheric layers, and roof-free Doric pillars. No soldier, crowd, or generic GIF/video loop is permitted.
 - Overnight audit found no `origin/v3-dion`; all available remote branches and commits were inspected. No Dion work was silently assumed or integrated.
+# 2026-12-05 — V3.6 public claims guard
+
+- Added the V3.6 public claims guard for homepage source. It rejects dollar amounts, return/safety promises, and specified banned terms while excluding marketplace, portal, admin, authentication, and catalog surfaces.
