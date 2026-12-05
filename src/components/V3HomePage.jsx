@@ -263,7 +263,7 @@ function OpeningSequence() {
             <div className="opening-colonnade-layer opening-colonnade-layer--front"><ColumnLayer count={2} /></div>
           </div>
           <div className="opening-static-claim">
-            <h2 className="opening-static-headline">Six strategies. One compounding system.</h2>
+            <h2 className="opening-static-headline">A friendly firm built to leave something behind.</h2>
             <p className="opening-motto">{V3_MOTTO}</p>
           </div>
         </div>
@@ -302,10 +302,10 @@ function OpeningSequence() {
             <p>PRIVATE EQUITY HOLDING COMPANY</p>
           </motion.div>
         </div>
-        <motion.h2 className="opening-headline" aria-label="Six strategies. One compounding system.">
-          <motion.span style={{ x: leftX, opacity: headlineOpacity }} data-opening-animated="headline-left">Six strategies.</motion.span>
-          <motion.span style={{ x: rightX, opacity: headlineOpacity }} data-opening-animated="headline-middle">One compounding</motion.span>
-          <motion.span style={{ y: bottomY, opacity: headlineOpacity }} data-opening-animated="headline-bottom">system.</motion.span>
+        <motion.h2 className="opening-headline" aria-label="A friendly firm built to leave something behind.">
+          <motion.span style={{ x: leftX, opacity: headlineOpacity }} data-opening-animated="headline-left">A friendly firm</motion.span>
+          <motion.span style={{ x: rightX, opacity: headlineOpacity }} data-opening-animated="headline-middle">built to leave</motion.span>
+          <motion.span style={{ y: bottomY, opacity: headlineOpacity }} data-opening-animated="headline-bottom">something behind.</motion.span>
         </motion.h2>
         <motion.p className="opening-motto" style={{ opacity: mottoOpacity }} data-opening-animated="motto">{V3_MOTTO}</motion.p>
       </div>

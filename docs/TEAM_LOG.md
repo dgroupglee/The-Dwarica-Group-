@@ -53,3 +53,6 @@ Removed the self-generated procession figures and procession background slot fro
 # 2026-12-05 — V3.6 public claims guard
 
 Added `scripts/public-claims-guard.mjs` and wired `guard:claims` into `verify`. This is an additive public-copy check; marketplace, portal, admin, authentication, and Supabase code remain untouched.
+# 2026-12-05 — V3.6 checklist and pitch-deck support
+
+Before changing `package.json`, recorded the V3.6 checklist/progress command, handoff files, glossary expansion, font tokens, video slot map, and local ffmpeg preparation script. Protected areas remain untouched.

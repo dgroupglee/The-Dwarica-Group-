@@ -17,6 +17,9 @@
 @font-face { font-family: 'General Sans'; src: url('/fonts/general-3.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter Variable', Inter, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', monospace;
   color-scheme: dark;
   --navy-950: #0B1220;
   --navy-900: #111B2E;

@@ -28,7 +28,6 @@
 .pillar-interlude__columns{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;padding:0 6vw;opacity:.8}
 .pillar-interlude__column{width:clamp(52px,10vw,150px);height:clamp(250px,75vh,760px);color:#86acd9}
 .pillar-interlude__column--far{height:42vh;opacity:.35}.pillar-interlude__column--mid{height:58vh;opacity:.5}.pillar-interlude__column--near{height:78vh;opacity:.8}
-.pillar-interlude__line{position:relative;z-index:1;width:min(360px,54vw);fill:none;stroke:#86acd9;stroke-width:1;opacity:.7}
 .pillar-interlude>span{position:relative;z-index:1;margin-top:96px;color:#c9d3e0;font:11px 'Geist Mono Variable','Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase}
 .v3-button,.v3-section .jc-button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--silver);background:linear-gradient(135deg,#F7FBFF,#D8E3EE);color:#071426!important;text-decoration:none;padding:12px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
@@ -152,7 +151,7 @@
 
 @media(prefers-reduced-motion:reduce){.opening{height:auto}.opening-stage{position:relative}.strategy-detail,.strategy-arrow{transition:none}}
 @media(prefers-reduced-motion:reduce){.opening-clouds span{animation:none}.site-pillar-rail{display:none}}
-.pillar-interlude__columns{z-index:0}.pillar-interlude__line{z-index:2}
+.pillar-interlude__columns{z-index:0}
 
 .anchor-alias{display:block;height:0}
 .v3-wrap{width:min(1120px,calc(100% - 32px))}

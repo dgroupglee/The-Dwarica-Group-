@@ -24,7 +24,6 @@ export default function PillarInterlude({ label = 'Continuity' }) {
     <div className="pillar-interlude__columns" aria-hidden="true">
       {['far', 'mid', 'near', 'near', 'mid', 'far'].map((tier, index) => <svg key={`${tier}-${index}`} className={`pillar-interlude__column pillar-interlude__column--${tier}`} viewBox="0 0 80 400"><use href="#column" /></svg>)}
     </div>
-    <svg className="pillar-interlude__line" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12h78l9-8 9 16 9-16 9 8h126" /></svg>
     <span>{label}</span>
   </div>;
 }

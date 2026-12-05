@@ -11,3 +11,4 @@ qa-output/
 supabase/.temp/
 *.log
 docs/reference/
+assets-source/
