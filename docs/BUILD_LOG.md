@@ -150,3 +150,4 @@ Reference:
 - [PASS] Local service check: `http://127.0.0.1:5173/` and `http://127.0.0.1:8123/` both returned HTTP 200 on 2026-12-03. Keep the existing 5173 service running.
 - [FAIL] V3.3 requirements: no V3.3 delegation was found in the repository `docs/` tree or William's Downloads; V3.3-only requirements remain unverified.
 - [BLOCKED] Reference inputs: `docs/reference/` contains no PE transcripts, Jesko screenshots, motion GIFs, licensed clips, or rendered pillar art. It remains ignored because this repository is public.
+| 2026-12-04 | V3.4 sync mini-delegation added as an additive handoff. The original V3.4 document and approved GP/LP/advising copy remain unchanged; navy cleanup must distinguish legacy branding from legitimate product data and functional overlays. | docs/V3_4_CODEX_SYNC_MINI_DELEGATION.md | Next: sync the handoff commits to `v3-will`, then implement V3.4 in tiers. |

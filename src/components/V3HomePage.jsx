@@ -9,6 +9,12 @@ import Term from './Term';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
 import useMappedScrollValue from '../motion/useMappedScrollValue';
 import '../v3-home.css';
+import { MARKETPLACE_ENABLED } from '../config/features';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initScrollEngine } from '../utils/scrollEngine';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const V3_MOTTO = 'Own it. Grow it. Pass it on.';
 
@@ -91,13 +97,27 @@ const compoundingSteps = [
 function ColumnSymbolDefinitions() {
   return (
     <svg className="v3-symbol-definitions" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="doric-shade" x1="0" x2="1">
+          <stop offset="0" stopColor="#C9D3E0" stopOpacity=".9" />
+          <stop offset=".28" stopColor="#86ACD9" stopOpacity=".62" />
+          <stop offset=".62" stopColor="#274D7C" stopOpacity=".72" />
+          <stop offset="1" stopColor="#111B2E" stopOpacity=".96" />
+        </linearGradient>
+      </defs>
       <symbol id="column" viewBox="0 0 80 400">
-        <rect x="2" y="14" width="76" height="10" fill="currentColor" />
-        <rect x="6" y="24" width="68" height="16" fill="currentColor" />
-        <rect x="14" y="40" width="52" height="300" fill="currentColor" />
-        <rect x="46" y="40" width="20" height="300" fill="var(--navy-950)" />
-        <rect x="6" y="340" width="68" height="14" fill="currentColor" />
-        <rect x="2" y="354" width="76" height="10" fill="currentColor" />
+        <rect x="2" y="14" width="76" height="10" rx="2" fill="url(#doric-shade)" />
+        <rect x="6" y="24" width="68" height="16" rx="3" fill="url(#doric-shade)" />
+        <path d="M14 40 Q11 190 14 340 H66 Q69 190 66 40 Z" fill="url(#doric-shade)" />
+        <g fill="#0B1220" opacity=".26">
+          <path d="M18 47 Q16 190 18 333 H22 Q20 190 22 47Z" />
+          <path d="M27 43 Q25 190 27 337 H31 Q29 190 31 43Z" />
+          <path d="M36 41 Q34 190 36 339 H40 Q38 190 40 41Z" />
+          <path d="M45 41 Q43 190 45 339 H49 Q47 190 49 41Z" />
+          <path d="M54 43 Q52 190 54 337 H58 Q56 190 58 43Z" />
+        </g>
+        <rect x="6" y="340" width="68" height="14" rx="2" fill="url(#doric-shade)" />
+        <rect x="2" y="354" width="76" height="10" rx="2" fill="url(#doric-shade)" />
       </symbol>
       <symbol id="standard" viewBox="0 0 40 140">
         <rect x="18" y="0" width="4" height="140" fill="var(--steel-500)" />
@@ -148,6 +168,27 @@ function OpeningSequence() {
   const bottomY = useMappedScrollValue(p, [0.55, 0.75], ['6vh', '0vh']);
   const headlineOpacity = useMappedScrollValue(p, [0.55, 0.72, 1], [0, 1, 1]);
   const mottoOpacity = useMappedScrollValue(p, [0.75, 0.9, 1], [0, 1, 1]);
+
+  useLayoutEffect(() => {
+    if (reduced || lowPower || !wrapperRef.current) return undefined;
+    initScrollEngine();
+    const context = gsap.context(() => {
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: wrapperRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      })
+        .to('.opening-sky', { yPercent: -12 }, 0.1)
+        .fromTo('.opening-platform', { yPercent: 30 }, { yPercent: 0 }, 0.1)
+        .to('.opening-watermark', { opacity: 0.08 }, 0.2);
+    }, wrapperRef);
+    return () => context.revert();
+  }, [lowPower, reduced]);
 
   useLayoutEffect(() => {
     if (reduced || lowPower) return undefined;
@@ -202,6 +243,9 @@ function OpeningSequence() {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
+          <div className="opening-sky" aria-hidden="true" />
+          <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
+          <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
           <div className="opening-lockup">
             <span className="opening-mark-wrap" aria-hidden="true"><DGMark className="opening-mark" color="#FFFFFF" /></span>
             <div className="opening-lockup-copy"><h1>The Dwarica Group.</h1><p>PRIVATE EQUITY HOLDING COMPANY</p></div>
@@ -223,6 +267,9 @@ function OpeningSequence() {
   return (
     <section ref={wrapperRef} className="opening" aria-label="The Dwarica Group">
       <div className="opening-stage">
+        <div className="opening-sky" aria-hidden="true" />
+        <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
+        <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
         <div className="opening-colonnade" aria-hidden="true">
           <motion.div className="opening-colonnade-layer opening-colonnade-layer--back" style={{ x: backX, opacity: backOpacity }} data-opening-animated="columns-back">
             <ColumnLayer count={6} />
@@ -427,12 +474,6 @@ function StrategiesSection() {
                             </li>
                           ) : null}
                         </ul>
-                        {whyBackUs === 'private-equity' ? (
-                          <div className="advisory-development">
-                            <span>In development</span>
-                            <p><strong>Advisory.</strong> We're developing two services for owners. One is consulting to help a business grow. The other is M&amp;A advisory to help owners decide what comes next.</p>
-                          </div>
-                        ) : null}
                       </div>
                     ) : null}
                   </div>
@@ -444,6 +485,43 @@ function StrategiesSection() {
       </div>
     </section>
   );
+}
+
+const privateEquityCards = [
+  ['Buy well.', 'The price we pay shapes everything after it. Overpay, and you can own a good business for years and still be let down. We hold the line on price.'],
+  ['Know the business.', 'The numbers are the starting point. We study the industry, how cash really moves, what the business owes, and the people who run it.'],
+  ['Build it bigger and better.', 'We improve operations, strengthen the team, and add to the business. A bigger, stronger company is worth more to the next owner.'],
+  ['Combine like businesses.', <>In a market with many small players and no clear leader, bringing several together can create a company none of them could be alone. That's called a <Term term="roll-up">roll-up</Term>.</>],
+  ['Plan the exit first.', "Before we buy, we ask who buys it next and why. If we can't answer, we keep looking."],
+  ['Say it plainly.', 'Our partners hear how it\'s going in plain words, the good news and the bad.'],
+];
+
+function PrivateEquitySection() {
+  return <section className="v3-section v3-copy-section" id="private-equity" aria-labelledby="private-equity-title"><div className="v3-wrap"><span className="v3-kicker">Private equity</span><h2 id="private-equity-title">Private equity, in plain English.</h2><p className="v3-section-lead">We buy good businesses, make them better, and hand them to the next owner at the right time.</p><div className="v3-flash-list">{privateEquityCards.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>;
+}
+
+const decisionQuestions = [
+  ['What are we really buying?', "Customers, contracts, people, equipment, and reputation. A profit number alone doesn't tell us."],
+  ['How does the cash move?', 'How fast customers pay, what we owe suppliers, and what the business needs to keep running.'],
+  ['What could break?', 'Hidden debts, messy ownership, legal and environmental problems, and a key person who might leave.'],
+  ['Who runs it?', 'Whether the leaders can run a bigger company, and how to make changes without breaking what works.'],
+  ['Who buys it next?', "The likely next owner and what they'll want to see."],
+];
+
+function DecisionSection() {
+  return <section className="v3-section v3-copy-section" id="how-we-decide" aria-labelledby="how-we-decide-title"><div className="v3-wrap"><span className="v3-kicker">How we decide</span><h2 id="how-we-decide-title">How we decide.</h2><div className="v3-stepped-list">{decisionQuestions.map(([question, answer], index) => <article key={question}><span>0{index + 1}</span><div><h3>{question}</h3><p>{answer}</p></div></article>)}</div><p className="v3-section-close">We check all five before we commit. If an answer is unclear, we keep asking.</p></div></section>;
+}
+
+function ExitSection() {
+  return <section className="v3-section v3-copy-section" id="exit" aria-labelledby="exit-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">Exit</span><h2 id="exit-title">Every exit starts before the entry.</h2><p>We think about the next owner before we become the current one. Who would buy this business? What would they need to see? A company that's well run, growing, and easy to understand has more buyers and a better chance at a fair outcome. That's what we build toward. When the time comes, we decide with our partners whether to keep building or hand it to the next owner.</p></div></section>;
+}
+
+function LimitedPartnerSection() {
+  return <section className="v3-section v3-copy-section" id="for-lps" aria-labelledby="for-lps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For LPs</span><h2 id="for-lps-title">What our partners can expect.</h2><p>A limited partner, or LP, brings capital and trusts us to do the work. We owe that trust four things. A disciplined price. A deep check on the business before we commit. A clear plan for how each investment ends. And plain words about how it's going.</p><p className="investor-legend">{'{{COUNSEL_LEGEND}}'}</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></section>;
+}
+
+function GPAdvisorySection() {
+  return <section className="v3-section v3-copy-section" id="for-gps" aria-labelledby="for-gps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For GPs and advising</span><h2 id="for-gps-title">Operators first. Advisors to GPs and deal teams.</h2><p>On our own acquisitions, we operate as the general partner: sourcing disciplined opportunities, running deep due diligence across the business and its leadership, backing strong operators, and building a bigger, more profitable company with a clear exit path. Alongside our own portfolio, we advise other GPs, emerging funds, and family or operating groups on how to structure and position their funds and transactions, align capital with motivated buyers and partners, and execute cleanly from entry to exit.</p></div></section>;
 }
 
 function CodeFormationScene({ progress, staticScene }) {
@@ -711,18 +789,22 @@ export default function V3HomePage() {
       <OpeningSequence />
       <div className="v3-content-flow">
         <AboutSection />
-        <StandardSection />
         <StrategiesSection />
+        <PrivateEquitySection />
+        <DecisionSection />
         <span id="operate" className="anchor-alias" aria-hidden="true" />
         <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
           <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} sectionClassName="grow-chapters" /></div>
         </section>
         <CompoundingSection />
+        <ExitSection />
         <DiligenceSection />
         <PrinciplesSection />
-        <MarketplaceSection />
+        {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}
         <EscrowSection />
         <InvestorsSection />
+        <LimitedPartnerSection />
+        <GPAdvisorySection />
         <TeamSection />
         <BusinessOwnersSection />
         <div id="contact"><CapitalDesk /></div>

@@ -35,5 +35,8 @@ Resolve conflicts on `v3-dion`. Do not merge into `v3`; William decides whether 
 ## Coordination
 
 - Log a line here before changing `App.jsx`, `Navigation.jsx`, `index.css`, or `package.json`.
+- 2026-12-04: Planned shared home-navigation change for V3.4 marketplace flag; `/market` routes and marketplace components remain untouched.
+- 2026-12-04: Planned shared package change to add GSAP for the V3.4 scroll engine; authentication, portal, marketplace, and Supabase code remain untouched.
 - Never work in the same file concurrently. Push only `v3` or `v3-will`; Dion pushes `v3-dion` from his own workflow.
 - Tier 1 handoff docs are committed locally on `v3-will` but not pushed. The exact V3.4 delegation contains the literal secret-scan regex and causes the required staged-diff scan to match; `docs/BUILD_LOG.md` records the blocked push. Unrelated existing worktree changes are excluded.
+| 2026-12-04 | `v3-will` | Additive Codex/Mac Mini sync handoff recorded; no shared source files changed. | `docs/V3_4_CODEX_SYNC_MINI_DELEGATION.md`, `docs/BUILD_LOG.md`, `docs/TEAM_LOG.md` | Next: push the pending local V3.4 handoff commits, then begin Tier 2 implementation. |

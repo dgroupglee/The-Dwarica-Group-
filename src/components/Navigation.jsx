@@ -5,6 +5,7 @@ import { useAuth } from '../context/useAuth';
 import { useCart } from '../context/useCart';
 import { Button } from './ui/button';
 import DGMark from './DGMark';
+import { MARKETPLACE_ENABLED } from '../config/features';
 
 const navItems = [
   { label: 'About', href: '/#about' },
@@ -66,7 +67,7 @@ export default function Navigation() {
           <nav className="front-nav__links" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#strategies">Strategies</a>
-            <Link className="front-nav__market" to="/market">Marketplace</Link>
+            {MARKETPLACE_ENABLED ? <Link className="front-nav__market" to="/market">Marketplace</Link> : null}
             <Link to="/lp-portal">LP Portal</Link>
             <Link to={authenticated ? '/portal' : '/auth/login'}>{authenticated ? 'Dashboard' : 'Login'}</Link>
           </nav>
@@ -95,7 +96,7 @@ export default function Navigation() {
             >
               <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
               <a href="#strategies" onClick={() => setMobileOpen(false)}>Strategies</a>
-              <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link>
+              {MARKETPLACE_ENABLED ? <Link to="/market" onClick={() => setMobileOpen(false)}>Marketplace</Link> : null}
               <Link to="/lp-portal" onClick={() => setMobileOpen(false)}>LP Portal</Link>
               <Link to={authenticated ? '/portal' : '/auth/login'} onClick={() => setMobileOpen(false)}>{authenticated ? 'Dashboard' : 'Login'}</Link>
             </motion.nav>
@@ -130,7 +131,7 @@ export default function Navigation() {
         </nav>
 
         <div className="flex items-center gap-2 md:gap-3">
-          <Link to="/market" aria-label="Marketplace" className="inline-flex h-9 items-center border border-[var(--silver)]/50 bg-zinc-950/50 px-2.5 text-[9px] font-medium uppercase tracking-[0.16em] text-white no-underline transition hover:border-[var(--silver)] hover:bg-zinc-900 md:hidden">Market</Link>
+          {MARKETPLACE_ENABLED ? <Link to="/market" aria-label="Marketplace" className="inline-flex h-9 items-center border border-[var(--silver)]/50 bg-zinc-950/50 px-2.5 text-[9px] font-medium uppercase tracking-[0.16em] text-white no-underline transition hover:border-[var(--silver)] hover:bg-zinc-900 md:hidden">Market</Link> : null}
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center border border-white/10 text-white transition hover:border-[var(--silver)] hover:text-[var(--silver)] md:hidden"
@@ -159,7 +160,7 @@ export default function Navigation() {
               {cartItems.length > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--silver)] px-1 text-[8px] font-semibold text-[var(--canvas)] md:h-5 md:min-w-5 md:text-[9px]">{cartItems.length}</span> : null}
             </button>
           ) : null}
-          <Button
+          {MARKETPLACE_ENABLED ? <Button
             render={
               <Link
                 to="/market"
@@ -173,7 +174,7 @@ export default function Navigation() {
             nativeButton={false}
           >
             Marketplace
-          </Button>
+          </Button> : null}
         </div>
       </div>
       <AnimatePresence initial={false}>
@@ -197,7 +198,7 @@ export default function Navigation() {
                   {item.label}
                 </Link>
               ))}
-              <Link to="/market" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-[var(--silver)]">Marketplace</Link>
+              {MARKETPLACE_ENABLED ? <Link to="/market" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-[var(--silver)]">Marketplace</Link> : null}
               <Link to="/portal" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-white/70 transition hover:text-[var(--silver)]">Private Portal</Link>
               <Link to="/lp-portal" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-white/70 transition hover:text-[var(--silver)]">LP Portal</Link>
               {authenticated ? <Link to="/house-view" onClick={() => setMobileOpen(false)} className="px-2 py-4 text-[10px] uppercase tracking-[0.22em] text-white/70 transition hover:text-[var(--silver)]">House View</Link> : null}
