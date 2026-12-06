@@ -56,3 +56,6 @@ Added `scripts/public-claims-guard.mjs` and wired `guard:claims` into `verify`. 
 # 2026-12-05 — V3.6 checklist and pitch-deck support
 
 Before changing `package.json`, recorded the V3.6 checklist/progress command, handoff files, glossary expansion, font tokens, video slot map, and local ffmpeg preparation script. Protected areas remain untouched.
+# 2026-12-06 — V3.7 motif delegation
+
+Added the whole-site motif/video delegation covering supplied GIF-derived videos, Doric pillar depth, PE acquisition/growth narrative, and counsel-reviewed M&A/advisory language. No protected systems changed.

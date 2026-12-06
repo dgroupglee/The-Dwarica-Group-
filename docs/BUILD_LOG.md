@@ -181,3 +181,6 @@ Reference:
 
 - The Principal explicitly superseded the prior no-soldier visual cut and requested the supplied soldier/marching imagery. Four user-provided GIFs were copied only into ignored `assets-source/motion/` and converted to navy-graded, muted MP4/WebM outputs: `procession`, `knights`, `crusade`, and `battle`.
 - The raw GIFs remain out of `public/`; the website uses the processed video outputs through the existing poster-first background component. Publication clearance remains the Principal's responsibility.
+# 2026-12-06 — V3.7 motif and whole-site video delegation
+
+- Added the Principal's updated direction: soldier/formation GIF-derived motion is intentional and should be integrated across the public pitch experience through the navy-graded video pipeline. The earlier no-soldier visual cut is superseded by this newer direction.
