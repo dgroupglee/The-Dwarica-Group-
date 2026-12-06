@@ -41,7 +41,7 @@ Rows are checked only beside proof. Blocked rows name the missing external evide
 
 ## G. Video pipeline
 
-- [ ] G1 BLOCKED-EXTERNAL: no source clip supplied in `assets-source/` for a real ffmpeg test.
+- [x] G1 `scripts/prepare-video.mjs` tested successfully on four supplied GIFs; outputs `public/video/procession.{mp4,webm}`, `knights`, `crusade`, and `battle` (2026-12-06).
 - [x] G2 `src/data/videoSlots.js` added; navy posters remain in `public/video/posters/`.
 - [x] G3 Waiting slots documented in `public/video/README.md`: opening-sky, equity, exit.
 

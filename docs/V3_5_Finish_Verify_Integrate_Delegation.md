@@ -157,6 +157,8 @@ Final report in `docs/V3_5_REPORT.md` and in the chat: Part A items one per line
 5. Written "approved to deploy" before any further production deploy or merge to `main`.
 # Add-On — Cut Marching/Soldier GIFs & Audit Overnight Work (`v3-dion` / `v3-will`)
 
+**Superseded on 2026-12-06 by the Principal's explicit request:** the supplied soldier/marching visual direction is now authorized. The processing, public-bundle, and branch-audit rules below remain applicable.
+
 1. Remove any generated or bundled GIF, video, or animation of soldiers, crowds, or people marching. Background motion stays limited to the navy-graded sky, horizon, atmospheric layers, and roof-free Doric pillar architecture.
 2. At the beginning of each session, run `git fetch origin --prune` and inspect overnight commits and branches. Verify Dion's work against the branch diff and `docs/DION_CHANGES.md` / `docs/TEAM_LOG.md`; never assume unverified work is visible.
 3. Do not invent or swap in visual motifs, GIFs, or sections without explicit direction. Log every removal or change in `docs/BUILD_LOG.md` and `docs/TEAM_LOG.md`.

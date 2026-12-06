@@ -177,3 +177,7 @@ Reference:
 # 2026-12-05 — V3.6 public claims guard
 
 - Added the V3.6 public claims guard for homepage source. It rejects dollar amounts, return/safety promises, and specified banned terms while excluding marketplace, portal, admin, authentication, and catalog surfaces.
+# 2026-12-06 — Principal visual direction override
+
+- The Principal explicitly superseded the prior no-soldier visual cut and requested the supplied soldier/marching imagery. Four user-provided GIFs were copied only into ignored `assets-source/motion/` and converted to navy-graded, muted MP4/WebM outputs: `procession`, `knights`, `crusade`, and `battle`.
+- The raw GIFs remain out of `public/`; the website uses the processed video outputs through the existing poster-first background component. Publication clearance remains the Principal's responsibility.
