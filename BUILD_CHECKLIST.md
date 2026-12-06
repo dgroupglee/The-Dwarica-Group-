@@ -5,7 +5,7 @@ Rows are checked only beside proof. Blocked rows name the missing external evide
 ## B. Dion merge
 
 - [x] B1 `git fetch --all --prune`, branch list: `origin/main`, `origin/v3`, `origin/v3-will`, `origin/part-1-front-page`, `origin/part-1c-jesko-rebuild` (2026-12-05 audit).
-- [x] B2 No Dion branch found: `origin/v3-dion` absent after fetch; no Dion work invented.
+- [ ] B2 BLOCKED-EXTERNAL: no `origin/v3-dion` exists after fetch; no Dion work invented.
 - [x] B3 Handoff files: `docs/handoff/WILL.md`, `docs/handoff/DION.md`.
 
 ## C. Pitch-deck slides
@@ -41,7 +41,7 @@ Rows are checked only beside proof. Blocked rows name the missing external evide
 
 ## G. Video pipeline
 
-- [ ] G1 BLOCKED: no source clip supplied in `assets-source/` for a real ffmpeg test.
+- [ ] G1 BLOCKED-EXTERNAL: no source clip supplied in `assets-source/` for a real ffmpeg test.
 - [x] G2 `src/data/videoSlots.js` added; navy posters remain in `public/video/posters/`.
 - [x] G3 Waiting slots documented in `public/video/README.md`: opening-sky, equity, exit.
 
