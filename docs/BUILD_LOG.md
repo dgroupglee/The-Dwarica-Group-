@@ -193,3 +193,4 @@ Reference:
 - Added fixed `SceneStage` with first-paint sky plate, responsive scene plates, navy vignette, and scroll-driven crossfade/scale timeline.
 - Added `HorizontalTrack` for growth, decision, exit, and what-we-grow bands. Added preview-only supplied clip staging and production exclusion hooks.
 - Removed the DOM pillar rail/interlude components from the homepage render path and retained reduced-motion/static behavior.
+- 2026-12-07 second-pass correction: replaced the hard-coded three-plate stage with a three-image sliding window driven by one document ScrollTrigger, so the full navy plate sequence can move through the page while respecting the three-mounted-image limit. Added supplied clip rotation to public section bands and expanded CI assertions for plates, tracks, opening assets, deletions, and production exclusion.

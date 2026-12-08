@@ -68,3 +68,4 @@ V3.5 preview: not verified; no branch preview URL was available in this sandbox.
 Latest branch: `v3-will`.
 
 Scene plates and the first SceneStage/HorizontalTrack implementation are in the current milestone. Supplied clips are staged for dev/preview and excluded by the production prebuild hook. No production deployment or main merge occurred.
+- 2026-12-07: Latest runtime correction is on `v3-will`: `SceneStage` now advances a three-plate window through the complete sequence with one document ScrollTrigger; public copy bands use rotating supplied clips in preview/dev and production exclusion remains enforced. Build and guards pass locally. CI/Vercel URLs still require external service access.

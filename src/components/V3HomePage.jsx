@@ -365,7 +365,7 @@ function AboutSection() {
   ];
 
   return (
-    <section className="v3-section about" id="about" aria-labelledby="about-title">
+    <section className="v3-section about" id="about" aria-labelledby="about-title"><BackgroundVideo clip={BACKGROUND_CLIPS.knights} />
       <div className="v3-wrap">
         <div className="about-grid">
           <header><span className="v3-kicker">About</span></header>
@@ -450,66 +450,6 @@ function StandardSection() {
   );
 }
 
-function StrategiesSection() {
-  const [open, setOpen] = useState(0);
-  return (
-    <section className="v3-section strategies" id="strategies" aria-labelledby="strategies-title">
-      <div className="v3-wrap strategies-grid">
-        <header className="strategies-heading"><h2 id="strategies-title">Six ways to build.</h2><p>One operating standard across distinct lanes.</p></header>
-        <div className="strategy-list">
-          {strategies.map((strategy, index) => {
-            const { title, detail, whyBackUs } = strategy;
-            const expanded = open === index;
-            return (
-              <div className={expanded ? 'strategy-row is-open' : 'strategy-row'} key={title}>
-                <button type="button" aria-expanded={expanded} aria-controls={`strategy-detail-${index}`} onClick={() => setOpen(expanded ? -1 : index)}>
-                  <span className="strategy-number">0{index + 1}</span><span className="strategy-title">{title}</span><span className="strategy-arrow" aria-hidden="true">→</span>
-                </button>
-                <div id={`strategy-detail-${index}`} className="strategy-detail" role="region" aria-label={`${title} details`} aria-hidden={!expanded} inert={expanded ? undefined : ''}>
-                  <div>
-                    {Array.isArray(detail) ? detail.map((part) => <p key={part}>{part}</p>) : <p>{detail}</p>}
-                    {whyBackUs ? (
-                      <div className="strategy-reasons">
-                        <h3>Why back us</h3>
-                        <ul>
-                          {(whyBackUs === 'real-estate' ? realEstateReasons : privateEquityReasons).map(([label, body]) => (
-                            <li key={label}><strong>{label}</strong> {body}</li>
-                          ))}
-                          {whyBackUs === 'real-estate' ? (
-                            <li>
-                              <strong>Clear roles.</strong>
-                              <p>As the <Term term="gp">GP</Term>, we find the deal and run it.</p>
-                              <p>As an <Term term="lp">LP</Term>, you back it. We keep you informed at every step.</p>
-                            </li>
-                          ) : null}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StrategyColonnade() {
-  const root = useRef(null);
-  useLayoutEffect(() => {
-    if (!root.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    initScrollEngine();
-    const context = gsap.context(() => {
-      const columns = gsap.utils.toArray('.strategy-colonnade__column');
-      gsap.fromTo(columns, { yPercent: 34, opacity: 0.45 }, { yPercent: -12, opacity: (index) => index === 0 ? 1 : 0.45, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
-    }, root);
-    return () => context.revert();
-  }, []);
-  return <section ref={root} className="strategy-colonnade" aria-label="Six strategies in a Doric colonnade"><div className="strategy-colonnade__stage"><div className="strategy-colonnade__columns">{strategies.map((strategy, index) => <div className="strategy-colonnade__item" key={strategy.title}><svg className="strategy-colonnade__column" viewBox="0 0 80 400" aria-hidden="true"><use href="#column" /></svg><span>{String(index + 1).padStart(2, '0')} {strategy.title}</span></div>)}</div><p>Six lanes. One operating standard.</p></div></section>;
-}
-
 const privateEquityCards = [
   ['Buy well.', 'The price we pay shapes everything after it. Overpay, and you can own a good business for years and still be let down. We hold the line on price.'],
   ['Know the business.', 'The numbers are the starting point. We study the industry, how cash really moves, what the business owes, and the people who run it.'],
@@ -536,7 +476,7 @@ function DecisionSection() {
 }
 
 function OperateSection() {
-  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><p className="operate-copy">We set the direction, study the work closely, and give capable leaders room to execute. Clear ownership, direct conversations, and written standards keep each business moving.</p></div></section>;
+  return <section className="v3-section operate" id="operate" aria-labelledby="operate-title"><BackgroundVideo clip={BACKGROUND_CLIPS.crusade} /><div className="v3-wrap"><header><span className="v3-kicker">How we operate</span><h2 id="operate-title">One operating model.</h2></header><p className="operate-copy">We set the direction, study the work closely, and give capable leaders room to execute. Clear ownership, direct conversations, and written standards keep each business moving.</p></div></section>;
 }
 
 function ExitSection() {
@@ -544,7 +484,7 @@ function ExitSection() {
 }
 
 function LimitedPartnerSection() {
-  return <section className="v3-section v3-copy-section" id="for-lps" aria-labelledby="for-lps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For LPs</span><h2 id="for-lps-title">What our partners can expect.</h2><p>A limited partner, or LP, brings capital and trusts us to do the work. We owe that trust four things. A disciplined price. A deep check on the business before we commit. A clear plan for how each investment ends. And plain words about how it's going.</p><p className="investor-legend">Securities are offered only to verified accredited investors under Rule 506(c) of Regulation D. Nothing on this site is an offer or a solicitation.</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></section>;
+  return <section className="v3-section v3-copy-section" id="for-lps" aria-labelledby="for-lps-title"><BackgroundVideo clip={BACKGROUND_CLIPS.battle} /><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For LPs</span><h2 id="for-lps-title">What our partners can expect.</h2><p>A limited partner, or LP, brings capital and trusts us to do the work. We owe that trust four things. A disciplined price. A deep check on the business before we commit. A clear plan for how each investment ends. And plain words about how it's going.</p><p className="investor-legend">Securities are offered only to verified accredited investors under Rule 506(c) of Regulation D. Nothing on this site is an offer or a solicitation.</p><Link className="v3-button" to="/auth/register">Request investor access</Link></div></section>;
 }
 
 function GPAdvisorySection() {
@@ -833,6 +773,7 @@ export default function V3HomePage() {
       <OpeningSequence />
       <div className="v3-content-flow">
         <AboutSection />
+        <PrivateEquitySection />
         <HorizontalTrack id="how-we-grow" label="How we make money grow" panels={growChapters.map(({ headline, body }) => ({ title: headline, body }))} />
         <HorizontalTrack id="how-we-decide-track" label="How we decide" panels={decisionQuestions.map(([title, body]) => ({ title, body }))} />
         <OperateSection />

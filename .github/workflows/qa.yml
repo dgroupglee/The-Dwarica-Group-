@@ -20,6 +20,14 @@ jobs:
       - run: npm run qa:ci
       - run: VERCEL_ENV=production npm run build
       - run: test ! -e dist/video/supplied && test -z "$(find dist -type f -name '*.gif' -print -quit)"
+      - name: Check V3.6 public implementation
+        run: |
+          test -f public/scenes/manifest.json
+          test "$(find public/scenes -name '*.webp' | wc -l | tr -d ' ')" -ge 20
+          test "$(rg -l 'HorizontalTrack' src/components/V3HomePage.jsx | wc -l | tr -d ' ')" -ge 1
+          ! rg -n "one compounding system|Six strategies\. One compounding system|<polyline" src/components/V3HomePage.jsx
+          rg -n "sky-pillar-tops|temple-frame-dusk|colonnade-low-floor" src/components/SceneStage.jsx
+          rg -n "fetchPriority=\{start === 0 && index === 0 \? 'high'" src/components/SceneStage.jsx
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: qa-output, path: qa-output/, retention-days: 14 }

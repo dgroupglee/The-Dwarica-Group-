@@ -1,7 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BACKGROUND_CLIPS } from '../data/backgrounds';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,25 +14,27 @@ const PLATES = [
 
 export default function SceneStage() {
   const root = useRef(null);
+  const [start, setStart] = useState(0);
+  const reduced = typeof window !== 'undefined' && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.hardwareConcurrency || 8) <= 4);
   useLayoutEffect(() => {
-    if (!root.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!root.current || reduced) return undefined;
     const context = gsap.context(() => {
-      const plates = gsap.utils.toArray('.scene-stage__plate');
-      const tl = gsap.timeline({ defaults: { ease: 'none' } });
-      plates.forEach((plate, index) => {
-        const start = index / plates.length;
-        const length = 1 / plates.length;
-        tl.fromTo(plate, { autoAlpha: index === 0 ? 1 : 0, scale: 1, yPercent: index === 0 ? 0 : 12 }, { autoAlpha: 1, scale: 1.04, yPercent: 0, duration: length * .3 }, start)
-          .to(plate, { scale: 1.12, duration: length * .4 }, start + length * .3)
-          .to(plate, { autoAlpha: 0, scale: 1.15, duration: length * .3 }, start + length * .7);
-      });
-      ScrollTrigger.create({ trigger: document.documentElement, start: 0, end: 'max', scrub: true, animation: tl, invalidateOnRefresh: true });
+      ScrollTrigger.create({ trigger: document.documentElement, start: 0, end: 'max', scrub: true, invalidateOnRefresh: true, onUpdate: (self) => {
+        const next = Math.min(PLATES.length - 1, Math.floor(self.progress * PLATES.length));
+        setStart((current) => next === current ? current : Math.max(0, Math.min(PLATES.length - 3, next - 1)));
+      }});
     }, root);
     return () => context.revert();
-  }, []);
+  }, [reduced]);
+  useLayoutEffect(() => {
+    if (!root.current || reduced) return undefined;
+    const plates = gsap.utils.toArray('.scene-stage__plate');
+    gsap.fromTo(plates, { autoAlpha: 0, scale: 1.03, yPercent: 10 }, { autoAlpha: 1, scale: 1.08, yPercent: 0, duration: 1.2, stagger: 0.08, ease: 'power2.out', overwrite: true });
+    return undefined;
+  }, [start, reduced]);
+  const visible = reduced ? [PLATES[2]] : PLATES.slice(start, start + 3);
   return <div ref={root} className="scene-stage" aria-hidden="true">
-    {PLATES.slice(0, 3).map((slug, index) => <img key={slug} className={`scene-stage__plate plate-${index}`} src={`/scenes/${slug}-1600.webp`} srcSet={`/scenes/${slug}-800.webp 800w, /scenes/${slug}-1600.webp 1600w`} sizes="100vw" alt="" decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />)}
-    {BACKGROUND_CLIPS.procession.mp4 ? <div className="scene-stage__video"><video muted loop playsInline preload="metadata"><source src={BACKGROUND_CLIPS.procession.mp4} type="video/mp4" /></video></div> : null}
+    {visible.map((slug, index) => <img key={`${slug}-${start}-${index}`} className={`scene-stage__plate plate-${index}`} src={`/scenes/${slug}-1600.webp`} srcSet={`/scenes/${slug}-800.webp 800w, /scenes/${slug}-1600.webp 1600w`} sizes="100vw" alt="" decoding="async" fetchPriority={start === 0 && index === 0 ? 'high' : 'auto'} />)}
     <div className="scene-stage__vignette" />
   </div>;
 }
