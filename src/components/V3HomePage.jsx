@@ -14,9 +14,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScrollEngine } from '../utils/scrollEngine';
 import BackgroundVideo from './BackgroundVideo';
-import PillarInterlude from './PillarInterlude';
 import { BACKGROUND_CLIPS } from '../data/backgrounds';
-import PillarScrollRail from './PillarScrollRail';
+import SceneStage from './SceneStage';
+import HorizontalTrack from './HorizontalTrack';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -811,28 +811,26 @@ export default function V3HomePage() {
   return (
     <div className="v3-public-home">
       <ColumnSymbolDefinitions />
-      <PillarScrollRail />
+      <SceneStage />
       <PageSectionMotion />
       <OpeningSequence />
       <div className="v3-content-flow">
         <AboutSection />
-        <PillarInterlude label="Lead from the front" />
         <StrategiesSection />
+        <HorizontalTrack id="how-we-grow" label="How we make money grow" panels={growChapters.map(({ headline, body }) => ({ title: headline, body }))} />
         <StrategyColonnade />
-        <PrivateEquitySection />
-        <DecisionSection />
+        <HorizontalTrack id="how-we-decide-track" label="How we decide" panels={decisionQuestions.map(([title, body]) => ({ title, body }))} />
         <OperateSection />
         <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
           <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} sectionClassName="grow-chapters" /></div>
         </section>
         <CompoundingSection />
-        <ExitSection />
-        <PillarInterlude label="Build for the next owner" />
+        <HorizontalTrack id="exit-track" label="Exit" panels={[{ title: 'Plan first', body: 'We think about the next owner before we become the current one.' }, { title: 'Build clearly', body: 'A company that is well run and easy to understand has more choices.' }, { title: 'Choose what is next', body: 'We decide with our partners whether to keep building or hand it to the next owner.' }]} />
+        <HorizontalTrack id="what-we-grow" label="What we grow" panels={strategies.concat([{ title: 'HVAC and Home Services', detail: 'Steady local demand and repeat customers.' }, { title: 'Healthcare and Energy', detail: 'Sectors we study closely before committing.' }]).slice(0, 8).map((item) => ({ title: item.title, body: item.detail || 'Businesses and property with room to improve.' }))} />
         <DiligenceSection />
         <PrinciplesSection />
         {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}
         {INVESTOR_SECTIONS_ENABLED ? <><InvestorsSection /><LimitedPartnerSection /><GPAdvisorySection /></> : null}
-        <PillarInterlude label="One compounding system" />
         <TeamSection />
         <BusinessOwnersSection />
         <div id="contact"><CapitalDesk /></div>

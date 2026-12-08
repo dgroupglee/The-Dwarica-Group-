@@ -59,3 +59,6 @@ Before changing `package.json`, recorded the V3.6 checklist/progress command, ha
 # 2026-12-06 — V3.7 motif delegation
 
 Added the whole-site motif/video delegation covering supplied GIF-derived videos, Doric pillar depth, PE acquisition/growth narrative, and counsel-reviewed M&A/advisory language. No protected systems changed.
+# 2026-12-07 — V3.6 M2/M3 implementation pass
+
+Added `SceneStage`, `HorizontalTrack`, supplied-clip staging, and production exclusion hooks. Removed the homepage render path's DOM pillar rail/interlude components. Protected auth, portal, admin, and Supabase logic untouched.

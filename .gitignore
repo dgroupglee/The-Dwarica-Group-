@@ -12,3 +12,4 @@ supabase/.temp/
 *.log
 docs/reference/
 assets-source/
+public/video/supplied/

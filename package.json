@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 8123",
+    "prebuild": "node scripts/stage-supplied-clips.mjs",
+    "predev": "node scripts/stage-supplied-clips.mjs",
     "build": "vite build",
     "deploy": "vercel --prod",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
@@ -20,7 +22,7 @@
     "progress-check": "node scripts/progress-check.mjs",
     "progress": "node scripts/progress-check.mjs BUILD_CHECKLIST.md",
     "prepare-scenes": "node scripts/prepare-scenes.mjs",
-    "guards": "npm run copy-guard && npm run ui-guard && npm run quote-guard && npm run legacy:guard && npm run image-guard && npm run credits-guard && npm run secret-scan && npm run gif-guard",
+    "guards": "npm run copy-guard && npm run ui-guard && npm run quote-guard && npm run legacy:guard && npm run image-guard && npm run credits-guard && npm run guard:claims && npm run secret-scan && npm run gif-guard",
     "legacy:guard": "node scripts/legacy-guard.mjs",
     "gif-guard": "node scripts/gif-guard.mjs",
     "qa:ci": "node scripts/qa-ci.mjs",

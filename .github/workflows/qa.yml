@@ -18,6 +18,8 @@ jobs:
       - run: npm run build
       - run: npm run guards
       - run: npm run qa:ci
+      - run: VERCEL_ENV=production npm run build
+      - run: test ! -e dist/video/supplied && test -z "$(find dist -type f -name '*.gif' -print -quit)"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: qa-output, path: qa-output/, retention-days: 14 }

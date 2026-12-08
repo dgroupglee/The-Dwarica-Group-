@@ -63,3 +63,8 @@ If rollback is approved: Vercel dashboard, Deployments, previous production depl
 
 V3.5 preview: not verified; no branch preview URL was available in this sandbox.
 
+# V3.6 current handoff
+
+Latest branch: `v3-will`.
+
+Scene plates and the first SceneStage/HorizontalTrack implementation are in the current milestone. Supplied clips are staged for dev/preview and excluded by the production prebuild hook. No production deployment or main merge occurred.

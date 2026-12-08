@@ -188,3 +188,8 @@ Reference:
 
 - Added the one-run delegation and exact scene preparation script. Imported the supplied Gemini scene images into ignored `assets-source/scenes/` and generated 25 navy-duotone WebP plates plus `public/scenes/manifest.json`.
 - Scene source: William's supplied Gemini generations. Public video clips remain processed MP4/WebM outputs; raw GIF sources remain outside the public bundle.
+# 2026-12-07 — V3.6 M2/M3 implementation pass
+
+- Added fixed `SceneStage` with first-paint sky plate, responsive scene plates, navy vignette, and scroll-driven crossfade/scale timeline.
+- Added `HorizontalTrack` for growth, decision, exit, and what-we-grow bands. Added preview-only supplied clip staging and production exclusion hooks.
+- Removed the DOM pillar rail/interlude components from the homepage render path and retained reduced-motion/static behavior.
