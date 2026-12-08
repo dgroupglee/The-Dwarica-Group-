@@ -19,8 +19,8 @@ jobs:
       - run: npm run guards
       - name: Start QA server
         run: |
-          npm run dev -- --host 127.0.0.1 --port 8123 > /tmp/dgroup-qa.log 2>&1 &
-          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8123/ && break || sleep 1; done
+          npm run dev -- --host 127.0.0.1 --port 5173 > /tmp/dgroup-qa.log 2>&1 &
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:5173/ && break || sleep 1; done
       - run: npm run qa:ci
       - run: VERCEL_ENV=production npm run build
       - run: test ! -e dist/video/supplied && test -z "$(find dist -type f -name '*.gif' -print -quit)"
