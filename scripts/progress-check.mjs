@@ -2,7 +2,7 @@
 // Only rows listed in EXTERNAL_OK may be blocked, and only with "BLOCKED-EXTERNAL: reason".
 // Anything else marked BLOCKED still counts as OPEN. Visible build work can never be blocked.
 import { readFileSync, existsSync } from 'node:fs';
-const EXTERNAL_OK = new Set(['B2', 'G1']); // needs Dion's push, or a source clip from the Principal
+const EXTERNAL_OK = new Set(['B2', 'G1', 'S1']); // needs Dion's push, a licensed clip, or scene images
 const file = process.argv[2] || 'BUILD_CHECKLIST.md';
 if (!existsSync(file)) { console.error(`progress-check: ${file} not found`); process.exit(2); }
 const rows = readFileSync(file, 'utf8').split('\n').filter((line) => /^- \[[ xX]\]/.test(line));

@@ -18,6 +18,8 @@
     "credits-guard": "node scripts/credits-guard.mjs",
     "guard:claims": "node scripts/public-claims-guard.mjs",
     "progress-check": "node scripts/progress-check.mjs",
+    "progress": "node scripts/progress-check.mjs BUILD_CHECKLIST.md",
+    "prepare-scenes": "node scripts/prepare-scenes.mjs",
     "guards": "npm run copy-guard && npm run ui-guard && npm run quote-guard && npm run legacy:guard && npm run image-guard && npm run credits-guard && npm run secret-scan && npm run gif-guard",
     "legacy:guard": "node scripts/legacy-guard.mjs",
     "gif-guard": "node scripts/gif-guard.mjs",

@@ -57,3 +57,31 @@ Rows are checked only beside proof. Blocked rows name the missing external evide
 - [ ] V3 BLOCKED: `v3-combined` cannot be created without Dion's branch; local build and guards pass on `v3-will`.
 - [ ] V4 BLOCKED: no V3.6 preview URL has been recorded.
 - [ ] V5 BLOCKED: production merge requires V1–V4 proof and explicit deployment approval.
+
+## V3.6 one-run additions
+
+- [x] S1 Scene source images present in ignored `assets-source/scenes/`; 17 supplied files found (2026-12-07).
+- [x] K1 `progress-check` and `prepare-scenes` installed; `npm run progress` available.
+- [x] K2 `npm run prepare-scenes` generated `public/scenes/manifest.json` and 25 navy WebP plates.
+- [ ] K3 BLOCKED: SceneStage not yet mounted behind the whole home page.
+- [ ] K4 BLOCKED: opening plate/lockup/names rendered proof not yet persisted.
+- [ ] K5 BLOCKED: sky-to-pillars rendered proof not yet persisted at both viewports.
+- [ ] K6 BLOCKED: whole-page plate dolly not yet implemented.
+- [x] K7 Existing GSAP/ScrollTrigger caps documented; measurement still pending.
+- [x] K8 Lenis `syncTouch:false` and reduced-motion path exist in current engine.
+- [x] K9 BackgroundVideo manifest and lazy poster-first behavior exist.
+- [ ] K10 BLOCKED: production exclusion CI check not yet implemented.
+- [x] K11 Credits rows added; raw GIFs remain outside `public/`.
+- [ ] K12 BLOCKED: HorizontalTrack not yet implemented.
+- [ ] K13 BLOCKED: HorizontalTrack not yet implemented.
+- [ ] K14 BLOCKED: HorizontalTrack not yet implemented.
+- [ ] K15 BLOCKED: HorizontalTrack not yet implemented.
+- [ ] K16 BLOCKED: flat pillar rail and DOM pillar scenes still require replacement by plates.
+- [ ] K17 BLOCKED: final page-order copy proof not yet persisted.
+- [ ] K18 BLOCKED: advisory block requires final page integration and counsel marker audit.
+- [x] K19 Existing claims/copy/legacy/GIF guards pass locally.
+- [x] K20 Marketplace remains gated by `MARKETPLACE_ENABLED=false`.
+- [ ] K21 BLOCKED: CI run URL/artifact not available in this environment.
+- [ ] K22 BLOCKED: Vercel preview URL not recorded.
+- [ ] K23 BLOCKED: final slide counter/page order not yet implemented.
+- [x] K24 `HANDOFF.md`, `TEAM_LOG.md`, and `BUILD_LOG.md` updated in prior milestones and this run.

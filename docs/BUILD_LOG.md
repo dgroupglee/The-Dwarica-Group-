@@ -184,3 +184,7 @@ Reference:
 # 2026-12-06 — V3.7 motif and whole-site video delegation
 
 - Added the Principal's updated direction: soldier/formation GIF-derived motion is intentional and should be integrated across the public pitch experience through the navy-graded video pipeline. The earlier no-soldier visual cut is superseded by this newer direction.
+# 2026-12-07 — V3.6 one-run scene plates
+
+- Added the one-run delegation and exact scene preparation script. Imported the supplied Gemini scene images into ignored `assets-source/scenes/` and generated 25 navy-duotone WebP plates plus `public/scenes/manifest.json`.
+- Scene source: William's supplied Gemini generations. Public video clips remain processed MP4/WebM outputs; raw GIF sources remain outside the public bundle.

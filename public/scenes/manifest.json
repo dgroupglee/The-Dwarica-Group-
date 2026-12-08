@@ -1,0 +1,177 @@
+[
+  {
+    "800": "sky-pillar-tops-800.webp",
+    "1600": "sky-pillar-tops-1600.webp",
+    "slug": "sky-pillar-tops",
+    "width": 1408,
+    "height": 768
+  },
+  {
+    "800": "temple-base-steps-800.webp",
+    "1600": "temple-base-steps-1600.webp",
+    "slug": "temple-base-steps",
+    "width": 1408,
+    "height": 768
+  },
+  {
+    "800": "colonnade-low-floor-800.webp",
+    "1600": "colonnade-low-floor-1600.webp",
+    "slug": "colonnade-low-floor",
+    "width": 1408,
+    "height": 768
+  },
+  {
+    "800": "journey-frame-1-800.webp",
+    "1600": "journey-frame-1-1600.webp",
+    "slug": "journey-frame-1",
+    "width": 452,
+    "height": 368
+  },
+  {
+    "800": "journey-frame-2-800.webp",
+    "1600": "journey-frame-2-1600.webp",
+    "slug": "journey-frame-2",
+    "width": 452,
+    "height": 368
+  },
+  {
+    "800": "journey-frame-3-800.webp",
+    "1600": "journey-frame-3-1600.webp",
+    "slug": "journey-frame-3",
+    "width": 453,
+    "height": 368
+  },
+  {
+    "800": "journey-frame-4-800.webp",
+    "1600": "journey-frame-4-1600.webp",
+    "slug": "journey-frame-4",
+    "width": 452,
+    "height": 368
+  },
+  {
+    "800": "journey-frame-5-800.webp",
+    "1600": "journey-frame-5-1600.webp",
+    "slug": "journey-frame-5",
+    "width": 452,
+    "height": 368
+  },
+  {
+    "800": "journey-frame-6-800.webp",
+    "1600": "journey-frame-6-1600.webp",
+    "slug": "journey-frame-6",
+    "width": 453,
+    "height": 368
+  },
+  {
+    "800": "temple-frame-dusk-800.webp",
+    "1600": "temple-frame-dusk-1600.webp",
+    "slug": "temple-frame-dusk",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "storm-colonnade-steps-800.webp",
+    "1600": "storm-colonnade-steps-1600.webp",
+    "slug": "storm-colonnade-steps",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "moonlit-corridor-800.webp",
+    "1600": "moonlit-corridor-1600.webp",
+    "slug": "moonlit-corridor",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "single-pillar-figures-800.webp",
+    "1600": "single-pillar-figures-1600.webp",
+    "slug": "single-pillar-figures",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "pillar-ring-dusk-800.webp",
+    "1600": "pillar-ring-dusk-1600.webp",
+    "slug": "pillar-ring-dusk",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "fog-temple-corner-800.webp",
+    "1600": "fog-temple-corner-1600.webp",
+    "slug": "fog-temple-corner",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "pillar-base-closeup-800.webp",
+    "1600": "pillar-base-closeup-1600.webp",
+    "slug": "pillar-base-closeup",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "riders-in-fog-800.webp",
+    "1600": "riders-in-fog-1600.webp",
+    "slug": "riders-in-fog",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "guards-corridor-800.webp",
+    "1600": "guards-corridor-1600.webp",
+    "slug": "guards-corridor",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "banner-fog-corridor-800.webp",
+    "1600": "banner-fog-corridor-1600.webp",
+    "slug": "banner-fog-corridor",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "800": "navy-corridor-dark-800.webp",
+    "1600": "navy-corridor-dark-1600.webp",
+    "slug": "navy-corridor-dark",
+    "width": 1408,
+    "height": 768
+  },
+  {
+    "800": "looking-up-dark-800.webp",
+    "1600": "looking-up-dark-1600.webp",
+    "slug": "looking-up-dark",
+    "width": 1408,
+    "height": 768
+  },
+  {
+    "800": "portal-frame-1-800.webp",
+    "1600": "portal-frame-1-1600.webp",
+    "slug": "portal-frame-1",
+    "width": 695,
+    "height": 375
+  },
+  {
+    "800": "portal-frame-2-800.webp",
+    "1600": "portal-frame-2-1600.webp",
+    "slug": "portal-frame-2",
+    "width": 695,
+    "height": 375
+  },
+  {
+    "800": "portal-frame-3-800.webp",
+    "1600": "portal-frame-3-1600.webp",
+    "slug": "portal-frame-3",
+    "width": 695,
+    "height": 375
+  },
+  {
+    "800": "portal-frame-4-800.webp",
+    "1600": "portal-frame-4-1600.webp",
+    "slug": "portal-frame-4",
+    "width": 695,
+    "height": 375
+  }
+]
