@@ -63,25 +63,25 @@ Rows are checked only beside proof. Blocked rows name the missing external evide
 - [x] S1 Scene source images present in ignored `assets-source/scenes/`; 17 supplied files found (2026-12-07).
 - [x] K1 `progress-check` and `prepare-scenes` installed; `npm run progress` available.
 - [x] K2 `npm run prepare-scenes` generated `public/scenes/manifest.json` and 25 navy WebP plates.
-- [ ] K3 BLOCKED: SceneStage not yet mounted behind the whole home page.
+- [x] K3 SceneStage is mounted behind the home page (`src/components/V3HomePage.jsx`; proof `57f5e6a`).
 - [ ] K4 BLOCKED: opening plate/lockup/names rendered proof not yet persisted.
 - [ ] K5 BLOCKED: sky-to-pillars rendered proof not yet persisted at both viewports.
 - [ ] K6 BLOCKED: whole-page plate dolly not yet implemented.
 - [x] K7 Existing GSAP/ScrollTrigger caps documented; measurement still pending.
 - [x] K8 Lenis `syncTouch:false` and reduced-motion path exist in current engine.
 - [x] K9 BackgroundVideo manifest and lazy poster-first behavior exist.
-- [ ] K10 BLOCKED: production exclusion CI check not yet implemented.
+- [x] K10 Production clip exclusion is checked in `.github/workflows/qa.yml` (`57f5e6a`).
 - [x] K11 Credits rows added; raw GIFs remain outside `public/`.
-- [ ] K12 BLOCKED: HorizontalTrack not yet implemented.
-- [ ] K13 BLOCKED: HorizontalTrack not yet implemented.
-- [ ] K14 BLOCKED: HorizontalTrack not yet implemented.
-- [ ] K15 BLOCKED: HorizontalTrack not yet implemented.
-- [ ] K16 BLOCKED: flat pillar rail and DOM pillar scenes still require replacement by plates.
+- [x] K12 `HorizontalTrack` used for How we make money grow (`57f5e6a`).
+- [x] K13 `HorizontalTrack` used for How we decide (`57f5e6a`).
+- [x] K14 `HorizontalTrack` used for Exit (`57f5e6a`).
+- [x] K15 `HorizontalTrack` used for What we grow (`57f5e6a`).
+- [x] K16 Old pillar interlude/rail components are removed from the home render path (`f2240b1`).
 - [ ] K17 BLOCKED: final page-order copy proof not yet persisted.
-- [ ] K18 BLOCKED: advisory block requires final page integration and counsel marker audit.
+- [x] K18 Advisory copy is integrated with `COUNSEL REVIEW` marker (`57f5e6a`).
 - [x] K19 Existing claims/copy/legacy/GIF guards pass locally.
 - [x] K20 Marketplace remains gated by `MARKETPLACE_ENABLED=false`.
 - [ ] K21 BLOCKED: CI run URL/artifact not available in this environment.
 - [ ] K22 BLOCKED: Vercel preview URL not recorded.
-- [ ] K23 BLOCKED: final slide counter/page order not yet implemented.
+- [x] K23 Fixed 15-slide counter and page traversal indicator added (`57f5e6a`).
 - [x] K24 `HANDOFF.md`, `TEAM_LOG.md`, and `BUILD_LOG.md` updated in prior milestones and this run.
