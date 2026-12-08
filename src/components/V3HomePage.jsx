@@ -737,18 +737,6 @@ function BusinessOwnersSection() {
   );
 }
 
-function FooterColonnade() {
-  return (
-    <div className="footer-colonnade" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, index) => (
-        <svg className="footer-column" key={index} viewBox="0 0 80 400" focusable="false">
-          <use href="#column" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 function SlideCounter() {
   const [current, setCurrent] = useState(1);
   useEffect(() => {
@@ -774,11 +762,11 @@ export default function V3HomePage() {
       <div className="v3-content-flow">
         <AboutSection />
         <PrivateEquitySection />
-        <HorizontalTrack id="how-we-grow" label="How we make money grow" panels={growChapters.map(({ headline, body }) => ({ title: headline, body }))} />
+        <HorizontalTrack id="how-we-grow" label="How we make money grow" subline="We buy good businesses, make them better, and decide with our partners what comes next." panels={growChapters.map(({ headline, body }) => ({ title: headline, body }))} />
         <HorizontalTrack id="how-we-decide-track" label="How we decide" panels={decisionQuestions.map(([title, body]) => ({ title, body }))} />
         <OperateSection />
         <HorizontalTrack id="exit-track" label="Exit" panels={[{ title: 'Plan first', body: 'We think about the next owner before we become the current one.' }, { title: 'Build clearly', body: 'A company that is well run and easy to understand has more choices.' }, { title: 'Choose what is next', body: 'We decide with our partners whether to keep building or hand it to the next owner.' }]} />
-        <HorizontalTrack id="what-we-grow" label="What we grow" panels={[
+        <HorizontalTrack id="what-we-grow" label="What we grow" subline="Real estate and operating businesses, from the local trades to the industrial." panels={[
           ['Commercial real estate', 'Commercial buildings, retail centers, and commercial land. We look for strong locations and room to improve.'],
           ['Residential real estate', 'Single-family homes, duplexes, and larger residential properties. We look for homes that can be improved and held, or handed to the next owner.'],
           ['HVAC and home services', 'Trades with steady local demand and repeat customers. We add systems, sales, and management so the business can grow beyond its founder.'],
@@ -795,7 +783,7 @@ export default function V3HomePage() {
         <TeamSection />
         <BusinessOwnersSection />
         <div id="contact"><CapitalDesk /></div>
-        <footer className="v3-footer"><FooterColonnade /><div className="v3-wrap footer-grid">
+        <footer className="v3-footer"><div className="v3-wrap footer-grid">
           <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong><p className="footer-motto">{V3_MOTTO}</p></div>
           <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a>{MARKETPLACE_ENABLED ? <Link to="/market">Marketplace</Link> : null}<Link to="/lp-portal">LP Portal</Link></nav>
           <p>Nothing on this site is an offer or a solicitation.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>

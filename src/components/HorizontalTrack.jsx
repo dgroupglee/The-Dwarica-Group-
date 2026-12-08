@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HorizontalTrack({ id, label, panels }) {
+export default function HorizontalTrack({ id, label, subline, panels }) {
   const root = useRef(null);
   const track = useRef(null);
   useLayoutEffect(() => {
@@ -20,7 +20,7 @@ export default function HorizontalTrack({ id, label, panels }) {
   }, [panels.length]);
   return <section ref={root} id={id} className="horizontal-track v3-section" aria-label={label}>
     <div className="horizontal-track__stage">
-      <div className="horizontal-track__header"><span className="v3-kicker">{label}</span><span className="horizontal-track__counter">01 / {String(panels.length).padStart(2, '0')}</span></div>
+      <div className="horizontal-track__header"><div><span className="v3-kicker">{label}</span>{subline ? <p className="horizontal-track__subline">{subline}</p> : null}</div><span className="horizontal-track__counter">01 / {String(panels.length).padStart(2, '0')}</span></div>
       <div ref={track} className="horizontal-track__row" tabIndex="0">
         {panels.map((panel, index) => <motion.article className="horizontal-track__panel" key={panel.title} whileInView={{ opacity: 1 }} initial={{ opacity: .48 }} viewport={{ once: true, amount: .5 }}><span className="horizontal-track__number">0{index + 1}</span><h2>{panel.title}</h2><p>{panel.body}</p></motion.article>)}
       </div>
