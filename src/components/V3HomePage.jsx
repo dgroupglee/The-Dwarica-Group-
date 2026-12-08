@@ -809,11 +809,26 @@ function FooterColonnade() {
   );
 }
 
+function SlideCounter() {
+  const [current, setCurrent] = useState(1);
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll('.v3-content-flow > section, .v3-content-flow > div[id="contact"]'));
+    const update = () => {
+      const index = sections.reduce((active, section, i) => section.getBoundingClientRect().top <= window.innerHeight * 0.42 ? i + 1 : active, 1);
+      setCurrent(Math.min(15, index));
+    };
+    update(); window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return <span className="v3-slide-counter" aria-label={`Slide ${current} of 15`}>{String(current).padStart(2, '0')} / 15</span>;
+}
+
 export default function V3HomePage() {
   return (
     <div className="v3-public-home">
       <ColumnSymbolDefinitions />
       <SceneStage />
+      <SlideCounter />
       <PageSectionMotion />
       <OpeningSequence />
       <div className="v3-content-flow">
