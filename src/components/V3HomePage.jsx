@@ -761,10 +761,8 @@ export default function V3HomePage() {
       <OpeningSequence />
       <div className="v3-content-flow">
         <AboutSection />
-        <PrivateEquitySection />
         <HorizontalTrack id="how-we-grow" label="How we make money grow" subline="We buy good businesses, make them better, and decide with our partners what comes next." panels={growChapters.map(({ headline, body }) => ({ title: headline, body }))} />
         <HorizontalTrack id="how-we-decide-track" label="How we decide" panels={decisionQuestions.map(([title, body]) => ({ title, body }))} />
-        <OperateSection />
         <HorizontalTrack id="exit-track" label="Exit" panels={[{ title: 'Plan first', body: 'We think about the next owner before we become the current one.' }, { title: 'Build clearly', body: 'A company that is well run and easy to understand has more choices.' }, { title: 'Choose what is next', body: 'We decide with our partners whether to keep building or hand it to the next owner.' }]} />
         <HorizontalTrack id="what-we-grow" label="What we grow" subline="Real estate and operating businesses, from the local trades to the industrial." panels={[
           ['Commercial real estate', 'Commercial buildings, retail centers, and commercial land. We look for strong locations and room to improve.'],
@@ -777,6 +775,7 @@ export default function V3HomePage() {
           ['Energy and industrial', 'Industrial and energy businesses where steady operations and sound equipment create lasting value. We study them closely before we commit.']
         ].map(([title, body]) => ({ title, body }))} />
         <DiligenceSection />
+        <OperateSection />
         <PrinciplesSection />
         {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}
         {INVESTOR_SECTIONS_ENABLED ? <><InvestorsSection /><LimitedPartnerSection /><GPAdvisorySection /></> : null}
