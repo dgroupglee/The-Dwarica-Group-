@@ -63,3 +63,4 @@ Added the whole-site motif/video delegation covering supplied GIF-derived videos
 
 Added `SceneStage`, `HorizontalTrack`, supplied-clip staging, and production exclusion hooks. Removed the homepage render path's DOM pillar rail/interlude components. Protected auth, portal, admin, and Supabase logic untouched.
 - 2026-12-07: V3.6 second pass corrected the whole-page plate window and added section-band clip rotation. No protected auth, portal, admin, or Supabase files were changed.
+- 2026-12-08: CI/Preview audit completed for `c1729c0`; no main merge, production deployment, auth/portal/admin, or Supabase changes.
