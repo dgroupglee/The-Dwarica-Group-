@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { VIDEO_SLOTS } from '../data/videoSlots';
+import { BACKGROUND_CLIPS } from '../data/backgrounds';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,7 +33,7 @@ export default function SceneStage() {
   }, []);
   return <div ref={root} className="scene-stage" aria-hidden="true">
     {PLATES.slice(0, 3).map((slug, index) => <img key={slug} className={`scene-stage__plate plate-${index}`} src={`/scenes/${slug}-1600.webp`} srcSet={`/scenes/${slug}-800.webp 800w, /scenes/${slug}-1600.webp 1600w`} sizes="100vw" alt="" decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />)}
-    <div className="scene-stage__video"><video muted loop playsInline preload="metadata"><source src={VIDEO_SLOTS.procession.mp4} type="video/mp4" /></video></div>
+    {BACKGROUND_CLIPS.procession.mp4 ? <div className="scene-stage__video"><video muted loop playsInline preload="metadata"><source src={BACKGROUND_CLIPS.procession.mp4} type="video/mp4" /></video></div> : null}
     <div className="scene-stage__vignette" />
   </div>;
 }

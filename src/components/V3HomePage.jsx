@@ -73,12 +73,13 @@ const leaders = [
 ];
 
 const growChapters = [
-  { numeral: '01', headline: 'Buy it right.', body: 'We look for companies that already make money and have a loyal customer base. We would rather buy a solid business at a fair price than a hyped one.' },
-  { numeral: '02', headline: 'Learn it inside out.', body: 'Before we change anything, we study how the business actually runs: the customers, the team, the numbers, and where the money leaks.' },
-  { numeral: '03', headline: 'Put the right people in charge.', body: 'A business grows when the people running it are good at it and care about the result. We find them, or we build them.' },
-  { numeral: '04', headline: 'Grow what works.', body: 'More customers, more locations, new services, better prices where they are earned. We put effort where it pays back.' },
-  { numeral: '05', headline: 'Reinvest.', body: 'The cash a company earns goes back into the next step of growth, and into the next business.' },
-  { numeral: '06', headline: 'Aim big.', body: 'Our goal is to grow each company we own five to ten times its original size over time. That is an ambition and a standard we hold ourselves to. It is not a promise or a forecast.' },
+  { numeral: '01', headline: 'Buy well.', body: 'The price we pay shapes everything after it. We hold the line on price.' },
+  { numeral: '02', headline: 'Know the business.', body: 'The numbers are the starting point. We study the industry, how cash moves, what the business owes, and the people who run it.' },
+  { numeral: '03', headline: 'Grow what it earns.', body: 'Owners measure a business by what it earns: EBITDA for larger companies and SDE for smaller ones. We grow that number by adding customers, tightening costs, and strengthening the team.' },
+  { numeral: '04', headline: 'Combine like businesses.', body: "In a market with many small players and no clear leader, bringing several together can create a company none of them could be alone. That's called a roll-up. A larger, steadier company is often valued higher than small ones." },
+  { numeral: '05', headline: 'Plan the exit first.', body: "Before we buy, we ask who buys it next and why. If we can't answer, we keep looking." },
+  { numeral: '06', headline: 'Say it plainly.', body: "Our partners hear how it's going in plain words, the good news and the bad." },
+  { numeral: '07', headline: 'Aim high.', body: 'Our goal is to grow each company we own five to ten times its original size over time. It is a standard we hold ourselves to, not a forecast.' },
 ];
 
 const principleChapters = [
@@ -547,7 +548,8 @@ function LimitedPartnerSection() {
 }
 
 function GPAdvisorySection() {
-  return <section className="v3-section v3-copy-section" id="for-gps" aria-labelledby="for-gps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For GPs and advising</span><h2 id="for-gps-title">Operators first. Advisors to GPs and deal teams.</h2><p>On our own acquisitions, we operate as the general partner. We source disciplined opportunities and run deep due diligence across the business and its leadership.</p><p>We back strong operators and build a bigger, more profitable company with a clear exit path. Alongside our own portfolio, we advise other GPs, emerging funds, and family or operating groups.</p><p>We help structure and position funds and transactions, align capital with motivated buyers and partners, and execute cleanly from entry to exit.</p></div></section>;
+  /* COUNSEL REVIEW: keep this copy pending legal clearance. */
+  return <section className="v3-section v3-copy-section" id="for-gps" aria-labelledby="for-gps-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">For GPs and advising</span><h2 id="for-gps-title">Advisory and consulting.</h2><p>We're developing two services for owners and operators: consulting to help a business grow, and M&amp;A advisory for owners preparing for what's next. We help owners get ready, find the right next owner, and structure the transaction.</p></div></section>;
 }
 
 function CodeFormationScene({ progress, staticScene }) {
@@ -772,7 +774,7 @@ function TeamSection() {
           {['William Dwarica', 'Dion Dwarica'].map((name) => (
             <li key={name}>
               <div className="team-portrait" aria-hidden="true"><span>{name}</span></div>
-              <div><h3>{name}</h3><p>Co-Principal</p><small>Biography pending.</small></div>
+              <div><h3>{name}</h3><p>Co-Principal</p><small>Biography will be added when supplied.</small></div>
             </li>
           ))}
         </ul>
@@ -816,17 +818,20 @@ export default function V3HomePage() {
       <OpeningSequence />
       <div className="v3-content-flow">
         <AboutSection />
-        <StrategiesSection />
         <HorizontalTrack id="how-we-grow" label="How we make money grow" panels={growChapters.map(({ headline, body }) => ({ title: headline, body }))} />
-        <StrategyColonnade />
         <HorizontalTrack id="how-we-decide-track" label="How we decide" panels={decisionQuestions.map(([title, body]) => ({ title, body }))} />
         <OperateSection />
-        <section className="v3-section grow" id="grow" aria-labelledby="grow-title">
-          <div className="v3-wrap"><header><span className="v3-kicker">How we grow</span><h2 id="grow-title">How we grow a company.</h2></header><ScrollChapters chapters={growChapters} sectionClassName="grow-chapters" /></div>
-        </section>
-        <CompoundingSection />
         <HorizontalTrack id="exit-track" label="Exit" panels={[{ title: 'Plan first', body: 'We think about the next owner before we become the current one.' }, { title: 'Build clearly', body: 'A company that is well run and easy to understand has more choices.' }, { title: 'Choose what is next', body: 'We decide with our partners whether to keep building or hand it to the next owner.' }]} />
-        <HorizontalTrack id="what-we-grow" label="What we grow" panels={strategies.concat([{ title: 'HVAC and Home Services', detail: 'Steady local demand and repeat customers.' }, { title: 'Healthcare and Energy', detail: 'Sectors we study closely before committing.' }]).slice(0, 8).map((item) => ({ title: item.title, body: item.detail || 'Businesses and property with room to improve.' }))} />
+        <HorizontalTrack id="what-we-grow" label="What we grow" panels={[
+          ['Commercial real estate', 'Commercial buildings, retail centers, and commercial land. We look for strong locations and room to improve.'],
+          ['Residential real estate', 'Single-family homes, duplexes, and larger residential properties. We look for homes that can be improved and held, or handed to the next owner.'],
+          ['HVAC and home services', 'Trades with steady local demand and repeat customers. We add systems, sales, and management so the business can grow beyond its founder.'],
+          ['Restaurants and hospitality', 'Concepts with loyal guests and room to grow. We tighten operations, protect quality, and expand with care.'],
+          ['Jewelry and luxury retail', 'Stores and sources with trusted reputations. We grow the customer base and the supply behind it.'],
+          ['Healthcare and care services', 'Practices and providers with steady demand. We strengthen operations and staffing.'],
+          ['Automotive and transportation', 'Dealers, limousine services, and fleets with reliable cash flow. We improve utilization and service.'],
+          ['Energy and industrial', 'Industrial and energy businesses where steady operations and sound equipment create lasting value. We study them closely before we commit.']
+        ].map(([title, body]) => ({ title, body }))} />
         <DiligenceSection />
         <PrinciplesSection />
         {MARKETPLACE_ENABLED ? <MarketplaceSection /> : null}

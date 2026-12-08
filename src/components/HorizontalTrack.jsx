@@ -1,9 +1,24 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function HorizontalTrack({ id, label, panels }) {
+  const root = useRef(null);
   const track = useRef(null);
-  return <section id={id} className="horizontal-track v3-section" aria-label={label}>
+  useLayoutEffect(() => {
+    if (!root.current || !track.current || window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) return undefined;
+    const context = gsap.context(() => {
+      const distance = () => Math.max(0, track.current.scrollWidth - window.innerWidth + 48);
+      gsap.to(track.current, { x: () => -distance(), ease: 'none', scrollTrigger: {
+        trigger: root.current, start: 'top top', end: () => `+=${distance() + window.innerHeight * 1.6}`, pin: true, scrub: true, invalidateOnRefresh: true
+      }});
+    }, root);
+    return () => context.revert();
+  }, [panels.length]);
+  return <section ref={root} id={id} className="horizontal-track v3-section" aria-label={label}>
     <div className="horizontal-track__stage">
       <div className="horizontal-track__header"><span className="v3-kicker">{label}</span><span className="horizontal-track__counter">01 / {String(panels.length).padStart(2, '0')}</span></div>
       <div ref={track} className="horizontal-track__row" tabIndex="0">
