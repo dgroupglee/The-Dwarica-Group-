@@ -1,5 +1,6 @@
 export const BACKGROUND_CLIPS = {
-  opening: { poster: null, mp4: null, webm: null, opacity: 0.28, tone: 'navy' },
-  equity: { poster: null, mp4: null, webm: null, opacity: 0.3, tone: 'deep' },
-  exit: { poster: null, mp4: null, webm: null, opacity: 0.28, tone: 'navy' },
+  opening: { poster: '/video/posters/opening.svg', mp4: null, webm: null, opacity: 0.28, tone: 'navy' },
+  equity: { poster: '/video/posters/equity.svg', mp4: null, webm: null, opacity: 0.3, tone: 'deep' },
+  exit: { poster: '/video/posters/exit.svg', mp4: null, webm: null, opacity: 0.28, tone: 'navy' },
+  procession: { poster: '/video/posters/procession.svg', mp4: null, webm: null, opacity: 0.24, tone: 'deep' },
 };
