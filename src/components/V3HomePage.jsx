@@ -10,17 +10,15 @@ import { ESCROW_COPY_LIVE } from '../config/escrow';
 import useMappedScrollValue from '../motion/useMappedScrollValue';
 import '../v3-home.css';
 import { MARKETPLACE_ENABLED } from '../config/features';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScrollEngine } from '../utils/scrollEngine';
-import BackgroundVideo from './BackgroundVideo';
 import PillarInterlude from './PillarInterlude';
-import { BACKGROUND_CLIPS } from '../data/backgrounds';
-import PillarScrollRail from './PillarScrollRail';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const V3_MOTTO = 'Own it. Grow it. Pass it on.';
+const OPENING_VIDEO = {
+  desktop: '/media/v7/hero-descent.mp4',
+  mobile: '/media/v7/hero-descent_m.mp4',
+  poster: '/media/v7/hero-poster.webp',
+};
 
 const strategies = [
   {
@@ -98,35 +96,15 @@ const compoundingSteps = [
   { title: '04 Hold.', body: <>We keep building, and we decide with our partners what's next. The <Term term="exit">exit</Term> is that choice.</> },
 ];
 
-function ColumnSymbolDefinitions() {
+function V3SymbolDefinitions() {
   return (
     <svg className="v3-symbol-definitions" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="doric-shade" x1="0" x2="1">
-          <stop offset="0" stopColor="#C9D3E0" stopOpacity=".9" />
-          <stop offset=".28" stopColor="#86ACD9" stopOpacity=".62" />
-          <stop offset=".62" stopColor="#274D7C" stopOpacity=".72" />
-          <stop offset="1" stopColor="#111B2E" stopOpacity=".96" />
-        </linearGradient>
+        <symbol id="standard" viewBox="0 0 40 140">
+          <rect x="18" y="0" width="4" height="140" fill="var(--steel-500)" />
+          <rect x="22" y="8" width="16" height="22" fill="var(--steel-500)" />
+        </symbol>
       </defs>
-      <symbol id="column" viewBox="0 0 80 400">
-        <rect x="2" y="14" width="76" height="10" rx="2" fill="url(#doric-shade)" />
-        <rect x="6" y="24" width="68" height="16" rx="3" fill="url(#doric-shade)" />
-        <path d="M14 40 Q11 190 14 340 H66 Q69 190 66 40 Z" fill="url(#doric-shade)" />
-        <g fill="#0B1220" opacity=".26">
-          <path d="M18 47 Q16 190 18 333 H22 Q20 190 22 47Z" />
-          <path d="M27 43 Q25 190 27 337 H31 Q29 190 31 43Z" />
-          <path d="M36 41 Q34 190 36 339 H40 Q38 190 40 41Z" />
-          <path d="M45 41 Q43 190 45 339 H49 Q47 190 49 41Z" />
-          <path d="M54 43 Q52 190 54 337 H58 Q56 190 58 43Z" />
-        </g>
-        <rect x="6" y="340" width="68" height="14" rx="2" fill="url(#doric-shade)" />
-        <rect x="2" y="354" width="76" height="10" rx="2" fill="url(#doric-shade)" />
-      </symbol>
-      <symbol id="standard" viewBox="0 0 40 140">
-        <rect x="18" y="0" width="4" height="140" fill="var(--steel-500)" />
-        <rect x="22" y="8" width="16" height="22" fill="var(--steel-500)" />
-      </symbol>
     </svg>
   );
 }
@@ -135,63 +113,108 @@ function StandardIcon({ className = '' }) {
   return <svg className={className} viewBox="0 0 40 140" aria-hidden="true" focusable="false"><use href="#standard" /></svg>;
 }
 
-function ColumnLayer({ count, className = '' }) {
+function OpeningMediaControls({ mode, onModeChange }) {
   return (
-    <div className={`opening-column-layer ${className}`} aria-hidden="true">
-      {Array.from({ length: count }, (_, index) => (
-        <svg className="opening-column" key={index} viewBox="0 0 80 400" focusable="false">
-          <use href="#column" />
-        </svg>
+    <div className="opening-media-controls" role="group" aria-label="Opening footage mode">
+      {[['hybrid', 'Hybrid'], ['flight', 'Flight'], ['video', 'Video']].map(([option, label]) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={mode === option}
+          onClick={() => onModeChange(option)}
+        >
+          {option}
+        </button>
       ))}
     </div>
   );
 }
 
-function OpeningSequence() {
+function OpeningMediaBackground({ mode }) {
+  const videoRef = useRef(null);
+  const reduced = useReducedMotion();
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+  const [videoReady, setVideoReady] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const syncVideoToPage = useCallback((progress) => {
+    const video = videoRef.current;
+    if (reduced || !video || video.readyState < 1 || !Number.isFinite(video.duration) || video.duration <= 0) return;
+    const endTime = Math.max(0, video.duration - 0.02);
+    const nextTime = Math.min(endTime, Math.max(0, progress * endTime));
+    if (Math.abs(video.currentTime - nextTime) <= 0.04) return;
+    try {
+      video.currentTime = nextTime;
+    } catch (error) {
+      console.error('Background footage could not follow page scroll.', error);
+    }
+  }, [reduced]);
+
+  useMotionValueEvent(scrollYProgress, 'change', syncVideoToPage);
+
+  useEffect(() => {
+    const syncViewport = () => {
+      setMobile(window.innerWidth < 768);
+      setVideoReady(false);
+    };
+    window.addEventListener('resize', syncViewport, { passive: true });
+    return () => window.removeEventListener('resize', syncViewport);
+  }, []);
+
+  return (
+    <div className="v3-site-media" data-media-mode={mode} aria-hidden="true">
+      <img
+        className={videoReady ? 'v3-site-media__poster is-hidden' : 'v3-site-media__poster'}
+        src={OPENING_VIDEO.poster}
+        alt=""
+        decoding="async"
+      />
+      {!reduced ? (
+        <video
+          key={mobile ? 'mobile' : 'desktop'}
+          ref={videoRef}
+          className="v3-site-media__video"
+          muted
+          playsInline
+          preload="auto"
+          poster={OPENING_VIDEO.poster}
+          src={mobile ? OPENING_VIDEO.mobile : OPENING_VIDEO.desktop}
+          onLoadedData={() => {
+            videoRef.current?.pause();
+            setVideoReady(true);
+            syncVideoToPage(scrollYProgress.get());
+          }}
+          onError={(event) => {
+            setVideoReady(false);
+            console.error('Background footage could not be loaded.', event.currentTarget.error);
+          }}
+        />
+      ) : null}
+      <div className="v3-site-media__vignette" />
+    </div>
+  );
+}
+
+function OpeningSequence({ mediaMode, onMediaModeChange }) {
   const wrapperRef = useRef(null);
   const markRef = useRef(null);
   const reduced = useReducedMotion();
   const lowPower = typeof navigator !== 'undefined' && navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 4;
-  const mobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const [handoffTarget, setHandoffTarget] = useState({ x: 0, y: 0, scale: 1 });
   const { scrollYProgress: p } = useScroll({ target: wrapperRef, offset: ['start start', 'end end'] });
   const markScale = useMappedScrollValue(p, [0.1, 0.4], [1, handoffTarget.scale]);
   const markX = useMappedScrollValue(p, [0.1, 0.4], [0, handoffTarget.x]);
   const markY = useMappedScrollValue(p, [0.1, 0.4], [0, handoffTarget.y]);
+  const markRotation = useMappedScrollValue(p, [0, 0.12, 0.4], [0, 360, 360]);
   const markOpacity = useMappedScrollValue(p, [0.36, 0.4], [1, 0]);
   const headerOpacity = useMappedScrollValue(p, [0.36, 0.4], [0, 1]);
   const lockupTextOpacity = useMappedScrollValue(p, [0.12, 0.3], [1, 0]);
-  const backX = useMappedScrollValue(p, [0.25, 0.7], ['10vw', '-10vw']);
-  const backOpacity = useMappedScrollValue(p, [0.25, 0.34], [0, 0.35]);
-  const midX = useMappedScrollValue(p, [0.25, 0.7], ['22vw', '-22vw']);
-  const midOpacity = useMappedScrollValue(p, [0.25, 0.34], [0, 0.6]);
-  const frontX = useMappedScrollValue(p, [0.25, 0.7], ['40vw', '-40vw']);
-  const frontOpacity = useMappedScrollValue(p, [0.25, 0.34], [0, 1]);
-  const leftX = useMappedScrollValue(p, [0.55, 0.75], ['-6vw', '0vw']);
-  const rightX = useMappedScrollValue(p, [0.55, 0.75], ['6vw', '0vw']);
-  const bottomY = useMappedScrollValue(p, [0.55, 0.75], ['6vh', '0vh']);
-  const headlineOpacity = useMappedScrollValue(p, [0.55, 0.72, 1], [0, 1, 1]);
-  const mottoOpacity = useMappedScrollValue(p, [0.75, 0.9, 1], [0, 1, 1]);
+  const mottoOpacity = useMappedScrollValue(p, [0.84, 0.94, 1], [0, 1, 1]);
+  const mediaControls = reduced ? null : <OpeningMediaControls mode={mediaMode} onModeChange={onMediaModeChange} />;
 
   useLayoutEffect(() => {
     if (reduced || lowPower || !wrapperRef.current) return undefined;
     initScrollEngine();
-    const context = gsap.context(() => {
-      gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: wrapperRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      })
-        .to('.opening-sky', { yPercent: -12 }, 0.1)
-        .fromTo('.opening-platform', { yPercent: 30 }, { yPercent: 0 }, 0.1)
-        .to('.opening-watermark', { opacity: 0.08 }, 0.2);
-    }, wrapperRef);
-    return () => context.revert();
+    return undefined;
   }, [lowPower, reduced]);
 
   useLayoutEffect(() => {
@@ -216,7 +239,7 @@ function OpeningSequence() {
         return;
       }
       const sourceCenterX = window.innerWidth / 2;
-      const sourceCenterY = stageRect.top + stageRect.height / 2 - 42;
+      const sourceCenterY = stageRect.top + stageRect.height * 0.55 - 42;
       setHandoffTarget({
         x: rect.left + rect.width / 2 - sourceCenterX,
         y: rect.top + rect.height / 2 - sourceCenterY,
@@ -247,22 +270,11 @@ function OpeningSequence() {
     return (
       <section className="opening opening--static" aria-label="The Dwarica Group">
         <div className="opening-stage">
-          <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div></div>
-          <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
-          <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
           <div className="opening-lockup">
-            <span className="opening-mark-wrap" aria-hidden="true"><DGMark className="opening-mark" color="#FFFFFF" /></span>
+            <span className="opening-mark-wrap" aria-hidden="true"><DGMark className="opening-mark" color="#F7FAFC" /></span>
             <div className="opening-lockup-copy"><h1>The Dwarica Group.</h1><p>PRIVATE EQUITY HOLDING COMPANY</p></div>
           </div>
-          <div className="opening-colonnade opening-colonnade--static" aria-hidden="true">
-            <div className="opening-colonnade-layer opening-colonnade-layer--back"><ColumnLayer count={6} /></div>
-            <div className="opening-colonnade-layer opening-colonnade-layer--mid"><ColumnLayer count={4} /></div>
-            <div className="opening-colonnade-layer opening-colonnade-layer--front"><ColumnLayer count={2} /></div>
-          </div>
-          <div className="opening-static-claim">
-            <h2 className="opening-static-headline">Six strategies. One compounding system.</h2>
-            <p className="opening-motto">{V3_MOTTO}</p>
-          </div>
+          {mediaControls}
         </div>
       </section>
     );
@@ -271,40 +283,24 @@ function OpeningSequence() {
   return (
     <section ref={wrapperRef} className="opening" aria-label="The Dwarica Group">
       <div className="opening-stage">
-        <div className="opening-sky" aria-hidden="true"><div className="opening-clouds"><span /><span /><span /></div></div>
-        <DGMark className="opening-watermark" color="#86ACD9" aria-hidden="true" />
-        <div className="opening-platform" aria-hidden="true"><span /><span /><span /></div>
-        <div className="opening-colonnade" aria-hidden="true">
-          <motion.div className="opening-colonnade-layer opening-colonnade-layer--back" style={{ x: backX, opacity: backOpacity }} data-opening-animated="columns-back">
-            <ColumnLayer count={6} />
-          </motion.div>
-          <motion.div className="opening-colonnade-layer opening-colonnade-layer--mid" style={{ x: midX, opacity: midOpacity }} data-opening-animated="columns-mid">
-            <ColumnLayer count={4} />
-          </motion.div>
-          <motion.div className="opening-colonnade-layer opening-colonnade-layer--front" style={{ x: frontX, opacity: frontOpacity }} data-opening-animated="columns-front">
-            <ColumnLayer count={2} />
-          </motion.div>
-        </div>
         <div className="opening-lockup">
-          <motion.div
-            ref={markRef}
-            className="opening-mark-mover"
-            style={{ x: markX, y: markY, scale: markScale, opacity: markOpacity }}
-            data-opening-animated="mark"
-          >
-            <DGMark className="opening-mark" color="#FFFFFF" aria-hidden="true" />
-          </motion.div>
-          <motion.div className="opening-lockup-copy" style={{ opacity: lockupTextOpacity }} data-opening-animated="lockup-copy">
-            <h1>The Dwarica Group.</h1>
-            <p>PRIVATE EQUITY HOLDING COMPANY</p>
-          </motion.div>
+          <div className="opening-brand-mover">
+            <motion.div
+              ref={markRef}
+              className="opening-mark-mover"
+              style={{ x: markX, y: markY, scale: markScale, rotate: markRotation, opacity: markOpacity }}
+              data-opening-animated="mark"
+            >
+              <DGMark className="opening-mark" color="#F7FAFC" aria-hidden="true" />
+            </motion.div>
+            <motion.div className="opening-lockup-copy" style={{ opacity: lockupTextOpacity }} data-opening-animated="lockup-copy">
+              <h1>The Dwarica Group.</h1>
+              <p>PRIVATE EQUITY HOLDING COMPANY</p>
+            </motion.div>
+          </div>
         </div>
-        <motion.h2 className="opening-headline" aria-label="Six strategies. One compounding system.">
-          <motion.span style={{ x: leftX, opacity: headlineOpacity }} data-opening-animated="headline-left">Six strategies.</motion.span>
-          <motion.span style={{ x: rightX, opacity: headlineOpacity }} data-opening-animated="headline-middle">One compounding</motion.span>
-          <motion.span style={{ y: bottomY, opacity: headlineOpacity }} data-opening-animated="headline-bottom">system.</motion.span>
-        </motion.h2>
         <motion.p className="opening-motto" style={{ opacity: mottoOpacity }} data-opening-animated="motto">{V3_MOTTO}</motion.p>
+        {mediaControls}
       </div>
     </section>
   );
@@ -373,10 +369,13 @@ function AboutSection() {
             </div>
           </div>
         </div>
-        <div className="about-pillars" aria-label="Strength, honor, family, and legacy">
+        <div className="about-values" aria-label="Strength, honor, family, and legacy">
           {pillars.map(([title, detail]) => (
             <article key={title}>
-              <svg className="about-pillar-column" viewBox="0 0 80 400" aria-hidden="true" focusable="false"><use href="#column" /></svg>
+              <svg className="about-value-icon" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                <path d="M8 48h40M12 46V19l16-10 16 10v27M20 46V24h16v22M17 19h22" />
+                <path d="M24 28h8v8h-8zM15 27h5v7h-5zM36 27h5v7h-5z" />
+              </svg>
               <span>{title}</span>
               <p>{detail}</p>
             </article>
@@ -501,7 +500,7 @@ const privateEquityCards = [
 ];
 
 function PrivateEquitySection() {
-  return <section className="v3-section v3-copy-section" id="private-equity" aria-labelledby="private-equity-title"><BackgroundVideo clip={BACKGROUND_CLIPS.equity} /><div className="v3-wrap"><span className="v3-kicker">Private equity</span><h2 id="private-equity-title">Private equity, in plain English.</h2><p className="v3-section-lead">We buy good businesses, make them better, and hand them to the next owner at the right time.</p><div className="v3-flash-list">{privateEquityCards.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>;
+  return <section className="v3-section v3-copy-section" id="private-equity" aria-labelledby="private-equity-title"><div className="v3-wrap"><span className="v3-kicker">Private equity</span><h2 id="private-equity-title">Private equity, in plain English.</h2><p className="v3-section-lead">We buy good businesses, make them better, and hand them to the next owner at the right time.</p><div className="v3-flash-list">{privateEquityCards.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>;
 }
 
 const decisionQuestions = [
@@ -521,7 +520,7 @@ function OperateSection() {
 }
 
 function ExitSection() {
-  return <section className="v3-section v3-copy-section" id="exit" aria-labelledby="exit-title"><BackgroundVideo clip={BACKGROUND_CLIPS.exit} /><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">Exit</span><h2 id="exit-title">Every exit starts before the entry.</h2><p>We think about the next owner before we become the current one. Who would buy this business? What would they need to see? A company that's well run, growing, and easy to understand has more buyers and a better chance at a fair outcome. That's what we build toward. When the time comes, we decide with our partners whether to keep building or hand it to the next owner.</p></div></section>;
+  return <section className="v3-section v3-copy-section" id="exit" aria-labelledby="exit-title"><div className="v3-wrap v3-copy-narrow"><span className="v3-kicker">Exit</span><h2 id="exit-title">Every exit starts before the entry.</h2><p>We think about the next owner before we become the current one. Who would buy this business? What would they need to see? A company that's well run, growing, and easy to understand has more buyers and a better chance at a fair outcome. That's what we build toward. When the time comes, we decide with our partners whether to keep building or hand it to the next owner.</p></div></section>;
 }
 
 function LimitedPartnerSection() {
@@ -777,25 +776,14 @@ function BusinessOwnersSection() {
   );
 }
 
-function FooterColonnade() {
-  return (
-    <div className="footer-colonnade" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, index) => (
-        <svg className="footer-column" key={index} viewBox="0 0 80 400" focusable="false">
-          <use href="#column" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 export default function V3HomePage() {
+  const [mediaMode, setMediaMode] = useState('hybrid');
   return (
     <div className="v3-public-home">
-      <ColumnSymbolDefinitions />
-      <PillarScrollRail />
+      <OpeningMediaBackground mode={mediaMode} />
+      <V3SymbolDefinitions />
       <PageSectionMotion />
-      <OpeningSequence />
+      <OpeningSequence mediaMode={mediaMode} onMediaModeChange={setMediaMode} />
       <div className="v3-content-flow">
         <AboutSection />
         <PillarInterlude label="Lead from the front" />
@@ -819,7 +807,7 @@ export default function V3HomePage() {
         <TeamSection />
         <BusinessOwnersSection />
         <div id="contact"><CapitalDesk /></div>
-        <footer className="v3-footer"><FooterColonnade /><div className="v3-wrap footer-grid">
+        <footer className="v3-footer"><div className="v3-wrap footer-grid">
           <div><DGMark className="footer-mark" color="#5588c2" /><strong>The Dwarica Group</strong><p className="footer-motto">{V3_MOTTO}</p></div>
           <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#strategies">Strategies</a><Link to="/market">Marketplace</Link><Link to="/lp-portal">LP Portal</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms of Sale</Link></nav>
           <p>Legal disclaimer pending counsel.</p><small>© {new Date().getFullYear()} The Dwarica Group</small>

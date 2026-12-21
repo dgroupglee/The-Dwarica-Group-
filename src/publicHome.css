@@ -159,10 +159,10 @@
   --jc-navy: #0b1220;
   --jc-raised: #111b2e;
   --jc-line: #22314a;
-  --jc-ink: #eef3f9;
-  --jc-muted: #c9d3e0;
+  --jc-ink: #1c2633;
+  --jc-muted: #243242;
   --jc-blue: #5588c2;
-  --jc-ice: #a9c9ea;
+  --jc-ice: #465b73;
   --front-ink: var(--jc-ink);
   --front-muted: var(--jc-muted);
   --front-blue: var(--jc-blue);
@@ -172,16 +172,33 @@
   top: 0;
   left: 0;
   width: 100%;
-  border-bottom: 1px solid transparent;
-  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, .62);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .45) 0%, rgba(235, 241, 248, .22) 100%);
   color: var(--jc-ink);
   font-family: Inter, Arial, sans-serif;
-  transition: background-color .28s ease, border-color .28s ease;
+  box-shadow: 0 4px 24px rgba(148, 166, 188, .12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color .28s ease, border-color .28s ease, backdrop-filter .28s ease;
+}
+
+.site-sky-atmosphere {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: url('/sky-descent.svg') center 46% / cover no-repeat;
+  opacity: .055;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .front-nav.is-scrolled {
+  --jc-ink: #eef3f9;
+  --jc-muted: #c9d3e0;
+  --jc-ice: #a9c9ea;
   border-color: rgba(201, 211, 224, .2);
   background: rgba(11, 18, 32, .98);
+  backdrop-filter: blur(18px);
 }
 
 .front-nav__inner {

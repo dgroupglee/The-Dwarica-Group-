@@ -199,6 +199,7 @@ function AppContent() {
     <div className="min-h-screen bg-[var(--canvas)] text-[#F5F5F7]">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navigation />
+      <div className="site-sky-atmosphere" aria-hidden="true" />
       <main id="main-content">
         <AuthSessionRedirect />
         {animatedPublicRoutes ? (

@@ -43,7 +43,7 @@ export default function ImageSequenceScene({ manifest, sequenceSet, progress, re
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
-    const context = canvas.getContext('2d', { alpha: false });
+    const context = canvas.getContext('2d', { alpha: true });
     if (!context) {
       console.error('Image sequence canvas is unavailable; using the code formation scene.');
       onFailure();
@@ -86,8 +86,7 @@ export default function ImageSequenceScene({ manifest, sequenceSet, progress, re
           canvas.width = width;
           canvas.height = height;
         }
-        context.fillStyle = '#0b1220';
-        context.fillRect(0, 0, width, height);
+        context.clearRect(0, 0, width, height);
         const fit = Math.min(width / bitmap.width, height / bitmap.height);
         const drawWidth = bitmap.width * fit;
         const drawHeight = bitmap.height * fit;

@@ -1,5 +1,14 @@
 # V3 Build Log
 
+## 2026-12-18 - Scroll-scrubbed opening footage
+
+- Decision: Add the user's full 10.13-second `gtuiv1web.mp4.mp4` footage as a muted, fixed backdrop across the V3 homepage. Map document scroll/touch progress to the complete clip, and retain the poster for reduced-motion fallback.
+- Decision: Preserve the source footage's natural color rather than applying the prior navy duotone; use a neutral dark vignette for text legibility.
+- Decision: Brighten the opening title and DG mark; the mark spins once as it hands off to the existing header mark. Remove the office-building artwork from the opening, interludes, page rail, and footer.
+- Reason: Integrate the supplied footage into the current landing page without replacing its content or duplicating navigation/sections.
+- Media: Generated natural-color desktop/mobile MP4s (561,587 bytes and 134,107 bytes) plus a matching poster (80,894 bytes), all within the V3.4 budgets. Source authorization is recorded in `docs/credits.md`.
+- Verification: Production Vite build and desktop/mobile browser checks passed, including scroll-linked video progress, mode controls, poster fallback, and no rendered building artwork. `tests/v3-closure.mjs` could not launch because local Playwright Chromium is not installed.
+
 ## 2026-12-01
 
 - Decision: Create the `v3` branch from the current repository commit because no `backup/pre-v3` ref was available locally or on the visible remote refs.
