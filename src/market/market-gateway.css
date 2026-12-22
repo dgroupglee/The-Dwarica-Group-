@@ -1,0 +1,25 @@
+.marketplace-hub{min-height:100vh;padding:clamp(42px,7vw,104px) clamp(20px,5vw,80px) 100px;color:#eee9df;background:#171817;touch-action:pan-y}
+.marketplace-hub-intro{max-width:1150px;margin:0 auto clamp(40px,6vw,88px)}
+.marketplace-hub-kicker{display:block;color:#d0c6b4;font:500 10px/1.4 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.marketplace-hub-intro h1{margin:24px 0 18px;font:500 clamp(50px,8vw,118px)/.84 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+.marketplace-hub-intro p{max-width:54ch;margin:0;color:rgba(238,233,223,.72);font-size:14px;line-height:1.8}
+.marketplace-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1600px;margin:0 auto}
+.marketplace-hub-card{position:relative;isolation:isolate;display:flex;min-height:clamp(440px,54vw,700px);overflow:hidden;background:#282927;color:#eee9df;text-decoration:none}
+.marketplace-hub-card img,.marketplace-hub-card-shade{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.marketplace-hub-card img{object-fit:cover;filter:grayscale(1) brightness(.7);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.marketplace-hub-card:hover img,.marketplace-hub-card:focus-visible img{transform:scale(1.045);filter:grayscale(.7) brightness(.8)}
+.marketplace-hub-card-shade{background:linear-gradient(180deg,rgba(12,13,13,.16),rgba(12,13,13,.18) 35%,rgba(12,13,13,.82))}
+.marketplace-hub-number{position:absolute;top:24px;left:24px;font:10px Arial,sans-serif;letter-spacing:.18em}
+.marketplace-hub-card-copy{display:flex;flex-direction:column;align-self:flex-end;width:100%;padding:28px}
+.marketplace-hub-card-copy strong{max-width:14ch;font:500 clamp(28px,3.2vw,48px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.marketplace-hub-card-copy>span:nth-child(2){max-width:34ch;margin-top:14px;color:rgba(238,233,223,.78);font-size:13px;line-height:1.7}
+.marketplace-hub-enter{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:15px;border-top:1px solid rgba(238,233,223,.36);font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+.marketplace-hub-enter span{font-size:18px}
+.marketplace-hub-escrow{display:grid;grid-template-columns:.8fr 1.6fr;gap:28px 8vw;max-width:1150px;margin:clamp(82px,12vw,170px) auto 0;padding-top:28px;border-top:1px solid rgba(238,233,223,.24)}
+.marketplace-hub-escrow h2{margin:14px 0 0;font:500 clamp(34px,4vw,56px)/.95 Georgia,'Times New Roman',serif}
+.marketplace-hub-escrow ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0;padding:0;list-style:none}
+.marketplace-hub-escrow li{display:flex;gap:12px;color:rgba(238,233,223,.78);font-size:12px;line-height:1.7}
+.marketplace-hub-escrow li span{color:#d0c6b4;font-size:9px;letter-spacing:.15em}
+.marketplace-hub-escrow>p{grid-column:2;margin:0;color:rgba(238,233,223,.55);font-size:11px}
+@media(max-width:850px){.marketplace-hub-grid{grid-template-columns:1fr 1fr}.marketplace-hub-card:last-child{grid-column:1/-1;min-height:480px}.marketplace-hub-escrow{grid-template-columns:1fr}.marketplace-hub-escrow>p{grid-column:1}}
+@media(max-width:560px){.marketplace-hub-grid{grid-template-columns:1fr}.marketplace-hub-card,.marketplace-hub-card:last-child{grid-column:auto;min-height:470px}.marketplace-hub-escrow ol{grid-template-columns:1fr}.marketplace-hub-card-copy{padding:23px}}

@@ -1,78 +1,73 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
+import './market-gateway.css';
 
 const doors = [
   {
     id: 'timepieces',
-    label: 'Door 1',
-    title: 'TIMEPIECES & FINE JEWELRY',
-    subtitle: 'Private watches with clear details and direct access.',
+    number: '01',
+    title: 'Timepieces & Fine Jewelry',
+    description: 'Private watches and jewelry, sourced with clear details and direct access.',
     path: '/market/timepieces',
+    image: '/media/dgroup-source/lucid-origin_S06_Dark_Statement_Wall_16_9_monochrome_stone_architecture_brutalist_slate-blue_-0.jpg',
   },
   {
     id: 'automobiles',
-    label: 'Door 2',
-    title: 'AUTOMOBILES',
-    subtitle: 'Select cars, with records and direct contact.',
+    number: '02',
+    title: 'Automobiles',
+    description: 'Select vehicles, with records and direct contact.',
     path: '/market/automobiles',
+    image: '/media/dgroup-source/lucid-origin_S17_Coupe_3_2_monochrome_stone_architecture_brutalist_slate-blue_shadows_soft_ov-0.jpg',
   },
   {
-    id: 'consign',
-    label: 'Door 3',
-    title: 'CONSIGNMENT & PLACEMENTS',
-    subtitle: 'Private requests for watches, art, cars, and more.',
+    id: 'placements',
+    number: '03',
+    title: 'Private Placements',
+    description: 'A direct route for consignments and considered private requests.',
     path: '/market/consign',
+    image: '/media/dgroup-source/lucid-origin_S05_The_Doorway_monochrome_stone_architecture_brutalist_slate-blue_shadows_brigh-0.jpg',
   },
 ];
 
 export default function MarketGateway() {
-  const ref = useRef(null);
-
   return (
-    <section ref={ref} className="min-h-screen bg-[var(--canvas)] px-4 pb-20 pt-12 text-white md:px-6">
-      <div className="mx-auto mb-8 max-w-[1520px]">
-        <div className="mb-4 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-[var(--silver)] before:h-px before:w-6 before:bg-[var(--silver)]">
-          Three Doors
-        </div>
-        {ESCROW_COPY_LIVE ? (
-          <div id="escrow" className="escrow-market-line mx-auto mb-8 max-w-[1520px]">
-            <strong>How a purchase works.</strong>
-            <ol>{[
-              'You choose a piece or ask us to source it.',
-              'Payment is held by a licensed escrow provider.',
-              'We deliver the piece to you.',
-              'You inspect it.',
-              'Funds are released when you approve.',
-            ].map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol>
-            <p>If we can't source a piece, escrow returns your funds in full.</p>
-          </div>
-        ) : null}
-        <h1 className="max-w-[1000px] font-serif text-4xl uppercase leading-none tracking-[-0.06em] text-white md:text-7xl">
-          Private access to the firm’s curated asset corridors.
-        </h1>
-      </div>
+    <main className="marketplace-hub">
+      <section className="marketplace-hub-intro">
+        <span className="marketplace-hub-kicker">The Vault / Private Marketplace</span>
+        <h1>Considered pieces.<br />Direct access.</h1>
+        <p>Explore the Dwarica Group's private marketplace. Choose a corridor to see the collection or make a direct request.</p>
+      </section>
 
-      <div className="mx-auto grid max-w-[1520px] grid-cols-1 gap-4 md:grid-cols-3">
+      <section className="marketplace-hub-grid" aria-label="Marketplace categories">
         {doors.map((door) => (
-          <Link
-            key={door.id}
-            to={door.path}
-            className="market-door group relative min-h-[560px] overflow-hidden border border-[var(--silver)]/70 bg-[var(--card)] transition duration-300 hover:border-[var(--silver)] hover:shadow-[0_0_30px_rgba(199,212,224,0.18)]"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#183B63] via-[var(--card)] to-[var(--canvas)] transition duration-500 group-hover:from-[#214D7D]" />
-
-            <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-8">
-              <span className="mb-4 text-[10px] uppercase tracking-[0.25em] text-[var(--silver)]">{door.label}</span>
-              <h2 className="mb-3 max-w-[18ch] font-serif text-3xl uppercase leading-none tracking-[-0.05em] text-white md:text-5xl">
-                {door.title}
-              </h2>
-              <p className="max-w-[35ch] text-sm leading-7 text-white/80">{door.subtitle}</p>
-              <span className="mt-6 text-[10px] uppercase tracking-[0.18em] text-[var(--silver)]">Enter realm →</span>
-            </div>
+          <Link className="marketplace-hub-card" key={door.id} to={door.path}>
+            <img src={door.image} alt="" loading="lazy" />
+            <span className="marketplace-hub-card-shade" aria-hidden="true" />
+            <span className="marketplace-hub-number">{door.number} / THE VAULT</span>
+            <span className="marketplace-hub-card-copy">
+              <strong>{door.title}</strong>
+              <span>{door.description}</span>
+              <span className="marketplace-hub-enter">Enter corridor <span aria-hidden="true">↗</span></span>
+            </span>
           </Link>
         ))}
-      </div>
-    </section>
+      </section>
+
+      {ESCROW_COPY_LIVE ? (
+        <section className="marketplace-hub-escrow" id="escrow" aria-labelledby="marketplace-escrow-title">
+          <div>
+            <span className="marketplace-hub-kicker">A clear process</span>
+            <h2 id="marketplace-escrow-title">How a purchase works.</h2>
+          </div>
+          <ol>{[
+            'Choose a piece or ask us to source it.',
+            'Payment is held by a licensed escrow provider.',
+            'We deliver the piece for your inspection.',
+            'Funds are released when you approve.',
+          ].map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol>
+          <p>If we cannot source a piece, escrow returns your funds in full.</p>
+        </section>
+      ) : null}
+    </main>
   );
 }
