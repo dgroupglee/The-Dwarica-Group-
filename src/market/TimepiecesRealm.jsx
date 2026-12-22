@@ -187,7 +187,10 @@ export default function TimepiecesRealm() {
                       {item.image ? (
                         <img className="dwarica-lot-card__image" src={item.image} alt={item.imageAlt || `${item.brand} ${item.model}`} loading="lazy" decoding="async" />
                       ) : (
-                        <span className="dwarica-lot-card__photo-slot" data-photo-slot-label={`${item.brand} / ${item.model}`}>{item.brand}</span>
+                        <div className="dwarica-lot-card__photo-slot" data-photo-slot-label={`${item.brand} / ${item.model}`}>
+                          <span className="dwarica-lot-card__photo-brand">{item.brand}</span>
+                          <span className="dwarica-lot-card__photo-coming-soon">Photos coming soon</span>
+                        </div>
                       )}
                     </AspectRatio>
                   </div>
