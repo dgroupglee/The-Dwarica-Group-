@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
 import '../../market/market.css';
+import MarketplaceBackdrop from './MarketplaceBackdrop';
 
 function trackCardPointer(event) {
   if (event.pointerType !== 'mouse') return;
@@ -46,6 +47,7 @@ const doors = [
 export default function MarketGateway() {
   return (
     <main className="marketplace-hub">
+      <MarketplaceBackdrop />
       <section className="marketplace-hub-intro">
         <span className="marketplace-hub-kicker">The Vault / Private Marketplace</span>
         <h1>Considered pieces.<br />Direct access.</h1>
