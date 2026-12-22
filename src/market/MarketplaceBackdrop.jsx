@@ -8,10 +8,13 @@ const MARKETPLACE_FRAMES = [
 const HOLD_MS = 7200;
 const FADE_MS = 1500;
 
-export default function MarketplaceBackdrop() {
+export default function MarketplaceBackdrop({ featuredImage }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [incomingIndex, setIncomingIndex] = useState(null);
   const [incomingVisible, setIncomingVisible] = useState(false);
+  const [featuredLayer, setFeaturedLayer] = useState(null);
+  const [incomingFeatured, setIncomingFeatured] = useState(null);
+  const [featuredVisible, setFeaturedVisible] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -40,6 +43,36 @@ export default function MarketplaceBackdrop() {
     };
   }, [activeIndex]);
 
+  useEffect(() => {
+    if (!featuredImage || featuredImage === featuredLayer) {
+      if (!featuredImage) {
+        setFeaturedLayer(null);
+        setIncomingFeatured(null);
+        setFeaturedVisible(false);
+      }
+      return undefined;
+    }
+
+    let fadeTimer;
+    let revealFrame;
+    const image = new Image();
+    image.onload = () => {
+      setIncomingFeatured(featuredImage);
+      revealFrame = window.requestAnimationFrame(() => setFeaturedVisible(true));
+      fadeTimer = window.setTimeout(() => {
+        setFeaturedLayer(featuredImage);
+        setIncomingFeatured(null);
+        setFeaturedVisible(false);
+      }, FADE_MS);
+    };
+    image.src = featuredImage;
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.cancelAnimationFrame(revealFrame);
+    };
+  }, [featuredImage, featuredLayer]);
+
   return (
     <div className="marketplace-backdrop" aria-hidden="true">
       <img className="marketplace-backdrop-image is-active" src={MARKETPLACE_FRAMES[activeIndex]} alt="" fetchPriority="high" />
@@ -49,6 +82,10 @@ export default function MarketplaceBackdrop() {
           src={MARKETPLACE_FRAMES[incomingIndex]}
           alt=""
         />
+      ) : null}
+      {featuredLayer ? <img className="marketplace-backdrop-feature is-active" src={featuredLayer} alt="" /> : null}
+      {incomingFeatured ? (
+        <img className={`marketplace-backdrop-feature${featuredVisible ? ' is-active' : ''}`} src={incomingFeatured} alt="" />
       ) : null}
       <span className="marketplace-backdrop-shade" />
     </div>

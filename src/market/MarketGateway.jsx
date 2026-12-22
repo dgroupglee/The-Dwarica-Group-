@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
 import '../../market/market.css';
@@ -45,23 +46,64 @@ const doors = [
 ];
 
 export default function MarketGateway() {
+  const gridRef = useRef(null);
+  const [scrollDoorId, setScrollDoorId] = useState(doors[0].id);
+  const [hoveredDoorId, setHoveredDoorId] = useState(null);
+
+  useEffect(() => {
+    let frameId = 0;
+    const updateScrollDoor = () => {
+      const grid = gridRef.current;
+      if (!grid) return;
+      const bounds = grid.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(0.999, (window.innerHeight * 0.56 - bounds.top) / Math.max(1, bounds.height)));
+      setScrollDoorId(doors[Math.floor(progress * doors.length)].id);
+    };
+    const scheduleUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        updateScrollDoor();
+      });
+    };
+
+    updateScrollDoor();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  const focusedDoor = doors.find((door) => door.id === hoveredDoorId)
+    ?? doors.find((door) => door.id === scrollDoorId)
+    ?? doors[0];
+
   return (
     <main className="marketplace-hub">
-      <MarketplaceBackdrop />
+      <MarketplaceBackdrop featuredImage={focusedDoor.image} />
       <section className="marketplace-hub-intro">
         <span className="marketplace-hub-kicker">The Vault / Private Marketplace</span>
         <h1>Considered pieces.<br />Direct access.</h1>
         <p>Explore the Dwarica Group's private marketplace. Choose a corridor to see the collection or make a direct request.</p>
       </section>
 
-      <section className="marketplace-hub-grid" aria-label="Marketplace categories">
+      <section ref={gridRef} className="marketplace-hub-grid" aria-label="Marketplace categories">
         {doors.map((door) => (
           <Link
             className={`marketplace-hub-card${door.id === 'placements' ? ' card-placements' : ''}`}
             key={door.id}
             to={door.path}
             onPointerMove={trackCardPointer}
-            onPointerLeave={resetCardPointer}
+            onPointerLeave={(event) => {
+              resetCardPointer(event);
+              if (event.pointerType === 'mouse') setHoveredDoorId(null);
+            }}
+            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHoveredDoorId(door.id); }}
+            onFocus={() => setHoveredDoorId(door.id)}
+            onBlur={() => setHoveredDoorId(null)}
           >
             <div className="card-visual" aria-hidden="true">
               <img className="bg-layer" src={door.image} alt="" loading="lazy" decoding="async" />
