@@ -1,10 +1,10 @@
 import { Component } from 'react';
 
 export default class ErrorBoundary extends Component {
-  state = { hasError: false, error: null };
+  state = { hasError: false };
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+  static getDerivedStateFromError() {
+    return { hasError: true };
   }
 
   componentDidCatch(error, info) {
@@ -17,6 +17,6 @@ export default class ErrorBoundary extends Component {
 
   render() {
     if (!this.state.hasError) return this.props.children;
-    return <section className="discovery-error-boundary"><span className="section-kicker">DGroup / recovery</span><h2>The platform is recalibrating.</h2><p>We protected the session. Refresh the page to restore the operating view.</p><details><summary>Preview error details</summary><pre>{this.state.error?.message}</pre></details><button type="button" className="primary-button" onClick={() => window.location.reload()}>Reload platform</button></section>;
+    return <section className="discovery-error-boundary"><span className="section-kicker">DGroup / recovery</span><h2>The platform is recalibrating.</h2><p>We protected the session. Refresh the page to restore the operating view.</p><button type="button" className="primary-button" onClick={() => window.location.reload()}>Reload platform</button></section>;
   }
 }
