@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import './next-marketplace.css';
+import '../../market/market.css';
 
 const marketDoors = [
   { number: '01', title: 'Timepieces & Fine Jewelry', path: '/market/timepieces' },

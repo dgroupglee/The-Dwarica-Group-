@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
-import './market-gateway.css';
+import '../../market/market.css';
 
 const doors = [
   {
