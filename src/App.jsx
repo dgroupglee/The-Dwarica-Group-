@@ -36,7 +36,7 @@ import AuthEntryPage from './pages/AuthEntryPage';
 import TypographyPreviewPage from './pages/TypographyPreviewPage';
 import LegalInformationPage from './pages/LegalInformationPage';
 import { FRONT_MOTION } from './motion/frontMotion';
-import V3HomePage from './components/V3HomePage';
+import NextMarketplacePage from './next/NextMarketplacePage';
 
 const MarketGateway = lazy(() => import('./market/MarketGateway'));
 const TimepiecesRealm = lazy(() => import('./market/TimepiecesRealm'));
@@ -44,7 +44,7 @@ const AutomobilesRealm = lazy(() => import('./market/AutomobilesRealm'));
 const ConsignmentRealm = lazy(() => import('./market/ConsignmentRealm'));
 
 function HomePage() {
-  return <V3HomePage />;
+  return <NextMarketplacePage />;
 }
 
 function PublicRouteTransition({ children }) {
@@ -145,6 +145,7 @@ function AppContent() {
   const location = useLocation();
   const { items, open, setOpen, removeItem, clear } = useCart();
   const isPublicHome = location.pathname === '/';
+  const isNextLanding = location.pathname === '/' || location.pathname === '/next';
   const animatedPublicRoutes = new Set([
     '/',
     '/market',
@@ -161,6 +162,7 @@ function AppContent() {
     <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/next" element={<NextMarketplacePage />} />
         <Route path="/market" element={<MarketGateway />} />
         <Route path="/market/timepieces" element={<TimepiecesRealm />} />
         <Route path="/market/automobiles" element={<AutomobilesRealm />} />
@@ -198,7 +200,7 @@ function AppContent() {
   return (
     <div className="min-h-screen bg-[var(--canvas)] text-[#F5F5F7]">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navigation />
+      {!isNextLanding ? <Navigation /> : null}
       <div className="site-sky-atmosphere" aria-hidden="true" />
       <main id="main-content">
         <AuthSessionRedirect />
