@@ -2,6 +2,20 @@ import { Link } from 'react-router-dom';
 import { ESCROW_COPY_LIVE } from '../config/escrow';
 import '../../market/market.css';
 
+function trackCardPointer(event) {
+  if (event.pointerType !== 'mouse') return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+  const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+  event.currentTarget.style.setProperty('--mx', `${x}%`);
+  event.currentTarget.style.setProperty('--my', `${y}%`);
+}
+
+function resetCardPointer(event) {
+  event.currentTarget.style.setProperty('--mx', '50%');
+  event.currentTarget.style.setProperty('--my', '50%');
+}
+
 const doors = [
   {
     id: 'timepieces',
@@ -9,7 +23,7 @@ const doors = [
     title: 'Timepieces & Fine Jewelry',
     description: 'Private watches and jewelry, sourced with clear details and direct access.',
     path: '/market/timepieces',
-    image: '/media/dgroup-source/lucid-origin_S06_Dark_Statement_Wall_16_9_monochrome_stone_architecture_brutalist_slate-blue_-0.jpg',
+    image: '/media/marketplace/timepieces-door.jpg',
   },
   {
     id: 'automobiles',
@@ -17,7 +31,7 @@ const doors = [
     title: 'Automobiles',
     description: 'Select vehicles, with records and direct contact.',
     path: '/market/automobiles',
-    image: '/media/dgroup-source/lucid-origin_S17_Coupe_3_2_monochrome_stone_architecture_brutalist_slate-blue_shadows_soft_ov-0.jpg',
+    image: '/media/marketplace/automobiles-door.jpg',
   },
   {
     id: 'placements',
@@ -25,7 +39,7 @@ const doors = [
     title: 'Private Placements',
     description: 'A direct route for consignments and considered private requests.',
     path: '/market/consign',
-    image: '/media/dgroup-source/lucid-origin_S05_The_Doorway_monochrome_stone_architecture_brutalist_slate-blue_shadows_brigh-0.jpg',
+    image: '/media/marketplace/placements-door.jpg',
   },
 ];
 
@@ -40,14 +54,31 @@ export default function MarketGateway() {
 
       <section className="marketplace-hub-grid" aria-label="Marketplace categories">
         {doors.map((door) => (
-          <Link className="marketplace-hub-card" key={door.id} to={door.path}>
-            <img src={door.image} alt="" loading="lazy" />
+          <Link
+            className={`marketplace-hub-card${door.id === 'placements' ? ' card-placements' : ''}`}
+            key={door.id}
+            to={door.path}
+            onPointerMove={trackCardPointer}
+            onPointerLeave={resetCardPointer}
+          >
+            <div className="card-visual" aria-hidden="true">
+              <img className="bg-layer" src={door.image} alt="" loading="lazy" decoding="async" />
+              {door.id === 'placements' ? (
+                <div className="door-stage">
+                  <div className="door-aperture">
+                    <div className="door-glow" />
+                    <div className="door-panel door-left" />
+                    <div className="door-panel door-right" />
+                  </div>
+                </div>
+              ) : null}
+            </div>
             <span className="marketplace-hub-card-shade" aria-hidden="true" />
             <span className="marketplace-hub-number">{door.number} / THE VAULT</span>
             <span className="marketplace-hub-card-copy">
               <strong>{door.title}</strong>
               <span>{door.description}</span>
-              <span className="marketplace-hub-enter">Enter corridor <span aria-hidden="true">↗</span></span>
+              <span className="marketplace-hub-enter"><span>Enter corridor</span><span className="arrow" aria-hidden="true">↗</span></span>
             </span>
           </Link>
         ))}
