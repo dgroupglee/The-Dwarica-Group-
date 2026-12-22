@@ -9,6 +9,7 @@ import { AspectRatio } from '../components/ui/aspect-ratio';
 import { Badge } from '../components/ui/badge';
 import { Card } from '../components/ui/card';
 import { timepieceCatalog as inventory } from '../data/marketplaceCatalog';
+import './TimepiecesRealm.css';
 
 const formatPrice = (value) => value == null ? 'Inquire for pricing' : `$${Number(value).toLocaleString('en-US')}`;
 const statusClass = (status) => `inventory-status--${(status || 'Available').toLowerCase().replace(/\s+/g, '-')}`;
@@ -27,6 +28,35 @@ export default function TimepiecesRealm() {
   const isMember = Boolean(user && !user.is_anonymous);
   const [memberDetails, setMemberDetails] = useState({});
   const [memberDetailsLoading, setMemberDetailsLoading] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let frameId = 0;
+    const blendVisibleCards = () => {
+      const viewportHeight = window.innerHeight || 1;
+      document.querySelectorAll('.timepieces-vault-page .dwarica-lot-card').forEach((card) => {
+        const bounds = card.getBoundingClientRect();
+        const blend = Math.max(0, Math.min(1, (viewportHeight - bounds.top) / (viewportHeight + bounds.height)));
+        card.style.setProperty('--dwarica-scroll-blend', blend.toFixed(3));
+      });
+    };
+    const onScroll = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        blendVisibleCards();
+      });
+    };
+
+    blendVisibleCards();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [category, searchTerm, sort, visibleItems.length]);
 
   useEffect(() => {
     if (!isMember || !expanded || Object.prototype.hasOwnProperty.call(memberDetails, expanded)) return undefined;
@@ -99,7 +129,7 @@ export default function TimepiecesRealm() {
   };
 
   return (
-    <section className="realm-shell">
+    <section className="realm-shell timepieces-vault-page">
       <div className="realm-header">
         <div className="realm-title">
           <span className="section-kicker">Timepieces & Fine Jewelry</span>
@@ -151,10 +181,14 @@ export default function TimepiecesRealm() {
                 key={item.id}
                 className="inventory-card-motion"
               >
-                <Card className={`realm-card inventory-card ${isOpen ? 'inventory-card--expanded' : ''} border-zinc-800/60 bg-zinc-950/40 p-5 backdrop-blur-md`}>
+                <Card className={`realm-card inventory-card dwarica-lot-card ${isOpen ? 'inventory-card--expanded' : ''} border-zinc-800/60 bg-zinc-950/40 p-5 backdrop-blur-md`} data-photo-slot={item.id}>
                   <div className="inventory-image-placeholder">
                     <AspectRatio ratio={4 / 3} className="inventory-image-ratio">
-                      <span>{item.brand}</span>
+                      {item.image ? (
+                        <img className="dwarica-lot-card__image" src={item.image} alt={item.imageAlt || `${item.brand} ${item.model}`} loading="lazy" decoding="async" />
+                      ) : (
+                        <span className="dwarica-lot-card__photo-slot" data-photo-slot-label={`${item.brand} / ${item.model}`}>{item.brand}</span>
+                      )}
                     </AspectRatio>
                   </div>
 
@@ -244,7 +278,7 @@ export default function TimepiecesRealm() {
                             Inquiry
                             <textarea required name="message" rows="4" placeholder="Tell the desk what you need and your preferred delivery timeline." />
                           </label>
-                          <button type="submit" className="primary-button">Send inquiry</button>
+                          <button type="submit" className="primary-button dwarica-lot-card__direct-message">Send inquiry</button>
                         </form>
                       )}
                     </div>
