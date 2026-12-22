@@ -1,1 +1,1 @@
-export const MARKETPLACE_ENABLED = false;
+export const MARKETPLACE_ENABLED = true;

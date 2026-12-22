@@ -24,13 +24,13 @@ export default function NextMarketplacePage() {
       </header>
       <main>
         <section className="next-marketplace-hero" id="next-vision" aria-labelledby="next-marketplace-title">
-          <img className="next-marketplace-hero-image" src="/media/dgroup-source/lucid-origin_S20_Marketplace_Plinth_4_5_monochrome_stone_architecture_brutalist_slate-blue_sh-0.jpg" alt="" fetchPriority="high" />
+          <img className="next-marketplace-hero-image" src="/media/dgroup-source/lucid-origin_S18_Single_Pillar_16_9_monochrome_stone_architecture_brutalist_slate-blue_shadow-0.jpg" alt="" fetchPriority="high" />
           <div className="next-marketplace-hero-shade" aria-hidden="true" />
-          <span className="next-marketplace-index">14 / Marketplace</span>
+          <span className="next-marketplace-index">00 / The Opening</span>
           <div className="next-marketplace-hero-copy">
-            <span className="next-marketplace-kicker">The Vault</span>
-            <h1 id="next-marketplace-title">Timepieces<br />Fine Jewelry<br />Automobiles</h1>
-            <Link className="next-marketplace-enter" to="/market">Enter the marketplace</Link>
+            <span className="next-marketplace-kicker">The Dwarica Group</span>
+            <h1 id="next-marketplace-title">Own it.<br />Grow it.<br />Pass it on.</h1>
+            <Link className="next-marketplace-enter" to="/market">Scroll into the marketplace</Link>
           </div>
           <a className="next-marketplace-conversation" href="#next-contact">Start a conversation</a>
         </section>
