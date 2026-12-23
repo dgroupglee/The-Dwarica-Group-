@@ -13,13 +13,37 @@
   padding: clamp(38px, 5vw, 72px) max(24px, calc((100vw - 1380px) / 2)) 96px;
   color: #e6dfd3;
   background-color: var(--dwarica-bg-stone);
-  background-image:
-    linear-gradient(180deg, rgba(9, 12, 16, 0.80) 0%, rgba(12, 15, 19, 0.72) 42%, rgba(10, 12, 15, 0.94) 100%),
-    url('/media/dgroup-source/lucid-origin_monochrome_stone_architecture_brutalist_slate-blue_shadows_soft_overcast_light_n-0-9.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background-image: linear-gradient(180deg, rgba(9, 12, 16, 0.80) 0%, rgba(12, 15, 19, 0.72) 42%, rgba(10, 12, 15, 0.94) 100%);
   touch-action: pan-y;
+}
+
+.timepieces-vault-page > :not(.dwarica-bg-media) {
+  position: relative;
+  z-index: 1;
+}
+
+.timepieces-vault-page .dwarica-bg-media {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #0e1114;
+}
+
+.timepieces-vault-page .dwarica-bg-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.02 + var(--dwarica-scroll-blend, 0) * 0.04));
+  filter: brightness(0.56) contrast(1.1) saturate(0.8);
+  will-change: transform;
+}
+
+.timepieces-vault-page .dwarica-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 12, 16, 0.82) 0%, rgba(12, 15, 19, 0.72) 45%, rgba(10, 12, 15, 0.94) 100%);
 }
 
 .timepieces-vault-page .realm-header {
@@ -179,6 +203,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .timepieces-vault-page .dwarica-bg-gif { transform: none; will-change: auto; }
   .timepieces-vault-page .dwarica-lot-card,
   .timepieces-vault-page .dwarica-lot-card::before,
   .timepieces-vault-page .dwarica-lot-card__direct-message { transition-duration: 0.01ms !important; }

@@ -13,6 +13,8 @@ import './TimepiecesRealm.css';
 
 const formatPrice = (value) => value == null ? 'Inquire for pricing' : `$${Number(value).toLocaleString('en-US')}`;
 const statusClass = (status) => `inventory-status--${(status || 'Available').toLowerCase().replace(/\s+/g, '-')}`;
+const backgroundGifPath = '/assets/slapss/geemvideo.gif';
+const backgroundFallbackPath = '/media/dgroup-source/lucid-origin_monochrome_stone_architecture_brutalist_slate-blue_shadows_soft_overcast_light_n-0-9.jpg';
 
 export default function TimepiecesRealm() {
   const { toggleFavorite, savedItems, favoritePulseId, notice, user, setEmailPrompt } = useAuth();
@@ -28,12 +30,16 @@ export default function TimepiecesRealm() {
   const isMember = Boolean(user && !user.is_anonymous);
   const [memberDetails, setMemberDetails] = useState({});
   const [memberDetailsLoading, setMemberDetailsLoading] = useState(false);
+  const [backgroundSource, setBackgroundSource] = useState(backgroundGifPath);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let frameId = 0;
     const blendVisibleCards = () => {
       const viewportHeight = window.innerHeight || 1;
+      const page = document.querySelector('.timepieces-vault-page');
+      const scrollRange = Math.max(1, document.documentElement.scrollHeight - viewportHeight);
+      page?.style.setProperty('--dwarica-scroll-blend', Math.max(0, Math.min(1, window.scrollY / scrollRange)).toFixed(3));
       document.querySelectorAll('.timepieces-vault-page .dwarica-lot-card').forEach((card) => {
         const bounds = card.getBoundingClientRect();
         const blend = Math.max(0, Math.min(1, (viewportHeight - bounds.top) / (viewportHeight + bounds.height)));
@@ -56,7 +62,7 @@ export default function TimepiecesRealm() {
       window.removeEventListener('resize', onScroll);
       window.cancelAnimationFrame(frameId);
     };
-  }, [category, searchTerm, sort, visibleItems.length]);
+  }, [category, searchTerm, sort]);
 
   useEffect(() => {
     if (!isMember || !expanded || Object.prototype.hasOwnProperty.call(memberDetails, expanded)) return undefined;
@@ -130,6 +136,16 @@ export default function TimepiecesRealm() {
 
   return (
     <section className="realm-shell timepieces-vault-page">
+      <div className="dwarica-bg-media" aria-hidden="true">
+        <img
+          src={backgroundSource}
+          alt=""
+          className="dwarica-bg-gif"
+          decoding="async"
+          onError={() => { if (backgroundSource !== backgroundFallbackPath) setBackgroundSource(backgroundFallbackPath); }}
+        />
+        <div className="dwarica-bg-scrim" />
+      </div>
       <div className="realm-header">
         <div className="realm-title">
           <span className="section-kicker">Timepieces & Fine Jewelry</span>
