@@ -13,7 +13,7 @@ import './TimepiecesRealm.css';
 
 const formatPrice = (value) => value == null ? 'Inquire for pricing' : `$${Number(value).toLocaleString('en-US')}`;
 const statusClass = (status) => `inventory-status--${(status || 'Available').toLowerCase().replace(/\s+/g, '-')}`;
-const backgroundGifPath = '/assets/slapss/geemvideo.gif';
+const backgroundVideoPath = '/assets/slapss/geemvideo.mp4';
 const backgroundFallbackPath = '/media/dgroup-source/lucid-origin_monochrome_stone_architecture_brutalist_slate-blue_shadows_soft_overcast_light_n-0-9.jpg';
 
 export default function TimepiecesRealm() {
@@ -30,8 +30,6 @@ export default function TimepiecesRealm() {
   const isMember = Boolean(user && !user.is_anonymous);
   const [memberDetails, setMemberDetails] = useState({});
   const [memberDetailsLoading, setMemberDetailsLoading] = useState(false);
-  const [backgroundSource, setBackgroundSource] = useState(backgroundGifPath);
-
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let frameId = 0;
@@ -40,11 +38,6 @@ export default function TimepiecesRealm() {
       const page = document.querySelector('.timepieces-vault-page');
       const scrollRange = Math.max(1, document.documentElement.scrollHeight - viewportHeight);
       page?.style.setProperty('--dwarica-scroll-blend', Math.max(0, Math.min(1, window.scrollY / scrollRange)).toFixed(3));
-      document.querySelectorAll('.timepieces-vault-page .dwarica-lot-card').forEach((card) => {
-        const bounds = card.getBoundingClientRect();
-        const blend = Math.max(0, Math.min(1, (viewportHeight - bounds.top) / (viewportHeight + bounds.height)));
-        card.style.setProperty('--dwarica-scroll-blend', blend.toFixed(3));
-      });
     };
     const onScroll = () => {
       if (frameId) return;
@@ -137,13 +130,18 @@ export default function TimepiecesRealm() {
   return (
     <section className="realm-shell timepieces-vault-page">
       <div className="dwarica-bg-media" aria-hidden="true">
-        <img
-          src={backgroundSource}
-          alt=""
-          className="dwarica-bg-gif"
-          decoding="async"
-          onError={() => { if (backgroundSource !== backgroundFallbackPath) setBackgroundSource(backgroundFallbackPath); }}
-        />
+        <video
+          className="dwarica-bg-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={backgroundFallbackPath}
+          aria-hidden="true"
+        >
+          <source src={backgroundVideoPath} type="video/mp4" />
+        </video>
         <div className="dwarica-bg-scrim" />
       </div>
       <div className="realm-header">

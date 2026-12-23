@@ -31,13 +31,14 @@
   background-color: #0e1114;
 }
 
-.timepieces-vault-page .dwarica-bg-gif {
+.timepieces-vault-page .dwarica-bg-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(calc(1.02 + var(--dwarica-scroll-blend, 0) * 0.04));
   filter: brightness(0.56) contrast(1.1) saturate(0.8);
-  will-change: transform;
 }
 
 .timepieces-vault-page .dwarica-bg-scrim {
@@ -82,8 +83,8 @@
   border-radius: 0;
   background: var(--dwarica-card-tint);
   color: #e6dfd3;
-  backdrop-filter: blur(10px) saturate(105%);
-  -webkit-backdrop-filter: blur(10px) saturate(105%);
+  backdrop-filter: blur(5px) saturate(105%);
+  -webkit-backdrop-filter: blur(5px) saturate(105%);
   clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
   box-shadow: inset 0 16px 32px var(--dwarica-inner-shadow), inset 0 1px 0 rgba(198, 193, 184, 0.22);
   transform-style: preserve-3d;
@@ -196,6 +197,7 @@
 
 @media (max-width: 760px) {
   .timepieces-vault-page { padding-inline: 20px; background-attachment: scroll; }
+  .timepieces-vault-page .dwarica-lot-card { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
   .timepieces-vault-page .realm-header { align-items: flex-start; flex-direction: column; }
   .timepieces-vault-page .realm-header-actions { align-items: center; flex-direction: row; flex-wrap: wrap; }
   .timepieces-vault-page .realm-grid--three { grid-template-columns: 1fr; }
@@ -203,7 +205,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timepieces-vault-page .dwarica-bg-gif { transform: none; will-change: auto; }
+  .timepieces-vault-page .dwarica-bg-video { display: none; transform: none; }
   .timepieces-vault-page .dwarica-lot-card,
   .timepieces-vault-page .dwarica-lot-card::before,
   .timepieces-vault-page .dwarica-lot-card__direct-message { transition-duration: 0.01ms !important; }
