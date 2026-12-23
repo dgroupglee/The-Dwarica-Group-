@@ -183,7 +183,7 @@ export default function TimepiecesRealm() {
               >
                 <Card className={`realm-card inventory-card dwarica-lot-card ${isOpen ? 'inventory-card--expanded' : ''} border-zinc-800/60 bg-zinc-950/40 p-5 backdrop-blur-md`} data-photo-slot={item.id}>
                   <div className="inventory-image-placeholder">
-                    <AspectRatio ratio={4 / 3} className="inventory-image-ratio">
+                    <AspectRatio ratio={4 / 3} className="inventory-image-ratio dwarica-lot-card__cradle">
                       {item.image ? (
                         <img className="dwarica-lot-card__image" src={item.image} alt={item.imageAlt || `${item.brand} ${item.model}`} loading="lazy" decoding="async" />
                       ) : (
@@ -234,6 +234,7 @@ export default function TimepiecesRealm() {
                   <button type="button" className={`reserve-inline-button ${inCart ? 'reserve-inline-button--active' : ''}`} disabled={isSold} onClick={(event) => { event.stopPropagation(); toggleCartItem(item); }}>
                     {isSold ? 'Sold / unavailable' : inCart ? 'In allocation cart' : item.status === 'Reserved' ? 'Join reserve review' : 'Reserve asset'}
                   </button>
+                  <button type="button" className="dwarica-lot-card__direct-message" onClick={(event) => { event.stopPropagation(); setExpanded(item.id); }} aria-expanded={isOpen}>DIRECT MESSAGE</button>
                 </div>
 
                 {isOpen ? (
@@ -281,7 +282,7 @@ export default function TimepiecesRealm() {
                             Inquiry
                             <textarea required name="message" rows="4" placeholder="Tell the desk what you need and your preferred delivery timeline." />
                           </label>
-                          <button type="submit" className="primary-button dwarica-lot-card__direct-message">Send inquiry</button>
+                          <button type="submit" className="primary-button dwarica-lot-card__direct-message">Send message</button>
                         </form>
                       )}
                     </div>
