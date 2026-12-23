@@ -31,33 +31,6 @@ export default function TimepiecesRealm() {
   const [memberDetails, setMemberDetails] = useState({});
   const [memberDetailsLoading, setMemberDetailsLoading] = useState(false);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let frameId = 0;
-    const blendVisibleCards = () => {
-      const viewportHeight = window.innerHeight || 1;
-      const page = document.querySelector('.timepieces-vault-page');
-      const scrollRange = Math.max(1, document.documentElement.scrollHeight - viewportHeight);
-      page?.style.setProperty('--dwarica-scroll-blend', Math.max(0, Math.min(1, window.scrollY / scrollRange)).toFixed(3));
-    };
-    const onScroll = () => {
-      if (frameId) return;
-      frameId = window.requestAnimationFrame(() => {
-        frameId = 0;
-        blendVisibleCards();
-      });
-    };
-
-    blendVisibleCards();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      window.cancelAnimationFrame(frameId);
-    };
-  }, [category, searchTerm, sort]);
-
-  useEffect(() => {
     if (!isMember || !expanded || Object.prototype.hasOwnProperty.call(memberDetails, expanded)) return undefined;
     let active = true;
     setMemberDetailsLoading(true);
